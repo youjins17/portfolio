@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S기업 퇴직 절차</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#f1f1ef; --panel:#fff; --line:#e2e3df; --line2:#cfd2cb; --ink:#1c211e; --sub:#5e6560; --mute:#8d938e;
+  --g:#2c6a45; --g2:#3b8457; --gbg:#e7f1ea; --gbd:#b7d3c0; --r:#c0392b; --rbg:#fdecea; --o:#b86e0e; --obg:#fff3df; --b:#2e5c8a; --bbg:#e9f0f8; }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Batang','Noto Serif KR',serif;font-size:14.5px;line-height:1.55}
+.sans,input,select,textarea,button,.sub,.tag,table{font-family:'Noto Sans KR',system-ui,sans-serif}
+button{cursor:pointer;font-size:13.5px}
+a{color:var(--g)}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.topin{max-width:1180px;margin:0 auto;padding:12px 20px 0}
+.toprow{display:flex;align-items:center;gap:14px}
+.logo{font-size:20px;color:var(--g);font-weight:700;display:flex;gap:8px;align-items:center;margin-right:auto;cursor:pointer}
+.logo i{font-style:normal;border:2px solid var(--g);border-radius:4px;padding:0 4px;font-size:13px}
+.datebadge{background:#eceeea;border-radius:20px;padding:2px 10px;font-size:12px}
+.switch{border:1px solid var(--line2);border-radius:8px;padding:5px 8px;font-size:12.5px;max-width:300px}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tabs a{padding:8px 16px;text-decoration:none;color:var(--sub);border-bottom:2px solid transparent;font-family:'Noto Sans KR',sans-serif;font-size:14px}
+.tabs a.on{color:var(--ink);border-color:var(--g);font-weight:700}
+.tabs a .n{background:var(--rbg);color:var(--r);border-radius:10px;padding:0 6px;font-size:11px;margin-left:4px}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+h1{font-size:26px;margin:10px 0 4px;font-weight:700}
+h2{font-size:19px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+.lead{color:var(--sub);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 14px;color:var(--ink);white-space:nowrap}
+.btn:hover{background:#f5f6f3}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:var(--g2)}
+.btn.soft{background:var(--gbg);border-color:var(--gbd);color:var(--g)}
+.btn.red{color:var(--r);border-color:#eab3ab}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}
+.tag{display:inline-block;font-size:11.5px;padding:0 8px;border-radius:12px;border:1px solid var(--line2);background:#fff;white-space:nowrap;line-height:1.7}
+.tag.r{background:var(--rbg);color:var(--r);border-color:#f0c2bb}.tag.o{background:var(--obg);color:var(--o);border-color:#ecd3a3}.tag.g{background:var(--gbg);color:var(--g);border-color:var(--gbd)}.tag.b{background:var(--bbg);color:var(--b);border-color:#c3d5e8}.tag.k{background:#1f2a24;color:#fff;border-color:#1f2a24}.tag.ai{background:var(--g);color:#fff;border-color:var(--g)}
+.sub{color:var(--sub);font-size:12.5px}
+.muted{color:var(--mute)}
+.err{color:var(--r);font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--sub);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.kv{display:grid;grid-template-columns:110px 1fr;font-size:13.5px}
+.kv>div{padding:9px 6px;border-bottom:1px solid var(--line)}
+.kv>div:nth-child(odd){color:var(--sub)}
+.field{margin:10px 0}
+.field label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px;font-family:'Noto Sans KR',sans-serif}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:#fff;font-size:13.5px}
+.field textarea{min-height:70px}
+.note{background:var(--gbg);border-radius:10px;padding:12px 14px;font-size:13px}
+.warn{background:var(--obg);border:1px solid #ecd3a3;border-radius:10px;padding:10px 12px;font-size:13px}
+.danger{background:var(--rbg);border:1px solid #f0c2bb;border-radius:10px;padding:10px 12px;font-size:13px}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}
+.st{display:flex;gap:10px;align-items:center;background:#e9eae6;border-radius:6px;padding:10px 12px;cursor:pointer;font-family:'Noto Sans KR',sans-serif}
+.st .c{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#a9aea9;color:#fff;font-weight:700;flex:none}
+.st.on{background:var(--gbg)} .st.on .c{background:var(--g)} .st.done .c{background:#6cbf8a}
+.st b{font-size:13px;display:block} .st span{font-size:11px;color:var(--sub)}
+.substeps{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.substeps button{border:1px solid var(--line2);background:#fff;border-radius:16px;padding:4px 12px;font-size:12.5px}
+.substeps button.on{background:var(--g);border-color:var(--g);color:#fff}
+.tl{margin:4px 0 0 8px;border-left:2px solid var(--gbd);padding-left:18px}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it:before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #b5bab5}
+.tl .it.done:before{background:var(--g);border-color:var(--g)}
+.todo{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;background:#6cbf8a;flex:none}
+.dot.r{background:#e1665a}
+.prog{display:grid;grid-template-columns:160px 210px 110px 1fr 70px;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px}
+.steps4{font-family:'Noto Sans KR';letter-spacing:6px;color:var(--g)}
+.dday{border:1px solid #e6a49b;color:var(--r);border-radius:12px;padding:0 7px;font-size:11.5px;font-family:'Noto Sans KR'}
+.dday.g{border-color:var(--gbd);color:var(--g)}
+.cand{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;gap:14px}
+.cand.yes{border-color:var(--gbd);background:#f6fbf7}.cand.no{opacity:.55}
+.cand .q{flex:1}
+.ev{font-size:12px;color:var(--sub);margin-top:4px}
+.ev q{color:var(--ink)}
+.acc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.acc.ok{background:#f7faf7}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pill label{border:1px solid var(--line2);border-radius:18px;padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:'Noto Sans KR';background:#fff}
+.pill input{display:none}
+.pill label:has(input:checked){border-color:var(--g);background:var(--gbg);color:var(--g);font-weight:700}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:13.5px}
+.chk input{margin-top:4px}
+.modal-bg{position:fixed;inset:0;background:rgba(20,28,24,.35);display:flex;align-items:flex-start;justify-content:center;padding:7vh 16px;z-index:30;overflow:auto}
+.modal{background:#fff;border-radius:14px;width:min(620px,100%);padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2a24;color:#fff;padding:10px 16px;border-radius:10px;z-index:40;font-size:13px;max-width:90vw;font-family:'Noto Sans KR'}
+.banner{background:#1f2a24;color:#e8efe9;font-size:12px;padding:5px 14px;text-align:center;font-family:'Noto Sans KR'}
+.digest{background:#eef6f0;border:1px solid #cfe2d5;border-radius:12px;padding:16px 18px;margin:12px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.ask{border:1px solid #f0c2bb;border-radius:10px;padding:10px 14px;margin-top:10px}
+.ask b{color:var(--r);font-size:12.5px}
+ul.c{margin:4px 0;padding-left:18px} ul.c li{margin:2px 0}
+.mail{display:grid;grid-template-columns:380px 1fr;gap:14px}
+.mi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.mi.on{border-color:var(--g);background:#f5faf6}
+pre.mb{white-space:pre-wrap;font-family:'Noto Sans KR';font-size:13px}
+.sw{position:relative;display:inline-block;width:34px;height:19px}
+.sw input{display:none}.sw span{position:absolute;inset:0;background:#c9ccc7;border-radius:20px;cursor:pointer;transition:.15s}
+.sw span:before{content:"";position:absolute;width:15px;height:15px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--g)}.sw input:checked+span:before{left:17px}
+.progress{height:8px;background:#e6e8e4;border-radius:5px;overflow:hidden}.progress>div{height:100%;background:var(--g);transition:width .3s}
+.drop{border:2px dashed var(--line2);border-radius:12px;padding:16px;text-align:center;color:var(--sub);font-size:13px;font-family:'Noto Sans KR'}
+@media (max-width:900px){.grid2,.grid3,.mail{grid-template-columns:1fr}.stepper{grid-template-columns:1fr 1fr}.prog{grid-template-columns:1fr 1fr}.switch{max-width:170px}}
+</style>
+</head>
+<body>
+<div class="banner">시연용 프로토타입 · S기업은 가상 회사 · 메일은 실제로 보내지 않고 <b>수신함(개발)</b>에만 쌓임 · AI 결과는 실제 앱이 만든 예시를 넣어 둠 · 내 브라우저에만 저장</div>
+<div id="root"></div>
+<script>
+'use strict';
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+function addDays(d, n){ const t = new Date(d+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()+n); return t.toISOString().slice(0,10); }
+function daysBetween(a, b){ return Math.round((new Date(b+'T00:00:00Z') - new Date(a+'T00:00:00Z'))/86400000); }
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const fmtD = d => d || '—';
+
+/* ================= 사람·조직 ================= */
+const USERS = [
+  ['u01','홍본부장','S10001','사업본부장','상무','사업본부'],
+  ['u02','박팀장','S10002','마케팅 총괄','팀장','마케팅팀'],
+  ['u03','김퇴직','S10003','퍼포먼스 마케팅','대리','마케팅팀'],
+  ['u04','이인계','S10004','콘텐츠 마케팅','사원','마케팅팀'],
+  ['u05','이과장','S10005','브랜드 마케팅','과장','마케팅팀'],
+  ['u06','최퇴사','S10006','SNS·웨비나 운영','대리','마케팅팀'],
+  ['u07','오팀장','S10007','영업 총괄','팀장','영업팀'],
+  ['u08','윤퇴사','S10008','기업 영업','과장','영업팀'],
+  ['u09','강퇴사','S10009','기업 영업','대리','영업팀'],
+  ['u10','송퇴사','S10010','영업 지원','사원','영업팀'],
+  ['u11','정아이티','S10011','IT 운영','과장','경영지원팀'],
+  ['u12','서담당','S10012','IT 운영·SaaS 관리','대리','경영지원팀'],
+  ['u13','한보안','S10013','정보보안','차장','경영지원팀'],
+  ['u14','배인사','S10014','인사(HR)','팀장','경영지원팀'],
+  ['u15','관리자','S10015','시스템 관리','과장','경영지원팀'],
+  ['u16','문퇴사','S10016','광고 운영','대리','마케팅팀'],
+  ['u17','김철수','S10017','SNS 콘텐츠','사원','마케팅팀'],
+  ['u18','홍길동','S10018','기업 영업','대리','영업팀'],
+  ['u19','박초록','S10019','총무','주임','경영지원팀'],
+].map(([id,name,no,job,rank,team]) => ({ id, name, no, job, rank, team, email: no.toLowerCase()+'@s-corp.example' }));
+const TEAM_LEAD = { '마케팅팀':'u02', '영업팀':'u07', '경영지원팀':'u14', '사업본부':'u01' };
+const PERMS = ['view','confirm','decide','execute','hr','security','admin'];
+const PERM_LABEL = { view:'프로세스 열람', confirm:'퇴직 확인·검토', decide:'계정 삭제 판단', execute:'실행 (IT)', hr:'인사 (HR)', security:'보안 관리', admin:'시스템 관리' };
+const PERM_DESC = { view:'진행 중인 퇴직 목록·상세를 읽어요', confirm:'접수 확인, 팀원 퇴직 접수, 퇴직일 변경 요청 답하기', decide:'계정을 넘길지·보류할지·지울지 정해요', execute:'계정 정리 탭: 계정 목록 올리기·차단·월간 삭제', hr:'인사 알림 메일(법정 마감 등), 진행 중 퇴직 읽기', security:'보안 탭: 법적 보존, 오래된 보류, 변경 기록', admin:'설정 탭: 권한 부여·사용자·기본값 — 슈퍼관리자' };
+const SEED_PERMS = { u01:['view','confirm','decide'], u02:['view','confirm','decide'], u07:['view','confirm','decide'], u14:['view','confirm','hr'], u11:['view','execute'], u12:['view','execute'], u13:['view','security'], u15:PERMS.slice(), u05:['view'] };
+
+/* ================= 실제 앱이 만든 예시 결과 (김퇴직) ================= */
+const KIM_FILES = [
+  { name:'캠페인_운영_메모.txt', kind:'file', size:1222, text:`[캠페인 운영 메모] 김퇴직 / 마케팅팀 / 2026년 하반기\n\n1. 상시 캠페인\n- 검색광고(네이버·구글): 매일 오전 10시 전 예산 소진율 확인. 80% 넘으면 입찰가 5% 낮춤.\n- 메타 광고: 소재 3종 A/B 테스트. 2주마다 성과 낮은 소재 교체. 소재 원본은 Figma "2026 H2 광고 소재" 파일.\n- 카카오 비즈보드: 대행사(브릿지애드)가 운영. 우리는 월말 정산 확인만.\n\n2. 캠페인 위키\n- 노션 "마케팅 캠페인 위키"를 내가 만들었고 소유자도 나다. 페이지 140개 정도.\n- 팀원 6명이 매일 열람. 캠페인 브리프, 결과 보고, 소재 가이드가 다 여기 있음.\n- 위키 하위의 "광고 계정 접속 정보" 페이지는 나만 편집 권한이 있다.\n\n3. 월간 업무\n- 매월 5영업일 안에 대행사 세금계산서 확인 → 재무팀 전달.\n- 매월 마지막 주 금요일 "월간 마케팅 리포트" 작성 → 팀장님 보고.\n\n4. 분기 업무\n- 분기 첫 주에 광고 예산 재배분안 작성. 작년 같은 분기 데이터와 비교.\n\n5. 주의\n- 구글 애즈 계정은 결제 카드가 내 법인카드로 연결되어 있음. 퇴사 전에 결제 수단 바꿔야 함.` },
+  { name:'주간_광고성과_보고_절차.txt', kind:'file', size:950, text:`주간 광고 성과 보고 절차 (작성: 김퇴직)\n\n언제: 매주 목요일 오후 3시까지\n누구에게: 마케팅팀 전체 + 영업팀 오팀장 팀장님 (메일), 슬랙 #mkt-ads 채널\n\n순서\n1) 구글 시트 "주간 광고 성과" 열기 (공유 드라이브 > 마케팅 > 리포트)\n2) 각 매체 관리자 화면에서 지난 7일 데이터 내려받기\n3) 시트의 "원본" 탭에 붙여넣기 → "요약" 탭이 자동 계산됨\n4) CPA가 전주 대비 20% 이상 오른 캠페인은 빨간색 표시하고 원인 한 줄 적기\n5) 요약 탭을 PDF로 저장해 메일 발송, 슬랙에는 핵심 숫자 3개만\n\n참고\n- 시트의 Apps Script(자동 계산)는 내 계정으로 만들어져 있다. 내 계정이 지워지면 트리거가 멈출 수 있음.\n- 슬랙 #mkt-ads 채널 알림은 "ads-report-webhook"으로 보내고 있다.` },
+  { name:'거래처_연락처_정리.txt', kind:'file', size:621, text:`거래처 연락처 정리 (2026-10 기준, 김퇴직)\n\n브릿지애드 (광고 대행사)\n- 담당: 최가람 AE\n- 비고: 소재 수정 요청은 화요일 오전까지 보내야 그 주에 반영됨\n\n픽셀웍스 (배너 디자인 외주)\n- 담당: 노은비 디자이너\n- 비고: Figma 공유 파일로 시안 주고받음. 계약은 연 단위, 11월 갱신 예정\n\n데이터랩코리아 (광고 성과 대시보드 툴)\n- 비고: API 키를 내 이름으로 발급받았다. 키 재발급은 관리자 콘솔에서.` },
+  { name:'01_주간광고성과_0918.eml', kind:'mail', size:737 }, { name:'02_대행사_세금계산서_1006.eml', kind:'mail', size:759 }, { name:'03_노션위키_권한요청_0925.eml', kind:'mail', size:778 }, { name:'04_배너시안_요청_0930.eml', kind:'mail', size:770 }, { name:'05_슬랙웹후크_오류_1002.eml', kind:'mail', size:886 },
+];
+const KIM_CANDIDATES = [
+  ['주간 광고 성과 보고','high','매주 목요일 오후 3시까지','매주 목요일마다 매체별 데이터를 시트에 모아 마케팅팀과 오팀장님께 메일과 슬랙으로 성과를 공유하고 계시네요.',[['주간_광고성과_보고_절차.txt','언제: 매주 목요일 오후 3시까지'],['답변 2','매주 목요일 주간 광고 성과 보고']]],
+  ['대행사 세금계산서 확인 및 재무팀 전달','high','매월 5영업일 안','브릿지애드가 보낸 세금계산서를 먼저 확인하신 뒤 재무팀에 넘기고 계시네요.',[['캠페인_운영_메모.txt','매월 5영업일 안에 대행사 세금계산서 확인 → 재무팀 전달.'],['메일 · 최가람 · 10/06','늘 그렇듯 매니저님께 먼저 확인받고 재무팀에 넘기는 걸로 알고 있겠습니다.']]],
+  ['월간 마케팅 리포트 작성','medium','매월 마지막 주 금요일','매월 마지막 주 금요일에 월간 마케팅 리포트를 써서 팀장님께 보고하고 계시네요.',[['캠페인_운영_메모.txt','매월 마지막 주 금요일 "월간 마케팅 리포트" 작성 → 팀장님 보고.']]],
+  ['분기 광고 예산 재배분안 작성','high','분기 첫 주','분기 첫 주마다 작년 같은 분기와 비교해 광고 예산 재배분안을 만들고 계시네요.',[['캠페인_운영_메모.txt','분기 첫 주에 광고 예산 재배분안 작성. 작년 같은 분기 데이터와 비교.']]],
+  ['검색광고 예산 소진율 확인 및 입찰가 조정','high','매일 오전 10시 전','매일 오전 네이버·구글 검색광고 예산 소진율을 보고 80%가 넘으면 입찰가를 낮추고 계시네요.',[['캠페인_운영_메모.txt','검색광고(네이버·구글): 매일 오전 10시 전 예산 소진율 확인. 80% 넘으면 입찰가 5% 낮춤.']]],
+  ['메타 광고 소재 A/B 테스트 및 교체','medium','2주마다','메타 광고 소재 3종을 A/B 테스트하면서 2주마다 성과 낮은 소재를 바꾸고 계시네요.',[['캠페인_운영_메모.txt','메타 광고: 소재 3종 A/B 테스트. 2주마다 성과 낮은 소재 교체.']]],
+  ['노션 캠페인 위키 소유·권한 관리','medium',null,'팀원들이 매일 보는 노션 캠페인 위키의 소유자이시고, 광고 계정 접속 정보 페이지는 혼자만 편집하실 수 있네요.',[['캠페인_운영_메모.txt','노션 "마케팅 캠페인 위키"를 내가 만들었고 소유자도 나다. 페이지 140개 정도.'],['메일 · 이인계 · 09/25','"광고 계정 접속 정보" 페이지는 대리님만 편집할 수 있어서']]],
+  ['구글 애즈 결제 수단 관리','high',null,'구글 애즈 결제 카드가 본인 법인카드로 연결되어 있어 퇴사 전에 바꿔야 하네요.',[['캠페인_운영_메모.txt','구글 애즈 계정은 결제 카드가 내 법인카드로 연결되어 있음. 퇴사 전에 결제 수단 바꿔야 함.']]],
+  ['성과 시트 Apps Script·슬랙 웹후크 관리','high',null,'성과 시트 자동 계산과 #mkt-ads 알림 웹후크가 본인 계정으로 돌아가서 계정이 비활성화되면 멈출 수 있네요.',[['주간_광고성과_보고_절차.txt','시트의 Apps Script(자동 계산)는 내 계정으로 만들어져 있다. 내 계정이 지워지면 트리거가 멈출 수 있음.'],['메일 · 서담당 · 10/02','참고로 이 구조면 퇴직님 계정이 비활성화될 때 알림이 또 멈춥니다.']]],
+  ['픽셀웍스 배너 시안 요청 및 계약 갱신','medium','계약 연 단위(11월 갱신)','픽셀웍스에 배너 시안을 요청하고 Figma 편집 권한을 주시며, 11월 계약 갱신도 챙기고 계시네요.',[['메일 · 김퇴직 · 09/30','Figma 파일은 제 계정 소유라 편집 권한은 제가 드리고 있습니다.'],['거래처_연락처_정리.txt','계약은 연 단위, 11월 갱신 예정']]],
+  ['브릿지애드 대행사 소통 및 카카오 비즈보드 정산 확인','medium','소재 수정 요청은 화요일 오전까지, 정산은 월말','브릿지애드에 소재 수정을 요청하고 카카오 비즈보드 월말 정산을 확인하고 계시네요.',[['거래처_연락처_정리.txt','소재 수정 요청은 화요일 오전까지 보내야 그 주에 반영됨'],['캠페인_운영_메모.txt','카카오 비즈보드: 대행사(브릿지애드)가 운영. 우리는 월말 정산 확인만.']]],
+  ['데이터랩코리아 API 키 관리','medium',null,'광고 성과 대시보드 툴의 API 키가 본인 이름으로 발급되어 있네요.',[['거래처_연락처_정리.txt','API 키를 내 이름으로 발급받았다. 키 재발급은 관리자 콘솔에서.']]],
+].map(([task,imp,cycle,clue,ev],i) => ({ id:'c'+(i+1), task, imp, cycle, clue:'자료를 보니 '+clue, ev }));
+function candOf(c){ return c.handover.candidates || (c.leaver==='u03' ? KIM_CANDIDATES : []); }
+function fallbackCandidates(h){ // AI 없이: 올린 파일의 줄머리에서 후보를 뽑는다
+  const out = [];
+  h.uploads.forEach(f => { const lines = (f.text||'').split('\n').map(s=>s.trim()).filter(s => /^(\d+[.)]|[-•*])\s*\S/.test(s)).slice(0,4);
+    if(!lines.length) out.push({ task:f.name.replace(/\.[^.]+$/,'').replace(/[_-]/g,' '), line:f.name, file:f.name });
+    lines.forEach(l => out.push({ task:l.replace(/^(\d+[.)]|[-•*])\s*/,'').slice(0,40), line:l, file:f.name })); });
+  return out.slice(0,12).map((x,i) => ({ id:'f'+(i+1), task:x.task, imp:'medium', cycle:null, clue:`자료를 보니 "${x.task}" 관련 업무가 있네요.`, ev:[[x.file, x.line]] }));
+}
+const DETAIL_QS = [ ['flow','이 일, 보통 어떤 흐름으로 하세요?'], ['tacit','이 일을 하면서 매번 걸리는 거, 문서에는 없는데 알아야 하는 거 있어요?'], ['who','이 일이 멈추면 누가 제일 먼저 알아채나요?'], ['login','이 일 하려면 어디에 로그인해야 해요?'] ];
+
+/* ================= 실제 앱이 만든 예시 결과 (문퇴사 인수인계서 AI 정리) ================= */
+const MUN_DIGEST = {
+  summary:'문퇴사(마케팅팀, 광고 운영, 퇴직일 2026-11-02)가 맡던 업무는 3건이다: 광고 캠페인 운영(매일), 주간 성과 보고(매주 월요일), 광고 소재 요청(수시). 반복 업무는 Meta 광고 관리자에서 캠페인 예산을 확인하고 Slack #ads 채널에 일일 성과를 공유하는 일, 그리고 Looker Studio 대시보드로 Notion 주간 보고를 작성하는 일이다. 외부 상대는 자료에 없고, 사내 협업 상대로 디자인팀(Jira로 소재 요청)이 있다. 광고 예산이 걸린 업무인데, Meta 광고 관리자와 Looker Studio 계정이 퇴사자 계정(mun.t@example.com)으로 기록되어 있어 퇴직일 전 권한 이전이 가장 급하다.',
+  first:['퇴직일(2026-11-02) 전에 Meta 광고 관리자 광고 계정 권한을 후임자 계정으로 받을 것. 현재 mun.t@example.com으로 로그인한다.','Looker Studio 대시보드 접근 권한(가능하면 소유권 포함)을 후임자 계정으로 받을 것.','Slack #ads 채널, Notion 주간 보고 페이지, Jira, Google Workspace 공유 드라이브 접근 권한이 있는지 확인할 것.','퇴사자와 함께 Meta 광고 관리자에서 캠페인 예산 확인 → Slack #ads 일일 성과 공유를 한 번 직접 해 볼 것.','첫 월요일 주간 성과 보고를 퇴사자 옆에서 직접 작성해 볼 것(Looker Studio 캡처 → Notion 작성).','Jira에서 디자인팀에 소재를 요청하는 방법(프로젝트·티켓 양식)을 퇴사자에게 확인할 것.'],
+  careful:['Meta 광고 관리자와 Looker Studio가 퇴사자 계정으로 로그인하도록 기록되어 있다. 퇴직일 전에 권한·소유권을 이전하지 않으면 광고 운영과 주간 보고가 모두 멈출 수 있다.','광고 예산이 걸린 업무인데 예산 기준·이상 시 조치·승인 절차가 자료에 없다. 퇴직 전 반드시 확인할 것.','Google Workspace 공유 드라이브의 원본 시트는 수정 금지다.','관련자(보고 대상, 디자인팀 담당자)가 자료에 거의 없다.'],
+  items:[
+    { title:'광고 캠페인 운영', cycle:'매일', desc:'매일 Meta 광고 관리자에서 진행 중인 광고 캠페인의 예산을 확인한다. 확인한 일일 성과를 Slack #ads 채널에 공유한다.', steps:['Meta 광고 관리자에 로그인한다(현재 계정: mun.t@example.com).','캠페인별 예산을 확인한다.','일일 성과를 정리한다.','Slack #ads 채널에 일일 성과를 공유한다.'], careful:['로그인 계정이 퇴사자 계정으로 기록되어 있다. 퇴직일 전에 후임자 권한을 받지 않으면 접근이 끊길 수 있다.'], when:'매일. 공유 시각·주말·공휴일 처리 방식은 자료에 없음.', stop:'Slack #ads 채널에 일일 성과 공유가 끊기고, 캠페인 예산 확인이 빠진다.', people:['문퇴사(마케팅팀) — 현재 담당자'], systems:['Meta 광고 관리자','Slack #ads 채널'], ask:['예산 확인 시 무엇을 기준으로 보는지(소진율, 일 예산 한도 등)와, 이상 시 어떻게 조치하는지?','일일 성과에 넣는 지표와 공유 형식(템플릿)이 있는지?','Meta 광고 관리자 계정이 개인 계정인지 회사 비즈니스 계정인지, 권한 이전은 누가 승인하는지?'] },
+    { title:'주간 성과 보고', cycle:'매주 월요일', desc:'매주 월요일 Looker Studio 대시보드를 캡처해 Notion 주간 보고 페이지를 작성한다. 대시보드의 원본 데이터는 Google Workspace 공유 드라이브의 시트에 있으며, 이 원본 시트는 수정하지 않는다.', steps:['Looker Studio에 로그인한다(현재 계정: mun.t@example.com).','주간 성과 대시보드를 캡처한다.','Notion 주간 보고 페이지에 캡처를 넣어 작성한다.'], careful:['Google Workspace 공유 드라이브의 원본 시트는 고치지 말 것.','대시보드 소유권이 퇴사자에게 있으면 계정 정지 시 대시보드가 사라지거나 접근이 막힐 수 있으니 미리 이전할 것.'], when:'매주 월요일. 마감 시각·공휴일 처리 방식은 자료에 없음.', stop:'Notion 주간 보고가 작성되지 않는다.', people:['문퇴사(마케팅팀) — 현재 담당자'], systems:['Looker Studio','Notion 주간 보고 페이지','Google Workspace 공유 드라이브(원본 시트, 수정 금지)'], ask:['주간 보고를 누가 읽고 언제까지 필요한지?','Looker Studio 대시보드 소유자가 누구인지, 소유권 이전이 필요한지?','월요일이 공휴일일 때 처리 방식은?'] },
+    { title:'광고 소재 요청', cycle:'수시', desc:'광고 소재가 필요할 때마다 Jira 티켓으로 디자인팀에 소재 제작을 요청한다.', steps:['광고 소재가 필요한 상황을 확인한다.','Jira에 소재 요청 티켓을 작성한다.','티켓으로 디자인팀에 소재를 요청한다.'], careful:[], when:'수시(필요할 때). 요청 리드타임은 자료에 없음.', stop:'—', people:['디자인팀 — 광고 소재 제작(Jira 티켓으로 요청 받음)','문퇴사(마케팅팀) — 현재 요청 담당자'], systems:['Jira'], ask:['Jira의 어느 프로젝트·이슈 유형으로 티켓을 만드는지?','디자인팀 담당자가 누구이며 소재 제작에 보통 며칠 걸리는지?','현재 열려 있는 소재 요청 티켓이 있는지?'] },
+  ],
+};
+
+/* ================= 시드 ================= */
+function seedAccounts(list){ return list.map(([app, ext, last, extra]) => ({ id:uid(), app, ext, lastLogin:last, proposal:null, decision:null, status:'undecided', retentionUntil:null, ...extra })); }
+function freshState(){
+  const today = '2026-11-04';
+  const S = { today, perms:JSON.parse(JSON.stringify(SEED_PERMS)), me:'u03', settings:{ confirmDays:3, autoApplyDays:7, retentionDays:60, holdReaskDays:30, aiConnected:false }, cases:[], audit:[], mails:[], jobs:[], lastPoll:null, seq:1 };
+  const C = (o) => ({ id:uid(), emergency:false, legalHold:null, leaverAck:null, managerConfirmedOn:null, noticeScope:null, type:'자발', reason:'', escalatedOn:null, handover:null, accounts:[], finish:{ assets:[], checks:[], request:'', finishedAt:null }, accountsSubmittedAt:null, ...o });
+  S.cases.push(C({ leaver:'u08', status:'retired', receivedOn:'2026-07-28', retireOn:'2026-08-29', managerConfirmedOn:'2026-07-29', handover:{ status:'submitted', mode:'written', items:[], submittedAt:'2026-08-20', read:true },
+    accounts:seedAccounts([['Jira','yoon.t@example.com','2026-08-27',{ status:'listed', decision:{kind:'retain_then_delete', by:'u07', at:'2026-08-30', reason:'팀장 판단'}, retentionUntil:'2026-10-28', listedOn:'2026-11-03' }],['Salesforce','yoon.t@example.com','2026-08-28',{ status:'deleted', decision:{kind:'transfer_then_delete', by:'u07', at:'2026-08-30', reason:'고객 기록 홍길동에게'}, deletedAt:'2026-10-15' }]]), finish:{ assets:[{kind:'노트북',serial:'HD-NB-2021-0102',returned:true,itConfirmed:true}], checks:['all'], request:'', finishedAt:'2026-08-28' } }));
+  S.cases.push(C({ leaver:'u09', status:'retired', emergency:true, receivedOn:'2026-10-12', retireOn:'2026-10-18', managerConfirmedOn:'2026-10-12', legalHold:{ on:true, since:'2026-10-12', by:'u13', reason:'영업 자료 외부 반출 의심. 분쟁 가능성 검토 중' },
+    accounts:seedAccounts([['Salesforce','kang.t@example.com','2026-10-11',{status:'blocked'}],['Google Workspace','kang.t@example.com','2026-10-12',{status:'blocked'}],['Slack','kang.t@example.com','2026-10-12',{status:'blocked'}]]), handover:{ status:'none', items:[] } }));
+  S.cases.push(C({ leaver:'u06', status:'retired', receivedOn:'2026-09-25', retireOn:'2026-10-23', managerConfirmedOn:'2026-09-26', handover:{ status:'submitted', mode:'written', items:[], submittedAt:'2026-10-20', read:true },
+    accounts:seedAccounts([['Jira','choi.t@example.com','2026-10-05'],['Jira','mkt-automation-bot','2026-10-08'],['Zoom','choi.t@example.com','2026-10-02'],['Zoom','mkt-webinar@example.com','2026-09-18'],['Adobe Creative Cloud','choi.t+trial@example.com','2026-03-02',{ status:'retain_then_delete', decision:{kind:'retain_then_delete', by:'u02', at:'2026-10-24', reason:'팀장 결정'}, retentionUntil:'2026-12-22' }],['Adobe Creative Cloud','choi.t@example.com','2026-08-30'],['Figma','choi.t@example.com','2026-09-15'],['Figma','design-share@example.com','2026-07-02'],['Salesforce','api-sync@example.com','2026-10-08',{ status:'hold', decision:{kind:'hold', by:'u02', at:'2026-09-28', reason:'영업 연동 자동화가 이 계정으로 돌아감 — 이관 전까지 보류'}, heldSince:'2026-09-28' }],['Slack','ads-report-webhook','2026-10-08']]) }));
+  S.cases.push(C({ leaver:'u16', status:'retired', receivedOn:'2026-10-06', retireOn:'2026-11-02', managerConfirmedOn:'2026-10-07', handover:{ status:'submitted', mode:'ai', digest:MUN_DIGEST, items:MUN_DIGEST.items.map(i=>({title:i.title, cycle:i.cycle})), submittedAt:'2026-10-10', read:false }, accountsSubmittedAt:'2026-10-28',
+    accounts:seedAccounts([['Meta 광고 관리자','mun.t@example.com','2026-10-31',{ status:'proposed', proposal:{kind:'transfer', recipient:'u04', reason:''} }],['Looker Studio','mun.t@example.com','2026-10-27',{ status:'transfer_then_delete', proposal:{kind:'transfer', recipient:'u04'}, decision:{kind:'transfer_then_delete', by:'u02', at:'2026-10-29', reason:'퇴사자 제안대로', recipient:'u04'} }]]),
+    finish:{ assets:[{kind:'노트북',serial:'HD-NB-2023-0441',returned:true,itConfirmed:false}], checks:['local','secret','security','contact'], request:'', finishedAt:null } }));
+  S.cases.push(C({ leaver:'u03', status:'pending_confirm', receivedOn:'2026-10-09', retireOn:'2026-11-12', escalatedOn:'2026-10-13',
+    handover:{ status:'draft', mode:'ai', uploads:KIM_FILES.map(f=>({...f})), analyzed:false, answers:{}, details:{}, items:[], read:false },
+    accounts:seedAccounts([['Google Workspace','kim.t@example.com','2026-10-12',{ proposal:{kind:'transfer', recipient:'u02'}, status:'proposed' }],['Jira','kim.t@example.com','2026-10-07'],['Slack','kim.t@example.com','2026-10-12',{ proposal:{kind:'transfer', recipient:'u04'}, status:'proposed' }],['Zoom','kim.t@example.com','2026-09-23']]),
+    finish:{ assets:[{kind:'노트북',serial:'HD-NB-2022-0215',returned:false,itConfirmed:false},{kind:'출입카드',serial:'CARD-11873',returned:false,itConfirmed:false}], checks:[], request:'', finishedAt:null } }));
+  S.cases.push(C({ leaver:'u17', status:'pending_confirm', receivedOn:'2026-10-14', retireOn:'2026-11-20', handover:{ status:'none', items:[] } }));
+  S.cases.push(C({ leaver:'u18', status:'pending_confirm', receivedOn:'2026-10-20', retireOn:'2026-11-26', handover:{ status:'none', items:[] },
+    accounts:seedAccounts([['Salesforce','hong.g@example.com','2026-11-02',{auto:true}],['Google Workspace','hong.g@example.com','2026-11-03',{auto:true}],['Slack','hong.g@example.com','2026-11-03',{auto:true}],['Zoom','hong.g@example.com','2026-10-29',{auto:true}],['Notion','hong.g@example.com','2026-10-30',{auto:true}],['리멤버','hong.g@example.com','2026-10-21',{auto:true}],['Jira','hong.g@example.com','2026-09-11',{auto:true}],['Canva','hong.g@example.com','2026-08-02',{auto:true}]]) }));
+  S.cases.push(C({ leaver:'u10', status:'closed', receivedOn:'2026-03-20', retireOn:'2026-04-26', managerConfirmedOn:'2026-03-21', handover:{ status:'submitted', items:[], read:true } }));
+  for(const c of S.cases){ c.confirmDeadline = addDays(c.receivedOn, 3); c.autoConfirmOn = addDays(c.retireOn, -3); }
+  const hong = S.cases.find(c => c.leaver==='u18');
+  hong.accounts.forEach(a => S.jobs.push({ id:uid(), kind:'brief', label:'계정 확인 이유', detail:'계정을 왜 확인해야 하는지 정리', caseId:hong.id, accountId:a.id, at:'2026-11-03T18:10', attempts:1, state:'failed', error:'Claude API 키가 올바르지 않거나 권한이 없습니다' }));
+  S.audit.push({ id:S.seq++, at:'2026-10-12T10:00', actor:'u13', target:'강퇴사', action:'법적 보존 켜기', detail:'영업 자료 외부 반출 의심. 분쟁 가능성 검토 중' });
+  S.mails.push({ id:S.seq++, at:'2026-11-03T18:10', to:'관리자', subject:'[S기업 퇴직 절차] 작업 포기: 계정 확인 이유 (홍길동님 퇴직 건)', body:'AI 작업 8건이 3번 시도 뒤 포기되었습니다.\n원인: Claude API 키가 올바르지 않거나 권한이 없습니다.\n설정 › 실패한 작업에서 다시 시도하거나 사람이 처리해 주세요.', kind:'JOB_ABANDONED' });
+  return S;
+}
+const KEY = 'scorp.offboarding.v1';
+let S;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const t = localStorage.getItem(KEY); return t ? JSON.parse(t) : null; }catch(e){ return null; } }
+S = load() || freshState();
+
+/* ================= 공통 도구 ================= */
+const U = id => USERS.find(u => u.id===id);
+const me = () => U(S.me);
+const has = (p, id=S.me) => (S.perms[id]||[]).includes(p);
+const isLead = (id=S.me) => Object.values(TEAM_LEAD).includes(id);
+const caseOf = id => S.cases.find(c => c.id===id);
+const myCase = () => S.cases.find(c => c.leaver===S.me && !['closed','withdrawn'].includes(c.status));
+const leadOf = c => TEAM_LEAD[U(c.leaver).team];
+const nowT = () => { const d = new Date(); return `${S.today}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+function audit(action, target, detail, actor){ S.audit.push({ id:S.seq++, at:nowT(), actor:actor||S.me, target, action, detail:detail||'' }); } // 추가만. 수정·삭제 함수는 없다
+const auditSys = (a,t,d) => audit(a,t,d,'system');
+function mail(to, subject, body, kind){ S.mails.push({ id:S.seq++, at:nowT(), to, subject, body, kind:kind||'NOTICE' }); }
+const CASE_ST = { received:'접수', pending_confirm:'접수 확인 대기', scheduled:'진행 중', retired:'퇴직일 지남', closed:'끝남', withdrawn:'철회됨' };
+const ACC_ST = { undecided:'확인 전', proposed:'제안됨', transfer_then_delete:'넘기고 정리', retain_then_delete:'보관 후 삭제', hold:'보류', blocked:'차단', deletable:'삭제 가능', listed:'이번 달 목록', deleted:'삭제 완료', seat_returned:'좌석 반환' };
+const PROPOSAL = { transfer:'권한 넘기기', retain:'보관 후 삭제', delete:'바로 삭제', hold:'삭제 보류' };
+function dday(d){ const n = daysBetween(S.today, d); return n===0 ? 'D-day' : n>0 ? `D-${n}` : `D+${-n}`; }
+function stepState(c){ return { intake: !!c.managerConfirmedOn || ['scheduled','retired','closed'].includes(c.status), handover: c.handover?.status==='submitted', accounts: !!c.accountsSubmittedAt || c.accounts.every(a=>a.status!=='undecided'&&a.status!=='proposed') && c.accounts.length>0, finish: !!c.finish.finishedAt }; }
+
+/* ================= 규칙 엔진 (지금 점검) ================= */
+function runPolling(trigger){
+  const out = [];
+  for(const c of S.cases){
+    if(['closed','withdrawn'].includes(c.status)) continue;
+    const L = U(c.leaver);
+    if(c.status==='pending_confirm' && S.today > c.confirmDeadline && !c.escalatedOn){ c.escalatedOn = S.today; mail('홍본부장, 배인사', `[S기업 퇴직 절차] 접수 확인 기한 경과 — ${L.name}님`, `${L.name}님 퇴직 접수를 팀장이 ${c.confirmDeadline}까지 확인하지 않았습니다.\n${c.autoConfirmOn}까지 확인이 없으면 희망 퇴직일 ${c.retireOn}로 자동 확정됩니다.`); out.push(`${L.name}: 상위 알림`); }
+    if(c.status==='pending_confirm' && S.today >= c.autoConfirmOn){ c.status='scheduled'; c.managerConfirmedOn = S.today; c.autoConfirmed = true; auditSys('접수 자동 확정', L.name, `확인이 없어 퇴직일 ${c.retireOn} 확정`); mail(`${L.name}, ${U(leadOf(c)).name}`, `[S기업 퇴직 절차] ${L.name}님 퇴직일 자동 확정`, `확인 기한이 지나 퇴직일이 ${c.retireOn}로 확정되었습니다.`); out.push(`${L.name}: 퇴직일 자동 확정`); }
+    if(['scheduled','pending_confirm'].includes(c.status) && S.today > c.retireOn){ c.status='retired'; auditSys('퇴직일 지남', L.name, '로그인 차단 · 판단 기한 시작'); out.push(`${L.name}: 퇴직일 지남`); }
+    if(c.status==='retired' && !c.legalHold?.on){
+      for(const a of c.accounts){
+        if(['undecided','proposed'].includes(a.status) && S.today >= addDays(c.retireOn, S.settings.autoApplyDays)){
+          a.status='retain_then_delete'; a.decision={ kind:'retain_then_delete', by:'system', at:S.today, reason:`팀장 확인 유예 ${S.settings.autoApplyDays}일 경과 — 기본값(보관 후 삭제) 적용` }; a.retentionUntil = addDays(c.retireOn, S.settings.retentionDays);
+          auditSys('기본값 적용', `${L.name} · ${a.app}`, a.decision.reason); out.push(`${L.name} ${a.app}: 보관 후 삭제(기본값)`);
+        }
+        if(a.status==='retain_then_delete' && a.retentionUntil && S.today >= a.retentionUntil){ a.status='deletable'; auditSys('보관 만료', `${L.name} · ${a.app}`, `보관 만료 ${a.retentionUntil} — 삭제 가능`); out.push(`${L.name} ${a.app}: 삭제 가능`); }
+        if(a.status==='transfer_then_delete' && a.transferReceived){ a.status='deletable'; auditSys('이관 수령 확인', `${L.name} · ${a.app}`, '받는 사람이 수령 확인 — 삭제 가능'); }
+        if(a.status==='hold' && a.heldSince && daysBetween(a.heldSince, S.today) >= S.settings.holdReaskDays && a.lastReask !== S.today && (!a.lastReask || daysBetween(a.lastReask, S.today) >= S.settings.holdReaskDays)){ a.lastReask = S.today; mail(U(leadOf(c)).name, `[S기업 퇴직 절차] 보류 ${daysBetween(a.heldSince,S.today)}일째 — ${L.name}님 ${a.app}`, `보류 사유: ${a.decision?.reason}\n계속 보류할지, 정리할지 다시 정해 주세요.`); out.push(`${L.name} ${a.app}: 보류 재질문`); }
+        if(a.status==='deletable'){ a.status='listed'; a.listedOn=S.today; out.push(`${L.name} ${a.app}: 이번 달 삭제 목록`); }
+      }
+    }
+  }
+  const listed = S.cases.flatMap(c => c.accounts.filter(a => a.status==='listed' && a.listedOn===S.today).map(a => `- ${U(c.leaver).name} · ${a.app} · ${a.ext}`));
+  if(listed.length) mail('정아이티', `[S기업 퇴직 절차] 이번 달 삭제 가능 계정 ${listed.length}개`, `아래 계정은 선행 조건(인수인계 제출·판단·이관 수령·보존 기간·법적 보존 해제)을 모두 충족했습니다.\n앱의 삭제 조건을 확인해 계정별로 "삭제 완료 / 좌석 반환 완료 / 보류(사유)"를 표시해 주세요.\n\n${listed.join('\n')}\n\n처리하지 않은 계정은 다음 달로 넘어가지 않고 IT팀 할 일에 올라가요.`, 'MONTHLY_LIST');
+  S.lastPoll = nowT();
+  audit('지금 점검', '규칙 엔진', `${trigger} · ${out.length}건`);
+  save();
+  return out;
+}
+
+/* ================= 화면: 공통 ================= */
+let UI = { tab:'todo', step:null, sub:1, caseId:null, cstep:1, toast:null, modal:null, mailSel:null, secTab:'legal', setTab:'todo', analyzing:0, detailIdx:0, editAcc:null, auditQ:'' };
+function toast(m){ UI.toast=m; let el=$('#toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); } el.textContent=m; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>{ el.style.display='none'; }, 3800); }
+function openModal(h){ UI.modal=h; let el=$('#modal'); if(!el){ el=document.createElement('div'); el.id='modal'; el.className='modal-bg'; document.body.appendChild(el); } el.innerHTML=h; }
+function closeModal(){ UI.modal=null; $('#modal')?.remove(); }
+function tabsFor(){
+  const t = [];
+  const lc = myCase();
+  if(lc && !has('view')) return [];
+  t.push(['todo','할 일']);
+  if(has('execute')) t.push(['it','계정 정리']);
+  if(has('security')) t.push(['sec','보안']);
+  if(has('security') || has('admin')){ const n = S.cases.filter(c=>c.legalHold?.on).length; t.push(['legal', '법적 보존', n]); }
+  if(has('admin')) t.push(['set','설정']);
+  return t;
+}
+function header(){
+  const u = me(); const tabs = tabsFor();
+  return `<header class="top"><div class="topin"><div class="toprow">
+    <div class="logo" data-act="home"><i>⬚</i>S기업 퇴직 절차</div>
+    <a href="#" data-act="inbox" class="sub">수신함(개발)</a><span class="datebadge sans">오늘 ${S.today}</span>
+    <select class="switch" id="userSwitch" title="사용자 전환(개발)">${USERS.map(x => { const c = S.cases.find(k=>k.leaver===x.id); const inactive = c && ['retired','closed'].includes(c.status); return `<option value="${x.id}" ${x.id===S.me?'selected':''}>${x.name} · ${x.no} · ${x.job}${inactive?' (비활성)':''}</option>`; }).join('')}</select>
+    <b class="sans" style="font-size:13px">${u.name} · ${u.no}</b></div>
+    ${tabs.length ? `<nav class="tabs">${tabs.map(([k,t,n]) => `<a href="#" data-act="tab" data-tab="${k}" class="${UI.tab===k?'on':''}">${t}${n?`<span class="n">${n}</span>`:''}</a>`).join('')}</nav>` : '<div style="height:10px"></div>'}
+  </div></header>`;
+}
+function render(){
+  const lc = myCase(); const u = me();
+  const inactiveLeaver = S.cases.find(c => c.leaver===S.me && ['retired','closed'].includes(c.status));
+  let body;
+  if(UI.tab==='inbox') body = viewInbox();
+  else if(inactiveLeaver && !has('view')) body = `<div class="card" style="text-align:center;padding:50px"><h2>퇴직일 이후에는 이 프로그램에 접근할 수 없습니다.</h2><p class="sub">${u.name}님의 퇴직일은 ${inactiveLeaver.retireOn}입니다. 문의는 인사팀(배인사)에게 해 주세요.</p></div>`;
+  else if(lc && !has('view')) body = viewLeaver(lc);
+  else if(!has('view')) body = viewStart();
+  else if(UI.caseId) body = viewCase(caseOf(UI.caseId));
+  else if(UI.tab==='it') body = viewIT();
+  else if(UI.tab==='sec' || UI.tab==='legal') body = viewSec();
+  else if(UI.tab==='set') body = viewSet();
+  else body = viewTodo();
+  $('#root').innerHTML = header() + `<main>${body}</main>`;
+}
+
+/* ================= 퇴사자 ================= */
+function viewStart(){
+  return `<h1>${me().name}님, 퇴직 절차를 시작할까요?</h1><p class="lead">진행 중인 퇴직 건이 없어요. 퇴직 신청은 팀장 또는 인사팀이 접수할 수도 있어요.</p>
+  <div class="card"><div class="field"><label>희망 퇴직일</label><input type="date" id="selfDate" min="${addDays(S.today,1)}"></div><div class="field"><label>사유 (선택)</label><input id="selfReason"></div><button class="btn pri" data-act="selfApply">퇴직 신청하기</button></div>`;
+}
+function stepper(c, cur, forMgr){
+  const s = stepState(c);
+  const N = forMgr
+    ? [['1. 퇴직 접수·확인', s.intake?'퇴직일을 확인했습니다.':'퇴직일과 공지 범위를 확인합니다.', s.intake],['2. 인수인계', s.handover?'인수인계서가 제출됐습니다.':'퇴사자가 인수인계서를 작성 중입니다.', s.handover],['3. 계정 확인', '퇴사자 제안을 확인합니다.', c.accounts.length && c.accounts.every(a=>a.decision)],['4. 마무리','장비·보안 체크를 확인하고 끝냅니다.', s.finish]]
+    : [['1. 퇴직 접수·확인','퇴직일과 공지 범위를 확인합니다.', !!c.leaverAck],['2. 인수인계', s.handover?'업무 자료를 제출했습니다.':'업무 자료를 올리고 정리합니다.', s.handover],['3. 계정 정리','사용 중인 계정을 확인합니다.', !!c.accountsSubmittedAt],['4. 마무리','장비 반납 등 퇴직 절차를 완료합니다.', s.finish]];
+  return `<div class="stepper">${N.map(([t,d,done],i) => `<div class="st ${cur===i+1?'on':''} ${done?'done':''}" data-act="${forMgr?'cstep':'step'}" data-n="${i+1}"><div class="c">${done&&cur!==i+1?'✓':i+1}</div><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>`;
+}
+function viewLeaver(c){
+  const step = UI.step || (c.leaverAck ? (c.handover.status==='submitted' ? (c.accountsSubmittedAt ? 4 : 3) : 2) : 1);
+  UI.step = step;
+  let body = step===1 ? leaverIntake(c) : step===2 ? leaverHandover(c) : step===3 ? leaverAccounts(c) : leaverFinish(c);
+  return stepper(c, step) + body + `<p class="sub" style="text-align:center;margin-top:30px">? 자주 묻는 질문 · 퇴직일 이후에는 이 프로그램에 접근할 수 없습니다.</p>`;
+}
+function leaverIntake(c){
+  const L = U(c.leaver), M = U(leadOf(c));
+  const tl = [[c.receivedOn,'퇴직 접수','퇴직 접수가 완료되었습니다.', true],[c.confirmDeadline,'접수 확인 기한','팀장님이 이날까지 퇴직일을 확인해요.', !!c.managerConfirmedOn],[c.escalatedOn||addDays(c.confirmDeadline,1),'상위 알림일', c.escalatedOn?'확인 기한이 지나 상위 결재자·HR에게 알렸습니다.':'기한이 지나면 상위 결재자·HR에게 알려요.', !!c.escalatedOn],[c.autoConfirmOn,'자동 확정일','확인이 없으면 희망 퇴직일로 자동 확정됩니다.', !!c.managerConfirmedOn],[c.retireOn,'퇴직일','이날까지 이 프로그램을 쓸 수 있어요.', false]];
+  return `<h1>${L.name}님, 퇴직 접수를 확인해 주세요.</h1><p class="lead">아래 내용은 회사와 협의한 퇴직 예정 정보입니다.</p>
+  <div class="grid2"><div class="card"><h2>내 퇴직 정보</h2><div class="kv"><div>이름</div><div>${L.name}</div><div>부서 / 직무</div><div>${L.team} | ${L.job} (${L.rank})</div><div>퇴직 유형</div><div>${c.type}${c.emergency?' · <span class="tag r">긴급</span>':''}</div>
+    <div>희망 퇴직일</div><div><b style="font-size:17px">${c.retireOn}</b> <span class="dday g">${dday(c.retireOn)}</span><br>${c.managerConfirmedOn?'<span class="sub">확정됨 — 바꾸려면 팀장님께 변경을 요청하세요.</span>':'<button class="btn sm" data-act="changeDate">퇴직일 바꾸기</button>'}</div>
+    <div>공지 범위</div><div>${c.noticeScope||'팀장님이 확인할 때 정해요'}</div><div>담당 팀장</div><div><b>${M.name}</b> (${M.team} 팀장)</div></div>
+    <div class="note" style="margin-top:12px">이 확인은 접수 기록입니다. 퇴직일은 팀장이 확정합니다. 확정 전에는 희망 퇴직일을 직접 바꿀 수 있고, 확정 뒤에는 변경을 요청할 수 있어요.</div></div>
+  <div><div class="card"><h2>진행 일정</h2><div class="tl">${tl.map(([d,t,s,done]) => `<div class="it ${done?'done':''}"><b>${d} ${t}</b><div class="sub">${s}</div></div>`).join('')}</div></div>
+    <div class="card"><h2>확인하기</h2>${c.leaverAck ? `<div class="note">✓ ${c.leaverAck}에 확인했습니다.</div><button class="btn pri" style="margin-top:10px" data-act="step" data-n="2">인수인계로 →</button>` : `<p class="sub">아래 내용을 확인하고 접수를 완료해 주세요.</p><label class="chk"><input type="checkbox" id="ackChk"> 위의 퇴직일과 공지 범위를 확인했습니다</label><button class="btn pri full" data-act="ack">접수 확인하기 →</button><p class="sub">이 확인은 기록으로 남습니다. 팀장님 확인이 ${c.autoConfirmOn}까지 없으면 희망 퇴직일로 자동 확정됩니다.</p>`}</div></div></div>`;
+}
+function leaverHandover(c){
+  const h = c.handover; const sub = UI.sub || 1; const CANDS = candOf(c);
+  const yes = CANDS.filter(x => h.answers?.[x.id]==='yes' || h.answers?.[x.id]==='merge');
+  const tabs = `<div class="substeps">${['1. 자료 올리기','2. 업무 찾기','3. 하나씩 자세히','4. 검토·제출'].map((t,i)=>`<button class="${sub===i+1?'on':''}" data-act="sub" data-n="${i+1}">${t}</button>`).join('')}<span class="sp"></span><a href="#" class="sub" data-act="howto">▶ 인수인계 방법 보기 (35초)</a></div>`;
+  const submitted = h.status==='submitted' ? `<div class="note" style="margin-bottom:12px">인수인계서를 제출했어요 (${h.submittedAt}). 퇴직일까지 언제든 고칠 수 있어요 — 4. 검토·제출에서 [수정하기].</div>` : '';
+  if(h.mode==='written' || !h.uploads) return tabs + `<div class="card">직접 작성 트랙으로 제출된 인수인계서입니다.</div>`;
+  if(sub===1){
+    const pct = UI.analyzing;
+    return tabs + submitted + `<h1>기억을 더듬지 마세요. 자료부터 올려 주세요.</h1><p class="lead">AI가 자료를 읽고 '이런 일 하셨죠?'라고 물어볼게요. 쓰는 건 그다음이에요.</p>
+    <div class="card"><h2>1. 자료 올리기</h2><p class="sub">업무에 사용한 파일, 메일, 일정 등을 올려 주세요. 여러 개를 한 번에 올려도 괜찮습니다.</p>
+      <div class="warn">제출한 자료만 AI가 읽어요. 텍스트만 외부 AI로 전송돼요. 메일 사본은 제출하면 삭제돼요. 인수인계서 보관 기간은 회사 정책에 따라요. 회사는 메일함을 따로 열어보지 않습니다.</div>
+      <div class="grid3" style="margin-top:12px">
+        <div><b class="sans">업무 파일</b><div class="sub">txt·pdf·Word·Excel·PowerPoint, 폴더째</div><div class="drop" style="margin-top:6px"><input type="file" id="upFile" multiple accept=".txt,.md,.csv,.pdf,.docx,.xlsx,.pptx"><br>파일을 끌어다 놓거나 눌러서 고르세요.</div></div>
+        <div><b class="sans">메일</b><div class="sub">MBOX 또는 .eml 여러 개 · 최근 1년만</div><div class="drop" style="margin-top:6px"><input type="file" id="upMail" multiple accept=".eml,.mbox"><br>메일 파일 선택</div></div>
+        <div><b class="sans">캘린더·반복 일정 (선택)</b><div class="sub">Google Calendar 내보내기, .ics</div><div class="drop" style="margin-top:6px"><input type="file" id="upCal" multiple accept=".ics"><br>일정 파일 선택</div></div></div></div>
+    <div class="card"><h2>2. 자료 분석 진행 상황</h2>
+      <table><thead><tr><th>올린 자료</th><th>종류</th><th>크기</th><th>상태</th><th></th></tr></thead><tbody>${h.uploads.map((f,i) => `<tr><td>${esc(f.name)}</td><td>${f.kind==='mail'?'메일':f.kind==='cal'?'일정':'업무 파일'}</td><td>${(f.size/1024).toFixed(1)}KB</td><td>${f.deleted?'<span class="tag">제출 후 삭제됨</span>':h.analyzed?'<span class="tag g">읽음</span>':'<span class="tag">대기</span>'}</td><td>${f.text?`<button class="btn sm" data-act="preview" data-i="${i}">미리보기</button>`:''} ${h.analyzed||h.status==='submitted'?'':`<button class="btn sm red" data-act="rmUp" data-i="${i}">빼기</button>`}</td></tr>`).join('')}</tbody></table>
+      ${h.analyzed ? `<div class="note" style="margin-top:12px"><b>${CANDS.length}</b>개 업무 후보를 찾았어요. 다음 화면에서 맞는지 확인해요. <button class="btn pri sm" data-act="sub" data-n="2">업무 후보 보러 가기 →</button></div>`
+        : pct ? `<div style="margin-top:12px"><div class="progress"><div style="width:${pct}%"></div></div><div class="sub">올린 자료를 읽는 중… ${pct}%</div></div>`
+        : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="analyze">AI에게 자료 읽히기</button><span class="sub">${c.leaver==='u03'?'시연: 실제 앱이 이 자료로 만든 결과를 그대로 보여줍니다':'시연: 올린 txt 파일의 줄머리로 후보를 뽑습니다 (AI 없이 진행 경로)'}</span></div>`}</div>`;
+  }
+  if(sub===2){
+    if(!h.analyzed) return tabs + `<div class="card">먼저 1. 자료 올리기에서 자료를 읽혀 주세요.</div>`;
+    const done = Object.keys(h.answers).length;
+    return tabs + submitted + `<h1>AI가 자료에서 업무 ${CANDS.length}개를 찾았어요. 맞는지 봐 주세요.</h1><p class="lead">틀려도 괜찮아요. '아니에요'도 중요한 정보예요.</p>
+      ${CANDS.map(x => { const a = h.answers[x.id]; return `<div class="cand ${a==='no'?'no':a?'yes':''}"><div class="q"><b>${esc(x.task)}</b> <span class="tag ${x.imp==='high'?'r':''}">중요도 ${x.imp==='high'?'높음':'보통'}</span><div style="margin-top:4px">${esc(x.clue)}</div><div class="ev">단서: ${x.ev.map(([s,q])=>`${esc(s)} — <q>${esc(q)}</q>`).join(' · ')}${x.cycle?` · ${esc(x.cycle)}`:''}</div></div>
+        <div style="display:flex;flex-direction:column;gap:4px"><button class="btn sm ${a==='yes'?'pri':''}" data-act="cand" data-id="${x.id}" data-v="yes">맞아요</button><button class="btn sm ${a==='no'?'pri':''}" data-act="cand" data-id="${x.id}" data-v="no">아니에요</button><button class="btn sm ${a==='merge'?'pri':''}" data-act="cand" data-id="${x.id}" data-v="merge">다른 업무와 합치기</button></div></div>`; }).join('')}
+      <div class="row"><span class="sub">${CANDS.length}개 중 ${done}개 확인함 · 업무 ${yes.length}개</span><span class="sp"></span><button class="btn pri" data-act="sub" data-n="3" ${done<CANDS.length?'disabled':''}>다음: 하나씩 자세히 →</button></div>`;
+  }
+  if(sub===3){
+    if(!yes.length) return tabs + `<div class="card">2. 업무 찾기에서 '맞아요'를 고른 업무가 있어야 해요.</div>`;
+    const i = Math.min(UI.detailIdx, yes.length-1); const x = yes[i]; const d = h.details[x.id] || {};
+    const left = daysBetween(S.today, c.retireOn);
+    return tabs + submitted + `<div class="row" style="margin-bottom:8px"><span class="sub">지금까지 정리된 업무 ${yes.length}개 · 퇴직일까지 ${left}일</span></div>
+      <div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="dIdx" data-n="${i-1}" ${i===0?'disabled':''}>‹</button><b>${esc(x.task)} · ${yes.length}개 업무 중 ${i+1}번째</b><button class="btn sm" data-act="dIdx" data-n="${i+1}" ${i===yes.length-1?'disabled':''}>›</button></div>
+      <div class="grid2"><div class="card">${DETAIL_QS.map(([k,q],j) => `<div class="field"><label>${j===0?esc(x.clue)+' ':''}${q}</label><textarea data-detail="${x.id}" data-k="${k}" placeholder="건너뛰어도 제출할 수 있어요">${esc(d[k]||'')}</textarea></div>`).join('')}
+        <div class="row"><span class="sub">빈 칸 ${DETAIL_QS.filter(([k])=>!d[k]).length}개 · 건너뛰어도 제출할 수 있어요</span><span class="sp"></span>${i<yes.length-1?`<button class="btn pri" data-act="dIdx" data-n="${i+1}">이 업무는 충분해요 → 다음 업무</button>`:`<button class="btn pri" data-act="sub" data-n="4">검토·제출로 →</button>`}</div></div>
+      <div class="card"><h2>인수인계서 미리보기</h2><b>${esc(x.task)}</b>${x.cycle?` · ${esc(x.cycle)}`:''}<div class="kv" style="margin-top:8px"><div>절차</div><div>${esc(d.flow||'-')}</div><div>주의할 점</div><div>${esc(d.tacit||'-')}</div><div>관련자</div><div>${esc(d.who||'-')}</div><div>계정</div><div>${esc(d.login||'-')}</div></div></div></div>`;
+  }
+  // sub 4
+  if(!h.analyzed) return tabs + `<div class="card">먼저 자료를 올리고 업무를 확인해 주세요.</div>`;
+  return tabs + submitted + `<h1>인수인계서 v${h.version||1} ${h.status==='submitted'?'(제출됨)':'(초안)'}</h1>
+    <div class="card"><h2>업무 ${yes.length}개</h2>${yes.map(x => { const d = h.details[x.id]||{}; const filled = DETAIL_QS.filter(([k])=>d[k]).length; return `<div class="todo"><div style="flex:1"><b>${esc(x.task)}</b>${x.cycle?` <span class="sub">· ${esc(x.cycle)}</span>`:''}<div class="sub">${filled?`답변 ${filled}개`:'답변 없음 — 자료 근거만으로 정리'}</div></div><span class="tag ai">AI 정리·확인함</span>${filled<2?'<span class="tag o">더 물어볼 것 있음</span>':''}</div>`; }).join('')}</div>
+    <div class="card"><h2>제외한 후보</h2>${CANDS.filter(x=>h.answers[x.id]==='no').map(x=>`<span class="tag" style="margin:2px">${esc(x.task)}</span>`).join('') || '<span class="sub">없음</span>'}</div>
+    <div class="row"><span class="sp"></span>${h.status==='submitted'?`<button class="btn" data-act="reopenHandover">수정하기</button>`:`<button class="btn pri" data-act="submitHandover">인수인계서 제출하기</button>`}</div>`;
+}
+function leaverAccounts(c){
+  const sub = !!c.accountsSubmittedAt;
+  const people = USERS.filter(u => u.id!==c.leaver && !S.cases.some(k=>k.leaver===u.id && ['retired','closed'].includes(k.status)));
+  return `<h1>사용 중인 계정을 확인해 주세요.</h1><p class="lead">IT팀이 찾은 계정 ${c.accounts.length}개입니다. 계정마다 어떻게 할지 제안해 주세요. 최종 결정은 팀장님이 합니다.</p>
+  <div class="note" style="margin-bottom:12px">제안하지 않은 계정은 팀장님이 확인하고, 아무도 정하지 않으면 퇴직일 ${S.settings.autoApplyDays}일 뒤 <b>${S.settings.retentionDays}일 보관 후 삭제</b>됩니다. <a href="#" data-act="saasList">SaaS 리스트 · 담당자</a></div>
+  ${c.accounts.map(a => { const p = a.proposal||{}; const dec = a.decision; return `<div class="acc ${p.kind?'ok':''}"><div class="row"><b>${esc(a.app)}</b><span class="sub">${esc(a.ext)} · 최근 사용 ${a.lastLogin}</span><span class="sp"></span>${dec?`<span class="tag g">팀장 결정: ${ACC_ST[a.status]}</span>`:p.kind?`<span class="tag">제안: ${PROPOSAL[p.kind]}</span>`:'<span class="tag o">제안 없음</span>'}</div>
+    ${dec||sub ? '' : `<div class="pill" style="margin-top:8px">${Object.entries(PROPOSAL).map(([k,t]) => `<label><input type="radio" name="pp_${a.id}" value="${k}" ${p.kind===k?'checked':''} data-act="propKind" data-id="${a.id}"><span>${t}</span></label>`).join('')}</div>
+      <div class="sub" style="margin-top:4px">${{transfer:'선택한 날부터 권한만 받을 사람에게 넘어갑니다. 데이터는 넘어가지 않고, 퇴직일 이후 정리됩니다.', retain:`퇴직 후 ${S.settings.retentionDays}일 보관한 뒤 삭제됩니다.`, delete:'퇴직일 다음 날부터 계정·권한·데이터가 삭제됩니다.', hold:'삭제가 일정 기간 보류됩니다(권한·데이터 유지). 사유를 꼭 적어 주세요.'}[p.kind]||'? 각 선택의 뜻은 고르면 보여요.'}</div>
+      ${p.kind==='transfer'?`<div class="field" style="max-width:320px"><label>받을 사람</label><select data-act-change="propRecipient" data-id="${a.id}"><option value="">선택</option>${people.map(u=>`<option value="${u.id}" ${p.recipient===u.id?'selected':''}>${u.name} · ${u.job}</option>`).join('')}</select></div>`:''}
+      ${p.kind==='hold'?`<div class="field"><label>보류 사유 (필수)</label><input data-act-change="propReason" data-id="${a.id}" value="${esc(p.reason||'')}"></div>`:''}`}</div>`; }).join('')}
+  <div class="row"><span class="sp"></span>${sub?`<span class="sub">${c.accountsSubmittedAt}에 제출했어요. 팀장님이 확인 중이에요.</span><button class="btn pri" data-act="step" data-n="4">마무리로 →</button>`:`<button class="btn pri" data-act="submitAccounts">계정 정리 제출하기</button>`}</div><div class="err" id="accErr"></div>`;
+}
+const CHECKS = [['local','개인 로컬 데이터(PC, 외장하드 등)는 모두 삭제했거나 가져왔습니다.'],['secret','회사 기밀 문서나 자료를 개인적으로 보관하지 않습니다.'],['security','보안 관련 유의사항을 확인했습니다. (서약 내용은 퇴직 후에도 법적 효력이 있습니다)'],['contact','퇴직 후 문의사항은 인사팀(또는 안내된 담당자)에게 연락하겠습니다.'],['f_handover','인수인계 내용을 모두 제출했습니다.'],['f_accounts','사용 중인 회사 계정을 모두 확인했습니다.'],['f_assets','반납해야 할 장비 목록을 확인했습니다.'],['f_after','퇴직 후 유의사항을 모두 확인했습니다.']];
+function leaverFinish(c){
+  const f = c.finish; const s = stepState(c); const doneN = [!!c.leaverAck, s.handover, !!c.accountsSubmittedAt, !!f.finishedAt].filter(Boolean).length;
+  const left = CHECKS.filter(([k]) => !f.checks.includes(k)).length + f.assets.filter(a=>!a.returned).length;
+  return `<h1>마무리 전, 아래 항목을 확인해 주세요.</h1><p class="lead">장비 반납과 추가 확인 사항을 완료하면 퇴직 절차가 마무리됩니다.</p>
+  <div class="grid2"><div class="card"><h2>전체 진행 상황</h2><b style="font-size:22px">${doneN} / 4 완료</b><div class="progress" style="margin:8px 0"><div style="width:${doneN*25}%"></div></div>${!c.accounts.every(a=>a.decision)?'<div class="sub">계정 정리는 팀장님이 확인 중이에요. 기다리지 않고 마무리를 제출해도 됩니다.</div>':''}</div>
+    <div class="card"><h2>그동안 수고하셨습니다.</h2><p class="sub">함께한 시간 동안 정말 감사했습니다. 남은 절차를 완료해 주세요.</p></div></div>
+  <div class="card"><h2>1. 장비 반납 확인</h2><p class="sub">대여받은 회사 장비를 반납하고 체크해 주세요. IT가 받으면 "반납 완료"로 바뀝니다.</p><table><thead><tr><th></th><th>장비명</th><th>자산번호</th><th>반납 상태</th></tr></thead><tbody>${f.assets.map((a,i)=>`<tr><td><input type="checkbox" data-act="asset" data-i="${i}" ${a.returned?'checked':''} ${f.finishedAt?'disabled':''}></td><td>${a.kind}</td><td>${a.serial}</td><td>${a.itConfirmed?'<span class="tag g">반납 완료</span>':a.returned?'<span class="tag o">IT 확인 대기</span>':'<span class="tag r">미반납</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h2>2. 추가 확인 사항</h2>${CHECKS.slice(0,4).map(([k,t])=>`<label class="chk"><input type="checkbox" data-act="check" data-k="${k}" ${f.checks.includes(k)?'checked':''} ${f.finishedAt?'disabled':''}> ${t}</label>`).join('')}</div>
+  <div class="card"><h2>3. 최종 확인</h2>${CHECKS.slice(4).map(([k,t])=>`<label class="chk"><input type="checkbox" data-act="check" data-k="${k}" ${f.checks.includes(k)?'checked':''} ${f.finishedAt?'disabled':''}> ${t}</label>`).join('')}</div>
+  <div class="card"><h2>4. 추가 요청 사항 (선택)</h2><div class="field"><textarea id="finReq" maxlength="500" ${f.finishedAt?'disabled':''} placeholder="인사팀 또는 담당자에게 전달하고 싶은 내용">${esc(f.request)}</textarea></div></div>
+  <div class="row"><span class="sp"></span>${f.finishedAt?`<span class="tag g">${f.finishedAt} 제출 완료</span>`:`<span class="sub">${left?`체크하지 않은 항목이 ${left}개 있어요.`:''}</span><button class="btn pri" data-act="finish" ${left?'disabled':''}>퇴직 절차 완료 제출하기 →</button>`}</div>`;
+}
+
+/* ================= 관리자 계열: 할 일 ================= */
+function visibleCases(){
+  return S.cases.filter(c => !['closed','withdrawn'].includes(c.status) && (has('hr') || has('execute') || has('security') || has('admin') || isLead() && (leadOf(c)===S.me || S.me==='u01')));
+}
+function todos(){
+  const T = []; const cs = visibleCases();
+  if(isLead()){
+    for(const c of cs){ const L = U(c.leaver);
+      if(c.status==='pending_confirm') T.push({ c, t:'접수 확인', due:c.autoConfirmOn, d:`${c.autoConfirmOn} 지나면 퇴직일이 ${c.retireOn}로 자동 확정돼요`, step:1 });
+      const und = c.accounts.filter(a => !a.decision && !['blocked','deleted'].includes(a.status));
+      if(['scheduled','retired'].includes(c.status) && und.length && !c.legalHold?.on) T.push({ c, t:`계정 확인 ${und.length}개`, due:addDays(c.retireOn, S.settings.autoApplyDays), d:`${addDays(c.retireOn,S.settings.autoApplyDays)} 지나면 ${S.settings.retentionDays}일 보관 후 삭제돼요`, step:3 });
+      if(c.handover?.status==='submitted' && !c.handover.read) T.push({ c, t:'인수인계서 읽기', due:null, d:`기한 없음 · 퇴직일 ${c.retireOn}${S.today>c.retireOn?'이 지났어요':' 전에 읽어 주세요'}`, step:2, btn:'읽기' });
+      const holds = c.accounts.filter(a => a.status==='hold' && daysBetween(a.heldSince||S.today, S.today) >= S.settings.holdReaskDays);
+      if(holds.length) T.push({ c, t:`보류 재확인 ${holds.length}개`, due:null, d:`보류 ${S.settings.holdReaskDays}일이 지났어요. 계속 보류할지 정해 주세요`, step:3 });
+    }
+  }
+  if(has('execute')){
+    const listed = S.cases.flatMap(c => c.accounts.filter(a=>a.status==='listed').map(a=>({c,a})));
+    if(listed.length) T.push({ t:`이번 달 지울 계정 ${listed.length}개`, d:'기한 없음 · 처리하지 않으면 다음 달 할 일에 올라와요', go:'it' });
+    const assets = S.cases.flatMap(c => c.finish.assets.filter(a=>a.returned&&!a.itConfirmed).map(a=>({c,a})));
+    if(assets.length) T.push({ t:`장비 반납 확인 ${assets.length}개`, d:'퇴사자가 반납했다고 표시한 장비', go:'it' });
+    const blocked = S.cases.filter(c => c.status==='retired').length;
+    if(blocked) T.push({ t:`차단·좌석 반환 ${blocked}명`, d:'기한 없음 · 퇴직일이 지난 사람의 계정', go:'it' });
+  }
+  if(has('admin')){
+    const f = S.jobs.filter(j=>j.state==='failed').length; if(f) T.push({ t:`실패한 작업 ${f}건`, d:'기한 없음 · 다시 시도하거나 사람이 처리', go:'set' });
+  }
+  return T.sort((a,b) => (a.due||'9999').localeCompare(b.due||'9999'));
+}
+function viewTodo(){
+  const T = todos(); const cs = visibleCases(); const u = me();
+  const intro = has('hr') && !isLead() || S.me==='u14' ? `<h1>${u.name}님, 진행 중인 퇴직 ${cs.length}명이에요.</h1><p class="lead">알림은 메일로 가요. 여기서 할 일은 없어요.</p>` : `<h1>${u.name}님, 오늘 확인할 것이 ${T.length}건 있어요.</h1><p class="lead">${isLead()&&S.me!=='u01'?`${U(S.me).team} 퇴직만 보여요 · `:''}아무것도 하지 않으면 정해진 날짜에 자동으로 처리됩니다.</p>`;
+  return intro + `${isLead()||has('hr')?`<div class="row" style="margin-bottom:12px">${isLead()?'<button class="btn" data-act="intake" data-mode="team">팀원 퇴직 접수</button>':''}${has('hr')?'<button class="btn" data-act="intake" data-mode="hr">퇴직 접수</button><button class="btn red" data-act="intake" data-mode="emergency">긴급 퇴직 처리</button>':''}</div>`:''}
+  ${S.me==='u14'?'':`<div class="card"><h2>지금 할 일</h2>${T.length ? T.map(x => `<div class="todo"><span class="dot ${x.due && daysBetween(S.today,x.due)<=5?'r':''}"></span><div style="flex:1"><b>${x.c?U(x.c.leaver).name+' ':''}</b>${x.t} ${x.due?`<span class="dday">${dday(x.due)}</span>`:''}<div class="sub">${x.d}</div></div><button class="btn soft sm" data-act="${x.go?'tab':'openCase'}" data-tab="${x.go||''}" data-id="${x.c?.id||''}" data-step="${x.step||1}">${x.btn||(x.go?'열기':'확인하기')}</button></div>`).join('') : '<div class="todo"><span class="tag g">✓</span> 오늘 확인할 것이 없어요</div>'}</div>`}
+  <div class="card"><h2>진행 중인 퇴직 ${cs.length}명</h2>${cs.map(c => { const L = U(c.leaver); const s = stepState(c); return `<div class="prog"><div><b>${L.name}</b> ${c.emergency?'<span class="tag r">긴급</span>':''} ${c.legalHold?.on?'<span class="tag k">법적 보존</span>':''}<div class="sub">${L.team} · ${L.job} · ${L.no}</div></div><div>퇴직일 ${c.retireOn} <span class="dday ${c.retireOn>=S.today?'g':''}">${dday(c.retireOn)}</span></div><div class="steps4">${[s.intake,s.handover,s.accounts,s.finish].map(v=>v?'✓':'●').join(' ')}</div><div class="sub">${CASE_ST[c.status]}</div><div>${has('view')?`<button class="btn sm" data-act="openCase" data-id="${c.id}">상세</button>`:''}</div></div>`; }).join('') || '<p class="sub">없음</p>'}</div>`;
+}
+
+/* ================= 케이스 상세 (팀장·관리자) ================= */
+function viewCase(c){
+  const L = U(c.leaver); const step = UI.cstep || 1;
+  const canDecide = has('decide') && (leadOf(c)===S.me || S.me==='u01' || has('admin'));
+  let body = '';
+  if(step===1){
+    if(c.managerConfirmedOn) body = `<div class="card"><h2>퇴직일을 확인했습니다.</h2><div class="kv"><div>퇴직일</div><div>${c.retireOn}</div><div>확인일</div><div>${c.managerConfirmedOn}${c.autoConfirmed?' (기한 경과로 자동 확정)':''}</div><div>공지 범위</div><div>${c.noticeScope||'—'}</div><div>퇴직 유형</div><div>${c.type}</div></div></div>`;
+    else body = `<h1>${L.name}님의 퇴직 접수를 확인해 주세요.</h1><p class="lead">퇴직일과 공지 범위를 정합니다.</p><div class="grid2"><div class="card"><div class="kv"><div>퇴사자</div><div>${L.name} · ${L.job}</div><div>퇴직 유형</div><div>${c.type}</div><div>접수일</div><div>${c.receivedOn}</div><div>요청 퇴직일</div><div>${c.retireOn}</div><div>자동 확정일</div><div>${c.autoConfirmOn} <span class="sub">이날까지 확인이 없으면 자동 확정</span></div></div><div class="note" style="margin-top:10px">이 확인은 퇴사 승인이 아니라 퇴직일을 확정하는 것입니다.</div></div>
+      <div class="card">${canDecide||has('confirm')?`<div class="field"><label>퇴직일</label><input type="date" id="cfDate" value="${c.retireOn}"><div class="sub">${L.name}님 요청일 ${c.retireOn}</div></div><div class="field"><label>공지 범위</label><div class="pill">${['전사','부서','비공개'].map(x=>`<label><input type="radio" name="scope" value="${x}"><span>${x}</span></label>`).join('')}</div></div><button class="btn pri full" data-act="confirmIntake" data-id="${c.id}">접수 확인하기</button><div class="err" id="cfErr"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><button class="btn sm red" data-act="emergencyOn" data-id="${c.id}" ${c.emergency?'disabled':''}>긴급 모드</button><span class="sub">켜면 끌 수 없어요 · 모든 계정 즉시 차단</span></div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="withdraw" data-id="${c.id}">퇴직 철회</button><span class="sub">되돌릴 수 없어요</span></div>`:'<p class="sub">확인 권한이 없어요.</p>'}</div></div>`;
+  } else if(step===2){
+    const h = c.handover;
+    if(!h || h.status!=='submitted') body = `<div class="card"><h2>아직 인수인계서가 제출되지 않았어요.</h2><p class="sub">퇴사자가 작성 중입니다. ${h?.analyzed?`AI가 업무 후보 ${candOf(c).length}개를 찾았고, 퇴사자가 확인하는 중이에요.`:''}</p></div>`;
+    else body = handoverDoc(c);
+  } else if(step===3){
+    body = `<h1>${L.name}님 계정 ${c.accounts.length}개 중 ${c.accounts.filter(a=>!a.decision).length}개를 확인해 주세요.</h1><p class="lead">${c.accountsSubmittedAt?`${c.accountsSubmittedAt}에 퇴사자가 제안을 제출했어요.`:`${L.name}님이 아직 계정 정리를 제출하지 않았어요. 제출 전에도 확인할 수 있어요.`}</p>
+    ${c.legalHold?.on?`<div class="danger" style="margin-bottom:12px">🔒 법적 보존 중 — 이 사람의 계정 삭제·넘기기가 모두 멈춰 있습니다. (${esc(c.legalHold.reason)})</div>`:''}
+    ${c.accounts.map(a => accRow(c, a, canDecide)).join('') || '<div class="card sub">계정이 없어요. IT팀이 계정 목록을 올리면 여기에 나타나요.</div>'}`;
+  } else {
+    const f = c.finish;
+    body = `<div class="card"><h2>마무리</h2><div class="kv"><div>장비</div><div>${f.assets.map(a=>`${a.kind} ${a.serial} — ${a.itConfirmed?'반납 완료':a.returned?'IT 확인 대기':'미반납'}`).join('<br>')||'—'}</div><div>퇴사자 확인</div><div>${f.checks.length}/${CHECKS.length}</div><div>추가 요청</div><div>${esc(f.request)||'—'}</div><div>제출</div><div>${f.finishedAt||'아직'}</div></div>
+      ${has('admin')||canDecide?`<div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn pri" data-act="closeCase" data-id="${c.id}" ${f.finishedAt && c.accounts.every(a=>['deleted','seat_returned'].includes(a.status)||a.status==='hold')?'':'disabled'}>퇴직 건 끝내기</button></div><div class="sub" style="text-align:right">마무리 제출 + 모든 계정이 정리(또는 보류)돼야 끝낼 수 있어요.</div>`:''}</div>`;
+  }
+  return `<div class="row" style="margin-bottom:6px"><a href="#" data-act="back">할 일</a> / ${L.name}</div>
+    <div class="row" style="margin-bottom:14px"><h1 style="margin:0">${L.name}</h1><span class="sub">${L.team} · ${L.job}</span><span>퇴직일 ${c.retireOn}</span><span class="dday ${c.retireOn>=S.today?'g':''}">${dday(c.retireOn)}</span><span class="tag">${CASE_ST[c.status]}</span>${c.emergency?'<span class="tag r">긴급</span>':''}${c.legalHold?.on?'<span class="tag k">법적 보존</span>':''}</div>`
+    + stepper(c, step, true) + body;
+}
+function accRow(c, a, canDecide){
+  const L = U(c.leaver); const p = a.proposal; const d = a.decision;
+  const brief = a.brief ? `<div class="sub">✦ ${esc(a.brief)}</div>` : '';
+  const defTxt = d ? '' : `${addDays(c.retireOn, S.settings.autoApplyDays)} 지나면 ${S.settings.retentionDays}일 보관 후 삭제돼요`;
+  const editing = UI.editAcc===a.id;
+  return `<div class="acc ${d?'ok':''}"><div class="row"><b>${esc(a.app)}</b><span class="sub">${esc(a.ext)} · 최근 사용 ${a.lastLogin}${a.auto?' · 자동 조사로 찾음':''}</span><span class="sp"></span><span class="tag ${d?'g':''}">${ACC_ST[a.status]}</span></div>
+    <div class="sub" style="margin-top:4px">${L.name}님 제안: ${p?`${PROPOSAL[p.kind]}${p.recipient?` → ${U(p.recipient).name}`:''}${p.reason?` (${esc(p.reason)})`:''}`:'(제안 없음)'}</div>${brief}
+    ${d ? `<div style="margin-top:6px"><span class="tag g">확인함</span> ${ACC_ST[d.kind]||PROPOSAL[d.kind]} · ${d.by==='system'?'기본값':'팀장 결정 · '+U(d.by).name}${d.recipient?` → ${U(d.recipient).name}`:''} <span class="sub">${esc(d.reason||'')}</span>
+        ${['listed','deleted','seat_returned','blocked','deletable'].includes(a.status)||!canDecide?'':`<button class="btn sm" data-act="editAcc" data-id="${a.id}">다시 바꾸기 ▾</button>`}<div class="sub">계정을 막기(차단) 전까지 바꿀 수 있어요. 바꾼 이유는 기록에 남아요.</div></div>`
+      : `<div class="warn" style="margin-top:6px">확인 필요: ${p?'퇴사자 제안을 확인해 주세요.':'제안이 없어요. 정하지 않으면 '+S.settings.retentionDays+'일 보관 후 삭제돼요.'}<div class="sub">📅 ${defTxt}</div></div>
+        ${canDecide && !c.legalHold?.on ? `<div class="row" style="margin-top:8px"><button class="btn soft sm" data-act="decideQuick" data-id="${a.id}" data-case="${c.id}">${p?`제안대로 (${PROPOSAL[p.kind]})`:'보관 후 삭제로 진행'}</button><button class="btn sm" data-act="editAcc" data-id="${a.id}">바꾸기 ▾</button></div>`:''}`}
+    ${editing ? `<div class="card" style="margin:10px 0 0;background:#fafbf9"><div class="pill">${[['transfer_then_delete','넘기고 정리'],['retain_then_delete','보관 후 삭제'],['hold','보류'],['delete_now','바로 삭제']].map(([k,t])=>`<label><input type="radio" name="dk_${a.id}" value="${k}"><span>${t}</span></label>`).join('')}</div>
+      <div class="grid2"><div class="field"><label>받을 사람 (넘기고 정리일 때)</label><select id="dr_${a.id}"><option value="">선택</option>${USERS.filter(u=>u.team===L.team&&u.id!==c.leaver).map(u=>`<option value="${u.id}">${u.name} · ${u.job}</option>`).join('')}</select></div><div class="field"><label>이유 (필수)</label><input id="dx_${a.id}" placeholder="바꾼 이유는 기록에 남아요"></div></div>
+      <div class="row"><span class="sp"></span><button class="btn" data-act="editAcc" data-id="">취소</button><button class="btn pri" data-act="decide" data-id="${a.id}" data-case="${c.id}">저장</button></div><div class="err" id="de_${a.id}"></div></div>`:''}</div>`;
+}
+function handoverDoc(c){
+  const L = U(c.leaver); const h = c.handover; const dg = h.digest;
+  const head = `<h1>${L.name}님의 인수인계서</h1><div class="row"><span class="sub">읽기 전용입니다. 꼬리표로 누가 쓴 문장인지 볼 수 있어요.</span><span class="sp"></span><button class="btn pri" data-act="print">인수인계서 출력하기(PDF)</button></div><p class="sub">버전 ${h.version||1} · ${L.name} · ${h.submittedAt}</p>`;
+  if(!dg) return head + `<div class="card">직접 작성한 인수인계서 (${h.items.length}개 항목)</div>`;
+  return head + `<div class="digest"><div class="row"><span class="tag ai">✦ AI 정리</span><b style="font-size:17px">한눈에 보기</b><span class="sp"></span><span class="sub">AI가 퇴사자 답변과 자료 근거로 정리했어요. 자료에 없는 것은 "확인이 필요한 것"으로 남겨요.</span></div><p>${esc(dg.summary)}</p>
+    <div class="grid2"><div><b class="sub">후임자 첫 주에 할 일</b><ol style="margin:4px 0;padding-left:20px">${dg.first.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div><b class="sub">전체에서 조심할 것</b><ul class="c">${dg.careful.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
+    <h2>업무별 상세 ${dg.items.length}개</h2>
+    ${dg.items.map((it,i) => `<div class="item"><div class="row"><b style="font-size:16px">${i+1}. ${esc(it.title)}</b><span class="tag g">${esc(it.cycle)}</span><span class="sp"></span><span class="tag">본인 작성</span><span class="tag ai">✦ AI 정리</span></div><p>${esc(it.desc)}</p>
+      <div class="grid2"><div><b class="sub">절차 (단계별)</b><ol style="margin:2px 0;padding-left:20px">${it.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><b class="sub">주의할 점</b>${it.careful.length?`<ul class="c">${it.careful.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<div>-</div>'}</div>
+      <div><b class="sub">일정·마감</b><div>${esc(it.when)}</div><b class="sub">이 일이 멈추면</b><div>${esc(it.stop)}</div><b class="sub">관련자</b><ul class="c">${it.people.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b class="sub">시스템·계정</b><ul class="c">${it.systems.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      <div class="ask"><b>확인이 필요한 것 (자료·답변에 없음)</b><ul class="c">${it.ask.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="sub" style="margin-top:6px">⌄ 퇴사자가 직접 한 답 ${it.answers||0}개 · 자료 근거 ${it.evidence||1}개 — AI 정리의 바탕</div></div>`).join('')}`;
+}
+function buildDigest(c){ // 김퇴직 제출 시: 답변·근거로 만든 요약 (AI 대신 규칙)
+  const h = c.handover; const L = U(c.leaver);
+  const yes = candOf(c).filter(x => ['yes','merge'].includes(h.answers[x.id]));
+  const highs = yes.filter(x=>x.imp==='high');
+  const sysHints = ['구글 애즈','노션','Apps Script','웹후크','API 키','Figma'];
+  return {
+    summary:`${L.name}(${L.team}, ${L.job}, 퇴직일 ${c.retireOn})가 맡던 업무는 ${yes.length}건이다: ${yes.slice(0,5).map(x=>x.task+(x.cycle?`(${x.cycle})`:'')).join(', ')}${yes.length>5?' 외':''}. 이 중 중요도 높음은 ${highs.length}건이다. ${yes.some(x=>/결제|API|웹후크|소유/.test(x.task))?'퇴사자 계정·법인카드에 묶인 결제 수단·자동화·API 키가 있어 퇴직일 전 권한·소유권 이전이 가장 급하다.':''}`,
+    first: yes.filter(x=>/결제|소유|API|Apps|웹후크/.test(x.task)).map(x=>`퇴직일(${c.retireOn}) 전에 '${x.task}'의 권한·소유를 후임자에게 옮길 것.`).concat(yes.filter(x=>x.cycle).slice(0,3).map(x=>`첫 ${x.cycle} — '${x.task}'를 퇴사자 옆에서 직접 해 볼 것.`)),
+    careful: yes.filter(x=>x.imp==='high').map(x=>`${x.task}: ${x.ev[0][1]}`),
+    items: yes.map(x => { const d = h.details[x.id]||{}; return { title:x.task, cycle:x.cycle||'수시', desc:x.clue.replace('자료를 보니 ',''), steps: d.flow ? d.flow.split(/[\n.→]/).map(s=>s.trim()).filter(Boolean) : ['(답변 없음 — 아래 근거로 정리)'], careful: d.tacit ? [d.tacit] : [], when: x.cycle||'자료에 없음', stop: d.who ? `${d.who}이(가) 먼저 알아챈다.` : '자료에 없음', people: d.who?[d.who]:[`${L.name}(${L.team}) — 현재 담당자`], systems: d.login ? [d.login] : sysHints.filter(s=>x.clue.includes(s)||x.ev.some(e=>e[1].includes(s))), ask: DETAIL_QS.filter(([k])=>!d[k]).map(([,q])=>q), answers: DETAIL_QS.filter(([k])=>d[k]).length, evidence:x.ev.length }; }),
+  };
+}
+
+/* ================= IT ================= */
+function viewIT(){
+  const listed = S.cases.flatMap(c => c.accounts.filter(a=>a.status==='listed').map(a=>({c,a})));
+  const assets = S.cases.flatMap(c => c.finish.assets.map((a,i)=>({c,a,i})).filter(x=>x.a.returned && !x.a.itConfirmed));
+  const sel = UI.itCase || S.cases.find(c=>c.status!=='closed')?.id;
+  const c = caseOf(sel);
+  return `<h1>계정 정리</h1><p class="lead">이번 달 지울 계정, 장비 반납, 계정 목록 올리기.</p>
+  <div class="card"><h2>이번 달 지울 계정 ${listed.length}개</h2><p class="sub">선행 조건(인수인계 제출·판단·이관 수령·보존 기간·법적 보존 해제)을 모두 충족한 계정만 올라옵니다. 앱의 삭제 조건을 확인해 계정별로 표시해 주세요.</p>
+    ${listed.length?`<table><thead><tr><th>퇴사자</th><th>앱</th><th>계정</th><th>근거</th><th></th></tr></thead><tbody>${listed.map(({c,a})=>`<tr><td>${U(c.leaver).name}<div class="sub">퇴직일 ${c.retireOn}</div></td><td>${esc(a.app)}</td><td>${esc(a.ext)}</td><td class="sub">${a.decision?`${ACC_ST[a.decision.kind]||a.decision.kind} · ${a.decision.by==='system'?'기본값':U(a.decision.by).name}`:'—'}${a.retentionUntil?` · 보관 만료 ${a.retentionUntil}`:''}</td><td><button class="btn sm pri" data-act="itDone" data-case="${c.id}" data-id="${a.id}" data-v="deleted">삭제 완료</button> <button class="btn sm" data-act="itDone" data-case="${c.id}" data-id="${a.id}" data-v="seat_returned">좌석 반환 완료</button> <button class="btn sm red" data-act="itDone" data-case="${c.id}" data-id="${a.id}" data-v="hold">보류(사유)</button></td></tr>`).join('')}</tbody></table>`:'<p class="sub">지금은 없어요. 설정 › 오늘 날짜를 옮기고 [지금 점검]을 누르면 기한이 지난 계정이 올라옵니다.</p>'}</div>
+  <div class="card"><h2>장비 반납 확인 ${assets.length}개</h2>${assets.length?assets.map(({c,a,i})=>`<div class="todo"><div style="flex:1"><b>${U(c.leaver).name}</b> · ${a.kind} ${a.serial}<div class="sub">퇴사자가 반납했다고 표시함</div></div><button class="btn sm pri" data-act="assetOk" data-case="${c.id}" data-i="${i}">받았어요</button></div>`).join(''):'<p class="sub">없음</p>'}</div>
+  <div class="card"><h2>퇴직 건별 계정 목록</h2><div class="row"><select id="itCase">${S.cases.filter(c=>c.status!=='closed').map(k=>`<option value="${k.id}" ${k.id===sel?'selected':''}>${U(k.leaver).name} · 퇴직일 ${k.retireOn}</option>`).join('')}</select><span class="sp"></span><label class="btn">계정 목록 올리기(CSV)<input type="file" id="accCsv" accept=".csv" style="display:none"></label><button class="btn sm" data-act="csvSample">샘플</button></div>
+    <p class="sub">CSV 열: 앱,계정,최근 사용일 — IdP 연동이 닿지 않는 계정을 사람이 놓치지 않게 올립니다.</p>
+    ${c?`<table><thead><tr><th>앱</th><th>계정</th><th>최근 사용</th><th>상태</th><th>판단</th></tr></thead><tbody>${c.accounts.map(a=>`<tr><td>${esc(a.app)}</td><td>${esc(a.ext)}</td><td>${a.lastLogin}</td><td><span class="tag">${ACC_ST[a.status]}</span></td><td class="sub">${a.decision?esc(a.decision.reason||''):'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="sub">없음</td></tr>'}</tbody></table>`:''}</div>`;
+}
+
+/* ================= 보안 ================= */
+function viewSec(){
+  const t = UI.tab==='legal' ? 'legal' : UI.secTab;
+  const tabs = `<div class="substeps">${[['legal','법적 보존'],['stale','오래된 보류'],['log','변경 기록'],['metric','지표']].map(([k,n])=>`<button class="${t===k?'on':''}" data-act="secTab" data-k="${k}">${n}</button>`).join('')}</div>`;
+  const canSec = has('security');
+  if(t==='legal'){
+    const on = S.cases.filter(c=>c.legalHold?.on); const prog = S.cases.filter(c=>!c.legalHold?.on && !['closed','withdrawn'].includes(c.status));
+    return tabs + `<h1>삭제를 멈춰야 할 퇴직 건이 있나요?</h1><p class="lead">법적 보존을 켜면 그 사람의 계정 삭제·넘기기가 모두 멈춥니다. 끄면 다음 날 점검부터 다시 진행돼요.</p>
+    <div class="card"><h2>🔒 법적 보존 중 ${on.length}건</h2><table><thead><tr><th>이름</th><th>팀</th><th>켠 날</th><th>사유</th><th></th></tr></thead><tbody>${on.map(c=>`<tr><td>${U(c.leaver).name}</td><td>${U(c.leaver).team}</td><td>${c.legalHold.since}</td><td>${esc(c.legalHold.reason)} · ${U(c.legalHold.by).name}</td><td>${canSec?`<button class="btn sm" data-act="holdOff" data-id="${c.id}">끄기</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="sub">없음</td></tr>'}</tbody></table></div>
+    <div class="card"><h2>진행 중인 퇴직 ${prog.length}건</h2><table><thead><tr><th>이름</th><th>팀</th><th>퇴직일</th><th>상태</th><th>법적 보존</th></tr></thead><tbody>${prog.map(c=>`<tr><td>${U(c.leaver).name}</td><td>${U(c.leaver).team}</td><td>${c.retireOn} <span class="dday">${dday(c.retireOn)}</span></td><td>${CASE_ST[c.status]}</td><td>${c.managerConfirmedOn?(canSec?`<button class="btn sm red" data-act="holdOn" data-id="${c.id}">켜기</button>`:''):'<span class="sub">퇴직일 확정 뒤 켤 수 있어요</span>'}</td></tr>`).join('')}</tbody></table><p class="sub">법적 보존은 변경 기록에 남고, 보안 담당만 켜고 끌 수 있어요.</p></div>`;
+  }
+  if(t==='stale'){
+    const holds = S.cases.flatMap(c => c.accounts.filter(a=>a.status==='hold').map(a=>({c,a})));
+    return tabs + `<h1>오래된 보류</h1><p class="lead">보류는 ${S.settings.holdReaskDays}일마다 다시 묻습니다. 무한 보류를 막는 화면이에요.</p><div class="card"><table><thead><tr><th>퇴사자</th><th>앱</th><th>보류 사유</th><th>보류 시작</th><th>경과</th><th></th></tr></thead><tbody>${holds.map(({c,a})=>{ const n = daysBetween(a.heldSince||S.today, S.today); return `<tr><td>${U(c.leaver).name}</td><td>${esc(a.app)} <span class="sub">${esc(a.ext)}</span></td><td>${esc(a.decision?.reason||'')}</td><td>${a.heldSince||'—'}</td><td>${n>=S.settings.holdReaskDays?`<span class="tag r">${n}일</span>`:n+'일'}</td><td><button class="btn sm" data-act="openCase" data-id="${c.id}" data-step="3">열기</button></td></tr>`; }).join('')||'<tr><td colspan="6" class="sub">없음</td></tr>'}</tbody></table></div>`;
+  }
+  if(t==='log'){
+    const q = UI.auditQ.toLowerCase(); const rows = [...S.audit].reverse().filter(a => !q || [a.action,a.target,a.detail,U(a.actor)?.name].join(' ').toLowerCase().includes(q));
+    return tabs + `<h1>변경 기록</h1><p class="lead">모든 상태 변경이 남습니다. 기록은 추가만 되고 고치거나 지울 수 없어요.</p><div class="card"><div class="row" style="margin-bottom:8px"><input id="auditQ" placeholder="검색" value="${esc(UI.auditQ)}" style="padding:7px 10px;border:1px solid var(--line2);border-radius:8px"><span class="sp"></span><button class="btn sm" data-act="auditCsv">CSV 내보내기</button></div>
+      <table><thead><tr><th>언제</th><th>누가</th><th>대상</th><th>무엇을</th><th>내용</th></tr></thead><tbody>${rows.map(a=>`<tr><td class="sub">${a.at.replace('T',' ')}</td><td>${a.actor==='system'?'시스템':U(a.actor)?.name||a.actor}</td><td>${esc(a.target)}</td><td><b>${esc(a.action)}</b></td><td class="sub">${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="5" class="sub">없음</td></tr>'}</tbody></table></div>`;
+  }
+  const all = S.cases.flatMap(c=>c.accounts);
+  const by = s => all.filter(a=>a.status===s).length;
+  return tabs + `<h1>지표</h1><p class="lead">숫자만 보여줍니다. 평가나 순위는 하지 않아요.</p><div class="grid3">
+    ${[['진행 중인 퇴직', S.cases.filter(c=>!['closed','withdrawn'].includes(c.status)).length],['계정 전체', all.length],['확인 전·제안됨', by('undecided')+by('proposed')],['보관 후 삭제 대기', by('retain_then_delete')],['보류', by('hold')],['삭제 완료·좌석 반환', by('deleted')+by('seat_returned')],['차단', by('blocked')],['이번 달 목록', by('listed')],['법적 보존', S.cases.filter(c=>c.legalHold?.on).length]].map(([k,v])=>`<div class="card"><div class="sub">${k}</div><div style="font-size:28px">${v}</div></div>`).join('')}</div>`;
+}
+
+/* ================= 설정 (슈퍼관리자) ================= */
+function viewSet(){
+  const t = UI.setTab;
+  const tabs = `<div class="substeps">${[['todo','실패한 작업·알림'],['perm','권한'],['def','기본값'],['clock','날짜·점검']].map(([k,n])=>`<button class="${t===k?'on':''}" data-act="setTab" data-k="${k}">${n}</button>`).join('')}</div>`;
+  if(t==='todo'){
+    const f = S.jobs.filter(j=>j.state==='failed');
+    return tabs + `<h1>실패한 작업 ${f.length}건이 있어요.</h1><p class="lead">여러 번 다시 시도했는데도 안 된 작업입니다. 원인을 보고 다시 시도하거나 사람이 처리해 주세요.</p>
+    <div class="card"><div class="row" style="margin-bottom:8px"><span class="sp"></span><button class="btn" data-act="poll">↻ 지금 점검 실행</button></div><table><thead><tr><th>작업</th><th>대상</th><th>마지막 시도</th><th>원인</th><th>다시 시도</th></tr></thead><tbody>${f.map(j=>{ const c = caseOf(j.caseId); const a = c?.accounts.find(x=>x.id===j.accountId); return `<tr><td><b>${j.label}</b><div class="sub">${j.detail}</div></td><td>${U(c.leaver).name}<div class="sub">${a?.app||''}</div></td><td class="sub">${j.at.replace('T',' ')}<br>${j.attempts}번 시도</td><td><span class="tag r">처리 오류</span><div class="sub">${esc(j.error)}</div></td><td><button class="btn sm" data-act="retry" data-id="${j.id}">다시 시도</button> <button class="btn sm" data-act="human" data-id="${j.id}">사람이 처리함</button></td></tr>`; }).join('')||'<tr><td colspan="5" class="sub">없음</td></tr>'}</tbody></table>
+    <p class="sub">실패한 작업은 최대 3번 자동으로 다시 시도되고, 그 뒤에는 여기서 확인해 직접 다시 시도하거나 사람이 처리해 주세요. AI가 없어도 멈추지 않습니다 — "사람이 처리함"은 AI 없이 메타데이터로 이유를 만듭니다.</p>
+    <label class="row"><span class="sw"><input type="checkbox" data-act="aiToggle" ${S.settings.aiConnected?'checked':''}><span></span></span> AI 연결됨 (시연: 켜면 다시 시도가 성공)</label></div>`;
+  }
+  if(t==='perm'){
+    const admins = USERS.filter(u => (S.perms[u.id]||[]).length); const users = USERS.filter(u => !(S.perms[u.id]||[]).length && !S.cases.some(c=>c.leaver===u.id && ['retired','closed'].includes(c.status)));
+    return tabs + `<h1>관리자에게 기능을 켜고 꺼요</h1><p class="lead">사용자는 일반 직원(퇴직 신청자)이에요. 기능이 하나라도 켜지면 관리자가 돼요. 스위치를 바꾸면 바로 저장되고 변경 기록에 남아요.</p>
+    <div class="card"><h2>관리자 ${admins.length}명</h2><div style="overflow:auto"><table><thead><tr><th>관리자</th>${PERMS.map(p=>`<th>${PERM_LABEL[p]}</th>`).join('')}</tr></thead><tbody>${admins.map(u=>`<tr><td><b>${u.name}</b>${u.id===S.me?' (나)':''}<div class="sub">${u.team}${isLead(u.id)?' (팀장)':''} · ${u.job}</div></td>${PERMS.map(p=>`<td><label class="sw"><input type="checkbox" data-act="perm" data-u="${u.id}" data-p="${p}" ${has(p,u.id)?'checked':''} ${u.id===S.me&&p==='admin'?'disabled':''}><span></span></label></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+    <div class="card"><h2>사용자 ${users.length}명</h2>${users.map(u=>`<div class="todo"><div style="flex:1"><b>${u.name}</b> <span class="sub">${u.no} · ${u.team} · ${u.job}</span></div>${S.cases.some(c=>c.leaver===u.id&&!['closed','withdrawn'].includes(c.status))?'<span class="tag o">퇴직 진행 중</span>':''}<button class="btn sm" data-act="perm" data-u="${u.id}" data-p="view" data-on="1">관리자로 지정 (열람)</button></div>`).join('')}</div>
+    <div class="card"><h2>기능마다 열리는 것</h2>${PERMS.map(p=>`<div><b>${PERM_LABEL[p]}</b> — <span class="sub">${PERM_DESC[p]}</span></div>`).join('')}<p class="sub">팀장 역할은 조직(팀의 팀장)에서 정해져요.</p></div>`;
+  }
+  if(t==='def'){
+    const st = S.settings;
+    return tabs + `<h1>기본값</h1><div class="card"><div class="grid2"><div class="field"><label>보관 기간 (일)</label><input type="number" id="d_ret" value="${st.retentionDays}"></div><div class="field"><label>접수 확인 기한 (일)</label><input type="number" id="d_conf" value="${st.confirmDays}"></div><div class="field"><label>팀장 확인 유예 (퇴직일 뒤, 일)</label><input type="number" id="d_auto" value="${st.autoApplyDays}"></div><div class="field"><label>보류 재질문 (일마다)</label><input type="number" id="d_hold" value="${st.holdReaskDays}"></div></div><button class="btn pri" data-act="saveDef">저장</button></div>`;
+  }
+  return tabs + `<h1>날짜·점검</h1><div class="card"><p class="sub">규칙 엔진은 "지금 상태와 오늘 날짜로 해야 할 일"을 매번 다시 계산합니다. 같은 날 두 번 돌려도 결과가 같아요. 개발 모드에서는 오늘 날짜를 바꿔 시간이 흐르는 걸 시연할 수 있어요.</p>
+    <div class="row"><input type="date" id="clock" value="${S.today}" style="padding:7px 10px;border:1px solid var(--line2);border-radius:8px"><button class="btn" data-act="setClock">오늘 날짜 덮어쓰기</button><button class="btn sm" data-act="plus" data-n="7">+7일</button><button class="btn sm" data-act="plus" data-n="30">+30일</button><button class="btn sm" data-act="plus" data-n="60">+60일</button><span class="sp"></span><button class="btn pri" data-act="poll">지금 점검</button></div>
+    <p class="sub">마지막 점검: ${S.lastPoll?S.lastPoll.replace('T',' '):'없음'}</p>${UI.pollOut?`<div class="note"><b>점검 결과</b><ul class="c">${UI.pollOut.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>할 일 없음</li>'}</ul></div>`:''}
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><button class="btn red" data-act="reset">시연 데이터 초기화</button></div>`;
+}
+
+/* ================= 수신함(개발) ================= */
+function viewInbox(){
+  const list = [...S.mails].reverse(); const sel = S.mails.find(m=>m.id===UI.mailSel) || list[0];
+  return `<div class="row"><h1 style="margin:0">수신함 (개발)</h1><span class="sp"></span><a href="#" data-act="tab" data-tab="todo">← 돌아가기</a></div><p class="lead">개발 모드 가짜 수신함입니다. 실제 메일은 발송되지 않습니다.</p>
+  <div class="mail"><div>${list.map(m=>`<div class="mi ${sel?.id===m.id?'on':''}" data-act="mailSel" data-id="${m.id}"><div class="row"><span class="tag">${m.kind}</span><span class="sp"></span><span class="sub">${m.at.replace('T',' ')}</span></div><div style="font-size:13px;margin-top:4px">${esc(m.subject)}</div><div class="sub">받는 사람: ${esc(m.to)}</div></div>`).join('')||'<p class="sub">없음</p>'}</div>
+  <div class="card">${sel?`<div class="sub">받는 사람: ${esc(sel.to)} · ${sel.at.replace('T',' ')}</div><h2 style="margin-top:6px">${esc(sel.subject)}</h2><pre class="mb">${esc(sel.body)}</pre><div class="sub">이 메일은 S기업 퇴직 절차가 자동으로 보냈습니다.</div>`:'메일을 고르세요.'}</div></div>`;
+}
+
+/* ================= 이벤트 ================= */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id==='userSwitch'){ S.me = t.value; UI.caseId=null; UI.step=null; UI.sub=1; UI.tab='todo'; UI.cstep=1; save(); render(); window.scrollTo(0,0); return; }
+  if(t.id==='itCase'){ UI.itCase = t.value; render(); return; }
+  if(t.dataset.actChange==='propRecipient'){ const c = myCase(); const a = c.accounts.find(x=>x.id===t.dataset.id); a.proposal.recipient = t.value; save(); return; }
+  if(t.dataset.actChange==='propReason'){ const c = myCase(); const a = c.accounts.find(x=>x.id===t.dataset.id); a.proposal.reason = t.value; save(); return; }
+  if(t.dataset.detail){ const c = myCase(); c.handover.details[t.dataset.detail] = c.handover.details[t.dataset.detail]||{}; c.handover.details[t.dataset.detail][t.dataset.k] = t.value.trim(); save(); render(); return; }
+  if(t.id==='finReq'){ myCase().finish.request = t.value; save(); return; }
+  if(['upFile','upMail','upCal'].includes(t.id)){ const c = myCase(); const kind = t.id==='upMail'?'mail':t.id==='upCal'?'cal':'file'; [...t.files].forEach(f => { const rec = { name:f.name, kind, size:f.size, added:true }; c.handover.uploads.push(rec); if(/\.(txt|md|csv)$/i.test(f.name)){ const r = new FileReader(); r.onload = () => { rec.text = String(r.result).slice(0,4000); save(); }; r.readAsText(f); } }); c.handover.analyzed = false; save(); render(); toast(`${t.files.length}개 올렸어요. 시연에서는 내 파일 이름·내용은 보이지만, 업무 후보는 실제 앱이 만든 예시를 씁니다.`); return; }
+  if(t.id==='accCsv'){ const f = t.files[0]; if(!f) return; const r = new FileReader(); r.onload = () => importAccounts(String(r.result)); r.readAsText(f); return; }
+  if(t.id==='auditQ'){ UI.auditQ = t.value; render(); }
+});
+function importAccounts(text){
+  const c = caseOf(UI.itCase || S.cases.find(k=>k.status!=='closed').id);
+  const lines = text.replace(/\r/g,'').split('\n').filter(Boolean); const head = lines.shift().split(',').map(s=>s.trim());
+  if(!['앱','계정','최근 사용일'].every(h=>head.includes(h))){ openModal(`<div class="modal"><h2>파일 전체를 받지 않았습니다</h2><p>필수 열: 앱, 계정, 최근 사용일</p><div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); return; }
+  let n=0, dup=0; for(const l of lines){ const v = l.split(',').map(s=>s.trim()); const o = Object.fromEntries(head.map((h,i)=>[h,v[i]])); if(c.accounts.some(a=>a.app===o['앱']&&a.ext===o['계정'])){ dup++; continue; } c.accounts.push(...seedAccounts([[o['앱'],o['계정'],o['최근 사용일']]])); n++; }
+  audit('계정 목록 올리기', U(c.leaver).name, `추가 ${n} · 중복 ${dup}`); save(); render(); toast(`${U(c.leaver).name}: 계정 ${n}개 추가 · 중복 ${dup}`);
+}
+document.addEventListener('input', e => { if(e.target.id==='auditQ'){ UI.auditQ = e.target.value; clearTimeout(e.target._d); e.target._d=setTimeout(()=>{ render(); const q=$('#auditQ'); q.focus(); q.setSelectionRange(q.value.length,q.value.length); },300); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const act = el.dataset.act; const c = myCase();
+  const H = {
+    home(){ UI.caseId=null; UI.tab='todo'; UI.step=null; render(); },
+    tab(){ e.preventDefault(); UI.tab = el.dataset.tab; UI.caseId=null; if(UI.tab==='sec') UI.secTab = UI.secTab||'legal'; render(); window.scrollTo(0,0); },
+    inbox(){ e.preventDefault(); UI.tab='inbox'; UI.caseId=null; render(); },
+    mailSel(){ UI.mailSel = +el.dataset.id; render(); },
+    step(){ UI.step = +el.dataset.n; render(); window.scrollTo(0,0); },
+    sub(){ UI.sub = +el.dataset.n; render(); window.scrollTo(0,0); },
+    howto(){ e.preventDefault(); openModal(`<div class="modal"><h2>인수인계 방법 (35초)</h2><ol><li>기억을 더듬지 말고 자료부터 올려요 — 파일, 메일, 일정.</li><li>AI가 자료를 읽고 "이런 일 하셨죠?"라고 물어요. 맞아요/아니에요만 눌러요.</li><li>맞는 업무마다 질문 4개에 답해요. 건너뛰어도 돼요.</li><li>검토하고 제출하면 팀장님이 읽어요. 퇴직일까지 고칠 수 있어요.</li></ol><p class="sub">AI는 자료에 없는 것을 지어내지 않고 "확인이 필요한 것"으로 남깁니다.</p><div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); },
+    closeModal(){ closeModal(); },
+    ack(){ if(!$('#ackChk').checked) return toast('확인 체크박스를 눌러 주세요.'); c.leaverAck = S.today; audit('퇴사자 접수 확인', me().name, `퇴직일 ${c.retireOn}`); save(); UI.step=2; render(); toast('접수를 확인했어요. 기록에 남았습니다.'); },
+    changeDate(){ openModal(`<div class="modal"><h2>퇴직일 바꾸기</h2><p class="sub">팀장님이 확정하기 전에는 직접 바꿀 수 있어요.</p><div class="field"><input type="date" id="newDate" min="${addDays(S.today,1)}" value="${c.retireOn}"></div><div class="foot"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="saveDate">저장</button></div></div>`); },
+    saveDate(){ const v = $('#newDate').value; if(!isDate(v) || v<=S.today) return toast('오늘 이후 날짜를 골라 주세요.'); const old = c.retireOn; c.retireOn = v; c.autoConfirmOn = addDays(v,-3); audit('희망 퇴직일 변경', me().name, `${old} → ${v}`); mail(U(leadOf(c)).name, `[S기업 퇴직 절차] ${me().name}님 희망 퇴직일 변경`, `${old} → ${v}`); closeModal(); save(); render(); },
+    analyze(){ if(!c.handover.uploads.length) return toast('자료를 하나 이상 올려 주세요.'); UI.analyzing = 5; render(); const tick = () => { UI.analyzing += 19; if(UI.analyzing >= 100){ UI.analyzing = 0; c.handover.analyzed = true; if(c.leaver!=='u03') c.handover.candidates = fallbackCandidates(c.handover); const n = candOf(c).length; audit('AI 업무 후보 찾기', me().name, `자료 ${c.handover.uploads.length}개 → 후보 ${n}개`); save(); render(); toast(c.leaver==='u03' ? `업무 후보 ${n}개를 찾았어요.` : `후보 ${n}개 — 시연: 실제 AI 예시는 김퇴직 케이스에만 있어, 올린 파일의 줄머리로 후보를 뽑았어요.`); } else { render(); setTimeout(tick, 350); } }; setTimeout(tick, 350); },
+    preview(){ const f = c.handover.uploads[+el.dataset.i]; openModal(`<div class="modal"><h2>${esc(f.name)}</h2><pre class="mb" style="max-height:50vh;overflow:auto;background:#f7f7f5;padding:12px;border-radius:8px">${esc(f.text)}</pre><div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); },
+    rmUp(){ c.handover.uploads.splice(+el.dataset.i,1); save(); render(); },
+    cand(){ c.handover.answers[el.dataset.id] = el.dataset.v; save(); render(); },
+    dIdx(){ UI.detailIdx = Math.max(0, +el.dataset.n); render(); window.scrollTo(0,0); },
+    submitHandover(){ const h = c.handover; h.status='submitted'; h.submittedAt=S.today; h.version=(h.version||0)+1; h.digest = buildDigest(c); h.items = h.digest.items; h.read=false; h.uploads.forEach(u=>{ if(u.kind==='mail') u.deleted=true; }); audit('인수인계서 제출', me().name, `v${h.version} · 업무 ${h.items.length}개 · 메일 사본 삭제`); mail(U(leadOf(c)).name, `[S기업 퇴직 절차] ${me().name}님 인수인계서 제출`, `인수인계서 v${h.version}가 제출되었습니다. 할 일 › 인수인계서 읽기에서 확인해 주세요.`, 'HANDOVER_SUBMITTED'); save(); render(); toast('제출했어요. 팀장님 할 일에 "인수인계서 읽기"가 올라갔어요. 메일 사본은 삭제됐어요.'); },
+    reopenHandover(){ c.handover.status='draft'; audit('인수인계서 수정 시작', me().name, ''); save(); render(); },
+    propKind(){ const a = c.accounts.find(x=>x.id===el.dataset.id); a.proposal = { ...(a.proposal||{}), kind:el.querySelector?.('input')?.value || e.target.value }; a.status='proposed'; save(); render(); },
+    saasList(){ e.preventDefault(); const apps = [...new Set(S.cases.flatMap(k=>k.accounts.map(a=>a.app)))]; openModal(`<div class="modal"><h2>SaaS 리스트</h2><table><tbody>${apps.map(a=>`<tr><td>${esc(a)}</td><td class="sub">담당: 서담당 (IT 운영·SaaS 관리) · s10012@s-corp.example</td></tr>`).join('')}</tbody></table><div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); },
+    submitAccounts(){ const bad = c.accounts.find(a => a.proposal?.kind==='transfer' && !a.proposal.recipient || a.proposal?.kind==='hold' && !a.proposal.reason?.trim()); if(bad){ $('#accErr').textContent = `${bad.app}: ${bad.proposal.kind==='transfer'?'받을 사람을 골라 주세요.':'보류 사유를 적어 주세요.'}`; return; } c.accountsSubmittedAt = S.today; audit('계정 정리 제출', me().name, c.accounts.map(a=>`${a.app}:${a.proposal?PROPOSAL[a.proposal.kind]:'제안 없음'}`).join(', ')); mail(U(leadOf(c)).name, `[S기업 퇴직 절차] ${me().name}님 계정 정리 제출`, '계정 확인을 해 주세요. 정하지 않으면 기본값(보관 후 삭제)이 적용됩니다.'); save(); UI.step=4; render(); toast('제출했어요.'); },
+    asset(){ c.finish.assets[+el.dataset.i].returned = e.target.checked; save(); render(); },
+    check(){ const k = el.dataset.k; const arr = c.finish.checks; if(e.target.checked){ if(!arr.includes(k)) arr.push(k); } else arr.splice(arr.indexOf(k),1); save(); render(); },
+    finish(){ c.finish.request = $('#finReq').value; c.finish.finishedAt = S.today; audit('마무리 제출', me().name, `체크 ${c.finish.checks.length} · 장비 ${c.finish.assets.length}`); mail('배인사, '+U(leadOf(c)).name, `[S기업 퇴직 절차] ${me().name}님 마무리 제출`, c.finish.request||'추가 요청 없음'); save(); render(); toast('퇴직 절차 마무리를 제출했어요. 그동안 수고하셨습니다.'); },
+    selfApply(){ const d = $('#selfDate').value; if(!isDate(d) || d<=S.today) return toast('희망 퇴직일을 골라 주세요.'); newCase(S.me, d, $('#selfReason').value, '자발', false); render(); },
+    openCase(){ UI.caseId = el.dataset.id; UI.cstep = +(el.dataset.step||1); if(UI.cstep===2){ const k = caseOf(UI.caseId); if(k.handover?.status==='submitted' && isLead() && !k.handover.read){ k.handover.read = true; audit('인수인계서 열람', U(k.leaver).name, me().name); save(); } } render(); window.scrollTo(0,0); },
+    back(){ e.preventDefault(); UI.caseId=null; render(); },
+    cstep(){ UI.cstep = +el.dataset.n; if(UI.cstep===2){ const k = caseOf(UI.caseId); if(k.handover?.status==='submitted' && isLead() && !k.handover.read){ k.handover.read=true; audit('인수인계서 열람', U(k.leaver).name, me().name); save(); } } render(); },
+    confirmIntake(){ const k = caseOf(el.dataset.id); const scope = document.querySelector('input[name=scope]:checked')?.value; const d = $('#cfDate').value; if(!scope){ $('#cfErr').textContent='공지 범위를 골라 주세요.'; return; } if(!isDate(d) || d < S.today){ $('#cfErr').textContent='퇴직일을 확인해 주세요.'; return; } const old = k.retireOn; k.retireOn=d; k.noticeScope=scope; k.managerConfirmedOn=S.today; k.status='scheduled'; audit('접수 확인', U(k.leaver).name, `퇴직일 ${d}${old!==d?` (요청 ${old})`:''} · 공지 ${scope}`); mail(U(k.leaver).name, '[S기업 퇴직 절차] 퇴직일이 확정되었습니다', `퇴직일 ${d} · 공지 범위 ${scope}`); save(); UI.cstep=2; render(); toast('퇴직일을 확정했어요.'); },
+    emergencyOn(){ const k = caseOf(el.dataset.id); if(!confirm('긴급 모드는 켜면 끌 수 없어요. 모든 계정을 즉시 차단합니다. 켤까요?')) return; k.emergency=true; k.accounts.forEach(a=>{ if(!['deleted'].includes(a.status)) a.status='blocked'; }); audit('긴급 모드 켜기', U(k.leaver).name, '모든 계정 즉시 차단'); mail('정아이티, 한보안', `[S기업 퇴직 절차] 긴급 — ${U(k.leaver).name}님 계정 즉시 차단`, '긴급 모드가 켜졌습니다.'); save(); render(); },
+    withdraw(){ const k = caseOf(el.dataset.id); if(!confirm('퇴직을 철회할까요? 되돌릴 수 없어요.')) return; k.status='withdrawn'; audit('퇴직 철회', U(k.leaver).name, ''); save(); UI.caseId=null; render(); },
+    editAcc(){ UI.editAcc = el.dataset.id || null; render(); },
+    decideQuick(){ const k = caseOf(el.dataset.case); const a = k.accounts.find(x=>x.id===el.dataset.id); const p = a.proposal; const kind = !p ? 'retain_then_delete' : {transfer:'transfer_then_delete', retain:'retain_then_delete', delete:'delete_now', hold:'hold'}[p.kind]; applyDecision(k, a, kind, p?.recipient, p ? '퇴사자 제안대로' : '기본값으로 진행'); },
+    decide(){ const k = caseOf(el.dataset.case); const a = k.accounts.find(x=>x.id===el.dataset.id); const kind = document.querySelector(`input[name=dk_${a.id}]:checked`)?.value; const rec = $('#dr_'+a.id).value; const why = $('#dx_'+a.id).value.trim(); if(!kind) return $('#de_'+a.id).textContent='하나를 골라 주세요.'; if(kind==='transfer_then_delete' && !rec) return $('#de_'+a.id).textContent='받을 사람을 골라 주세요.'; if(!why) return $('#de_'+a.id).textContent='이유를 한 줄 적어 주세요. 기록에 남아요.'; applyDecision(k, a, kind, rec, why); },
+    print(){ window.print(); },
+    closeCase(){ const k = caseOf(el.dataset.id); k.status='closed'; audit('퇴직 건 종료', U(k.leaver).name, ''); save(); UI.caseId=null; render(); toast('퇴직 건을 끝냈어요.'); },
+    intake(){ const mode = el.dataset.mode; const pool = USERS.filter(u => !S.cases.some(k=>k.leaver===u.id && !['closed','withdrawn'].includes(k.status)) && (mode!=='team' || u.team===me().team) && u.id!==S.me);
+      openModal(`<div class="modal"><h2>${mode==='emergency'?'긴급 퇴직 처리':mode==='team'?'팀원 퇴직 접수':'퇴직 접수'}</h2>${mode==='emergency'?'<div class="danger">긴급은 퇴직일이 오늘이 되고 모든 계정이 즉시 차단됩니다. 끌 수 없어요.</div>':''}
+        <div class="field"><label>퇴사자</label><select id="ik_u"><option value="">선택</option>${pool.map(u=>`<option value="${u.id}">${u.name} · ${u.no} · ${u.team} ${u.job}</option>`).join('')}</select></div>
+        ${mode==='emergency'?'':`<div class="field"><label>희망 퇴직일 *</label><input type="date" id="ik_d" min="${addDays(S.today,1)}"></div>`}<div class="field"><label>사유</label><select id="ik_r"><option>자발</option><option>계약 만료</option><option>권고</option><option>기타</option></select></div><div class="field"><label>사유 직접 입력 (선택)</label><input id="ik_t"></div>
+        <p class="sub">접수일은 오늘로 자동 기록됩니다. 담당 팀장이 퇴사자와 협의한 퇴직일로 접수 확인을 합니다.</p><div class="err" id="ik_e"></div>
+        <div class="foot"><button class="btn" data-act="closeModal">취소</button><button class="btn ${mode==='emergency'?'red':'pri'}" data-act="doIntake" data-mode="${mode}">접수</button></div></div>`); },
+    doIntake(){ const mode = el.dataset.mode; const u = $('#ik_u').value; const d = mode==='emergency' ? S.today : $('#ik_d')?.value; if(!u) return $('#ik_e').textContent='퇴사자를 골라 주세요.'; if(!isDate(d) || (mode!=='emergency' && d<=S.today)) return $('#ik_e').textContent='희망 퇴직일을 골라 주세요.'; newCase(u, d, $('#ik_t').value, $('#ik_r').value, mode==='emergency'); closeModal(); render(); },
+    itDone(){ const k = caseOf(el.dataset.case); const a = k.accounts.find(x=>x.id===el.dataset.id); const v = el.dataset.v; if(v==='hold'){ const r = prompt('보류 사유를 적어 주세요 (예: 앱 관리자 콘솔 점검 중)'); if(!r) return; a.status='hold'; a.heldSince=S.today; a.decision={...a.decision, kind:'hold', reason:'IT 보류: '+r, by:S.me, at:S.today}; } else { a.status=v; a.deletedAt=S.today; } audit(v==='deleted'?'삭제 완료 표시':v==='seat_returned'?'좌석 반환 표시':'IT 보류', `${U(k.leaver).name} · ${a.app}`, a.ext); save(); render(); toast('기록했어요.'); },
+    assetOk(){ const k = caseOf(el.dataset.case); const a = k.finish.assets[+el.dataset.i]; a.itConfirmed = true; audit('장비 반납 확인', U(k.leaver).name, `${a.kind} ${a.serial}`); save(); render(); },
+    csvSample(){ const t = '﻿앱,계정,최근 사용일\nCanva,kim.t@example.com,2026-10-01\n리멤버,kim.t@example.com,2026-09-20\n'; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t],{type:'text/csv'})); a.download='accounts_sample.csv'; a.click(); },
+    secTab(){ UI.secTab = el.dataset.k; UI.tab='sec'; render(); },
+    holdOn(){ const k = caseOf(el.dataset.id); const r = prompt('법적 보존 사유를 적어 주세요'); if(!r) return; k.legalHold = { on:true, since:S.today, by:S.me, reason:r }; audit('법적 보존 켜기', U(k.leaver).name, r); mail('정아이티, '+U(leadOf(k)).name, `[S기업 퇴직 절차] 법적 보존 — ${U(k.leaver).name}님`, '이 사람의 계정 삭제·넘기기가 모두 멈춥니다.'); save(); render(); },
+    holdOff(){ const k = caseOf(el.dataset.id); if(!confirm('법적 보존을 끌까요? 다음 점검부터 다시 진행돼요.')) return; audit('법적 보존 끄기', U(k.leaver).name, k.legalHold.reason); k.legalHold.on=false; save(); render(); },
+    auditCsv(){ const t = '﻿언제,누가,대상,무엇을,내용\n' + S.audit.map(a=>[a.at,a.actor==='system'?'시스템':U(a.actor)?.name,a.target,a.action,a.detail].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'); const a = document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'})); a.download='audit.csv'; a.click(); },
+    setTab(){ UI.setTab = el.dataset.k; render(); },
+    retry(){ const j = S.jobs.find(x=>x.id===el.dataset.id); j.attempts++; j.at = nowT(); if(S.settings.aiConnected){ j.state='done'; const k = caseOf(j.caseId); const a = k.accounts.find(x=>x.id===j.accountId); a.brief = `${U(k.leaver).name}님이 ${a.app}을(를) ${a.lastLogin}까지 사용. 인수인계서에 이 앱 관련 업무가 아직 없어 지우면 깨지는 것은 확인 필요.`; audit('작업 다시 시도 성공', U(k.leaver).name, `${j.label} · ${a.app}`); toast('다시 시도 성공 — 계정 확인 이유가 만들어졌어요.'); } else { j.error = 'Claude API 키가 올바르지 않거나 권한이 없습니다'; toast('또 실패했어요. AI 연결을 켜거나 "사람이 처리함"을 누르세요.'); } save(); render(); },
+    human(){ const j = S.jobs.find(x=>x.id===el.dataset.id); j.state='human'; const k = caseOf(j.caseId); const a = k.accounts.find(x=>x.id===j.accountId); a.brief = `(AI 없이) ${a.app} · 최근 사용 ${a.lastLogin} · 자동 조사로 찾음`; audit('사람이 처리함', U(k.leaver).name, `${j.label} · ${a.app}`); save(); render(); },
+    aiToggle(){ S.settings.aiConnected = e.target.checked; save(); },
+    perm(){ const u = el.dataset.u, p = el.dataset.p; const arr = S.perms[u] = S.perms[u]||[]; const on = el.dataset.on ? true : e.target.checked; if(on && !arr.includes(p)) arr.push(p); if(!on) arr.splice(arr.indexOf(p),1); audit(on?'권한 켜기':'권한 끄기', U(u).name, PERM_LABEL[p]); save(); if(el.dataset.on) render(); toast(`${U(u).name}: ${PERM_LABEL[p]} ${on?'켬':'끔'} — 다음에 화면을 열 때부터 적용`); },
+    saveDef(){ const n = id => Math.max(1, parseInt($(id).value,10)||1); Object.assign(S.settings, { retentionDays:n('#d_ret'), confirmDays:n('#d_conf'), autoApplyDays:n('#d_auto'), holdReaskDays:n('#d_hold') }); audit('기본값 변경', '설정', JSON.stringify(S.settings)); save(); toast('저장했어요.'); },
+    setClock(){ const v = $('#clock').value; if(!isDate(v)) return; S.today = v; audit('오늘 날짜 덮어쓰기(개발)', '시계', v); save(); render(); },
+    plus(){ S.today = addDays(S.today, +el.dataset.n); audit('오늘 날짜 덮어쓰기(개발)', '시계', S.today); save(); render(); },
+    poll(){ UI.pollOut = runPolling('지금 점검'); render(); toast(`점검 완료: ${UI.pollOut.length}건 처리`); },
+    reset(){ if(!confirm('시연 데이터를 처음 상태로 돌릴까요?')) return; localStorage.removeItem(KEY); S = freshState(); UI = { ...UI, caseId:null, step:null, sub:1, tab:'todo', pollOut:null }; save(); render(); toast('초기화했어요.'); },
+  };
+  if(H[act]) H[act]();
+});
+function applyDecision(k, a, kind, rec, why){
+  const prev = a.decision ? ACC_ST[a.decision.kind] : null;
+  if(kind==='delete_now'){ a.status='deletable'; a.decision={ kind:'deletable', by:S.me, at:S.today, reason:why }; }
+  else { a.status = kind; a.decision = { kind, by:S.me, at:S.today, reason:why, recipient: kind==='transfer_then_delete'?rec:undefined }; }
+  if(kind==='retain_then_delete') a.retentionUntil = addDays(k.retireOn > S.today ? k.retireOn : S.today, S.settings.retentionDays);
+  if(kind==='hold') a.heldSince = S.today;
+  if(kind==='transfer_then_delete'){ mail(U(rec).name, `[S기업 퇴직 절차] ${U(k.leaver).name}님의 ${a.app} 권한을 받아 주세요`, `${U(k.leaver).name}님 퇴직으로 ${a.app}(${a.ext}) 권한이 넘어옵니다.\n받은 뒤 [수령 확인]을 눌러 주세요. (시연: 받는 사람 계정으로 전환해 확인)`, 'TRANSFER'); a.transferReceived = true; }
+  audit(prev?'계정 판단 변경':'계정 판단', `${U(k.leaver).name} · ${a.app}`, `${prev?prev+' → ':''}${ACC_ST[a.status]}${rec&&kind==='transfer_then_delete'?' → '+U(rec).name:''} · ${why}`);
+  UI.editAcc = null; save(); render(); toast('확인했어요. 기록에 남았습니다.');
+}
+function newCase(uidv, d, reason, type, emergency){
+  const c = { id:uid(), leaver:uidv, status: emergency?'scheduled':'pending_confirm', receivedOn:S.today, retireOn:d, confirmDeadline:addDays(S.today, S.settings.confirmDays), autoConfirmOn: emergency?S.today:addDays(d,-3), managerConfirmedOn: emergency?S.today:null, emergency, legalHold:null, leaverAck:null, noticeScope: emergency?'비공개':null, type, reason, escalatedOn:null, handover:{ status:'draft', mode:'ai', uploads:[], analyzed:false, answers:{}, details:{}, items:[], read:false }, accounts:[], finish:{ assets:[{kind:'노트북',serial:'HD-NB-'+Math.floor(1000+Math.random()*8999),returned:false,itConfirmed:false}], checks:[], request:'', finishedAt:null }, accountsSubmittedAt:null };
+  S.cases.push(c); audit(emergency?'긴급 퇴직 접수':'퇴직 접수', U(uidv).name, `퇴직일 ${d} · ${type}${reason?' · '+reason:''}`);
+  mail(`${U(uidv).name}, ${U(TEAM_LEAD[U(uidv).team]).name}`, `[S기업 퇴직 절차] ${U(uidv).name}님 퇴직 ${emergency?'긴급 처리':'접수'}`, emergency?'긴급 퇴직 처리되었습니다. 모든 계정이 즉시 차단됩니다.':`희망 퇴직일 ${d}. 팀장님은 ${c.confirmDeadline}까지 접수 확인을 해 주세요.`, 'CASE_RECEIVED');
+  save(); toast(`${U(uidv).name}님 퇴직을 접수했어요.`);
+}
+render();
+</script>
+</body>
+</html>

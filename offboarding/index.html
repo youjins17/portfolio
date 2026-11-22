@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직 계정 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f1; --panel:#fff; --line:#e3e5df; --line2:#d3d6ce; --ink:#1d2420; --sub:#5f6862; --mute:#8b928c;
+  --g:#2f6b47; --g2:#3d8a5c; --gbg:#e8f1ea; --gbd:#b9d4c1;
+  --r:#c0392b; --rbg:#fdecea; --o:#c77a12; --obg:#fff4e2; --b:#2e5c8a; --bbg:#e8f0f8; --gray:#eef0ec;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;font-size:14px;line-height:1.5}
+h1,h2,h3,.serif{font-family:'Gowun Batang','Noto Serif KR',serif}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--g)}
+.app{display:flex;min-height:100vh}
+.side{width:230px;flex:none;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.side h1{font-size:22px;margin:4px 8px 22px}
+.nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;margin-bottom:4px}
+.nav a.on{background:var(--gbg);font-weight:700}
+.nav a:hover{background:#e9ece6}
+.who{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:18px 8px}
+.who b{color:var(--ink)}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px}
+.demo .t{font-weight:700;margin-bottom:8px;font-size:13px}
+.demo input{width:100%;padding:7px 9px;border:1px solid var(--line2);border-radius:8px;margin:4px 0 6px;background:#fff}
+.main{flex:1;min-width:0;padding:22px 26px 60px}
+.page{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px;min-height:calc(100vh - 44px)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.ph h2{font-size:28px;margin:0 0 4px}
+.ph p{margin:0;color:var(--sub)}
+.ph .meta{font-size:12px;color:var(--sub);text-align:right}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:9px;padding:7px 13px;color:var(--ink);white-space:nowrap}
+.btn:hover{background:#f6f7f4}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.pri:hover{background:var(--g2)}
+.btn.red{background:#fff;color:var(--r);border-color:#e7b4ad}
+.btn.sm{padding:4px 9px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.full{width:100%}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;background:#fff;position:relative}
+.card.on{outline:3px solid var(--gbd)}
+.card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+.card .k{font-weight:700}
+.card .v{font-size:30px;font-family:'Gowun Batang',serif;line-height:1.1;margin:4px 0}
+.card .v small{font-size:14px;margin-left:4px}
+.card .s{font-size:11.5px;color:var(--sub)}
+.other{font-size:13px;color:var(--sub);margin:4px 0 16px}
+.other b{color:var(--ink);font-weight:500;margin-right:10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.box.g{background:#f3f7f3;border-color:#d5e4d8}
+.box h3{margin:0 0 4px;font-size:17px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.toolbar h3{margin:0 auto 0 0;font-size:18px}
+.toolbar input,.toolbar select{border:1px solid var(--line2);border-radius:9px;padding:7px 10px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--sub);font-weight:500;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);background:#fafbf9;white-space:nowrap}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+tr.sel td{background:#f5f9f5}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:20px;border:1px solid var(--line2);background:#fff;white-space:nowrap}
+.tag.r{background:var(--rbg);color:var(--r);border-color:#f2c4bd}
+.tag.o{background:var(--obg);color:var(--o);border-color:#f0d6a6}
+.tag.g{background:var(--gbg);color:var(--g);border-color:var(--gbd)}
+.tag.b{background:var(--bbg);color:var(--b);border-color:#c2d4e7}
+.tag.gr{background:var(--gray);color:var(--sub)}
+.muted{color:var(--mute)}
+.sub{color:var(--sub);font-size:12px}
+.err{color:var(--r);font-size:12px;margin-top:4px}
+.ok{color:var(--g);font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin:8px 0}
+.field label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--line2);border-radius:9px;background:#fff}
+.field .hint{font-size:11.5px;color:var(--mute);margin-top:3px}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pill label{border:1px solid var(--line2);border-radius:20px;padding:4px 11px;cursor:pointer;font-size:12.5px;background:#fff}
+.pill input{display:none}
+.pill input:checked+span{font-weight:700;color:var(--g)}
+.pill label:has(input:checked){border-color:var(--g);background:var(--gbg)}
+.menu{position:absolute;right:0;top:26px;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:5;min-width:120px;padding:4px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:7px}
+.menu button:hover{background:#f2f4f0}
+.modal-bg{position:fixed;inset:0;background:rgba(20,28,24,.35);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:20;overflow:auto}
+.modal{background:#fff;border-radius:16px;width:min(640px,100%);padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.modal h3{margin:0 0 12px;font-size:20px}
+.modal .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1f2a24;color:#fff;padding:10px 16px;border-radius:10px;z-index:40;font-size:13px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tl{border-left:2px solid var(--gbd);margin:8px 0 0 6px;padding-left:16px}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it:before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--g)}
+.tl .it .w{font-weight:700}
+.tl .it .m{font-size:12px;color:var(--sub)}
+.split{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13px;margin:10px 0}
+.kv div:nth-child(odd){color:var(--sub)}
+.mail{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+.mlist .mi{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.mlist .mi.on{border-color:var(--g);background:#f5faf6}
+.mview{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.mview pre{white-space:pre-wrap;font-family:inherit;margin:12px 0}
+.mbtn{display:inline-block;padding:8px 14px;border-radius:9px;background:var(--g);color:#fff;text-decoration:none;margin:4px 6px 4px 0;font-size:13px}
+.mbtn.sec{background:#fff;color:var(--g);border:1px solid var(--gbd)}
+.public{max-width:560px;margin:8vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.public h2{margin:0 0 6px}
+.choice{display:block;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.choice:has(input:checked){border-color:var(--g);background:var(--gbg)}
+.choice input{margin-right:8px}
+.notice{background:#fffbe8;border:1px solid #efe1a4;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:10px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 0}
+.tabs button{border:0;background:none;padding:9px 14px;border-bottom:2px solid transparent;color:var(--sub)}
+.tabs button.on{border-color:var(--g);color:var(--ink);font-weight:700}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.login{max-width:380px;margin:14vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.banner{background:#1f2a24;color:#e8efe9;font-size:12px;padding:6px 14px;text-align:center}
+.banner b{color:#fff}
+@media (max-width:900px){.app{flex-direction:column}.side{width:auto;height:auto;position:static}.cards{grid-template-columns:1fr 1fr}.split,.mail,.grid2{grid-template-columns:1fr}.main{padding:12px}.page{padding:16px}}
+</style>
+</head>
+<body>
+<div class="banner">시연용 프로토타입 · 데이터는 가상 회사 <b>해든그룹</b> · 메일은 실제로 보내지 않고 <b>메일함(/mail)</b>에만 쌓입니다 · 내 브라우저에만 저장</div>
+<div id="root"></div>
+<script>
+'use strict';
+/* ============ 기본 도구 ============ */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const token = () => Array.from(crypto.getRandomValues(new Uint8Array(18))).map(b => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'[b % 64]).join('');
+function addDays(d, n){ const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0,10); }
+function daysBetween(a, b){ return Math.round((new Date(b+'T00:00:00Z') - new Date(a+'T00:00:00Z'))/86400000); }
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(new Date(s+'T00:00:00Z'));
+function fmtDT(iso){ if(!iso) return '—'; const d = new Date(iso); const w='일월화수목금토'[d.getDay()]; return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. (${w}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
+
+/* ============ 라벨 ============ */
+const STATUS = { suspended:'정지됨', pending_delete:'삭제 예정', retained:'보관', needs_review:'확인 필요', awaiting_response:'응답 대기', escalated:'에스컬레이션', deletable:'삭제 가능', delete_requested:'삭제 요청됨', deleted:'삭제 완료', suspended_final:'정지 유지' };
+const STATUS_TAG = { suspended:'gr', pending_delete:'b', retained:'b', needs_review:'r', awaiting_response:'o', escalated:'r', deletable:'g', delete_requested:'o', deleted:'gr', suspended_final:'gr' };
+const BASIS = { rule:'규칙 적용', manager_consent:'부서장 동의', admin_confirmed:'앱 관리자 확인', transferred:'이관 후 삭제', timeout:'무응답(기한 경과)', it_decision:'IT 총괄 판단' };
+const BASIS_DESC = { rule:'프로그램 처리 규칙에 따라 사람에게 묻지 않고 처리됨', manager_consent:'부서장이 메일 확인 페이지에서 삭제에 동의함', admin_confirmed:'앱 관리자가 해제 조건(예: 자산 반납)이 끝났다고 확인함', transferred:'부서장이 받을 사람을 지정해 데이터를 넘긴 뒤 삭제', timeout:'응답 기한이 지나 설정에 따라 삭제로 넘어감', it_decision:'IT 총괄이 이유를 남기고 직접 판단함' };
+const REASON = { unknown_employee:'퇴직자 식별 불가', no_rule:'프로그램 처리 규칙에 없음', no_admin:'앱 관리자 미지정', retention:'보관 기간', work_record:'업무 기록형', asset:'자산 귀속형', rule:'규칙 적용' };
+const ROLE = { manager:'부서장', app_admin:'앱 관리자', it_lead:'IT 총괄' };
+const KIND = { manager_notice:'부서장 예고', admin_check:'앱 관리자 확인', admin_delete:'앱 관리자 삭제 요청', retention_notice:'보관 만료 예고', reminder:'다시 알림', transfer_notice:'이관 알림' };
+const ESC_REASON = { timeout:'응답 기한 경과', defer_limit:'보류 한도 초과', admin_delete_timeout:'삭제 요청 기한 경과', it_review:'IT 총괄 확인 필요' };
+const EXC = { work_record:'업무 기록형', asset:'자산 귀속형', none:'없음' };
+const DEL = { '':'미지정', api:'API', manual:'수동', none:'불가 (정지만)' };
+const IT_LEAD = 'IT 총괄';
+const RECLASSIFIABLE = ['suspended','pending_delete','retained','needs_review'];
+
+/* ============ 샘플 데이터 (해든그룹) ============ */
+const SAMPLE_HR = `사번,이름,이메일,부서,부서장 이름,부서장 이메일,퇴사일,재직상태
+HD30415,송채원,chaewon.song@haeden.example,해든푸드 본사 인사팀,문지혜,jihye.moon@haeden.example,2026-10-13,퇴직
+HD30288,장우진,woojin.jang@haeden.example,해든푸드 본사 구매팀,권태영,taeyoung.kwon@haeden.example,2026-10-13,퇴직
+HD30126,조예은,yeeun.cho@haeden.example,해든푸드 본사 마케팅팀,임수진,soojin.lim@haeden.example,2026-10-12,퇴직
+HD20509,강민준,minjun.kang@haeden.example,해든IT 보안팀,신동혁,donghyuk.shin@haeden.example,2026-10-12,퇴직
+HD20342,윤지호,jiho.yoon@haeden.example,해든IT 개발1팀,오미경,mikyung.oh@haeden.example,2026-10-10,퇴직
+HD20118,정하린,harin.jung@haeden.example,해든IT 인프라운영팀,한상우,sangwoo.han@haeden.example,2026-10-10,퇴직
+HD10457,이도현,dohyun.lee@haeden.example,해든홀딩스 전략기획팀,최은영,eunyoung.choi@haeden.example,2026-10-09,퇴직
+HD10231,김서윤,seoyun.kim@haeden.example,해든홀딩스 재무팀,박정호,jungho.park@haeden.example,2026-10-09,퇴직
+HD30577,배민수,minsu.bae@haeden.example,해든푸드 본사 구매팀,권태영,taeyoung.kwon@haeden.example,,재직`;
+const SAMPLE_BATCH = (() => {
+  const rows = [
+    ['HD40999','hyunjun.nam@haeden.example',['Teams','H-Works'],'2026-10-14'],
+    ['HD30415','chaewon.song@haeden.example',['Teams','Salesforce','SharePoint','HR-One','H-Works'],'2026-10-14'],
+    ['HD30288','woojin.jang@haeden.example',['샵타임','SAP ECC','H-Works'],'2026-10-14'],
+    ['HD30126','yeeun.cho@haeden.example',['샵타임','Google Drive','Salesforce','SAP ECC','H-Works'],'2026-10-13'],
+    ['HD20509','minjun.kang@haeden.example',['SW 라이선스 관리','Tableau','Slack','H-Works'],'2026-10-13'],
+    ['HD20342','jiho.yoon@haeden.example',['사내 HW 자산관리','GSuite','Slack','H-Works'],'2026-10-11'],
+    ['HD20118','harin.jung@haeden.example',['사내 HW 자산관리','Teams','Google Drive','Slack','HR-One','H-Works'],'2026-10-11'],
+    ['HD10457','dohyun.lee@haeden.example',['SW 라이선스 관리','Teams','SharePoint','Tableau','H-Works'],'2026-10-10'],
+    ['HD10231','seoyun.kim@haeden.example',['Teams','SharePoint','HR-One','SAP ECC','H-Works'],'2026-10-10'],
+    ['HD30577','minsu.bae@haeden.example',['Slack'],'2026-10-14'],
+  ];
+  return '사번,이메일,SaaS,정지일\n' + rows.flatMap(([no,em,apps,d]) => apps.map(a => `${no},${em},${a},${d}`)).join('\n');
+})();
+const SEED_RULES = [
+  { saas_name:'사내 HW 자산관리', suspend:'수동', delete_method:'api', seat:'즉시', retention_days:0, grace_days:7, exception_type:'asset', app_admin_name:'구본혁', app_admin_email:'bonhyuk.koo@haeden.example', mgr_days:null, admin_days:null, data_loss:'자산 이력 기록' },
+  { saas_name:'샵타임', suspend:'SSO만', delete_method:'manual', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'', app_admin_email:'', mgr_days:null, admin_days:null, data_loss:'' },
+  { saas_name:'Google Drive', suspend:'SCIM', delete_method:'api', seat:'30일 후', retention_days:30, grace_days:0, exception_type:'work_record', app_admin_name:'백승현', app_admin_email:'seunghyun.baek@haeden.example', mgr_days:null, admin_days:null, data_loss:'개인 드라이브 파일 전체' },
+  { saas_name:'H-Works', suspend:'SSO만', delete_method:'api', seat:'즉시', retention_days:0, grace_days:7, exception_type:'work_record', app_admin_name:'서영훈', app_admin_email:'younghoon.seo@haeden.example', mgr_days:null, admin_days:null, data_loss:'결재 문서·업무 일지' },
+  { saas_name:'HR-One', suspend:'수동', delete_method:'manual', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'안재석', app_admin_email:'jaeseok.ahn@haeden.example', mgr_days:null, admin_days:null, data_loss:'' },
+  { saas_name:'Salesforce', suspend:'SCIM', delete_method:'manual', seat:'수동', retention_days:0, grace_days:7, exception_type:'work_record', app_admin_name:'남궁선', app_admin_email:'sun.namgung@haeden.example', mgr_days:null, admin_days:null, data_loss:'고객 기록·영업 기회' },
+  { saas_name:'SAP ECC', suspend:'수동', delete_method:'manual', seat:'수동', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'황보미', app_admin_email:'bomi.hwang@haeden.example', mgr_days:null, admin_days:null, data_loss:'' },
+  { saas_name:'SharePoint', suspend:'SCIM', delete_method:'api', seat:'30일 후', retention_days:30, grace_days:0, exception_type:'work_record', app_admin_name:'노은비', app_admin_email:'eunbi.noh@haeden.example', mgr_days:null, admin_days:null, data_loss:'개인 사이트·문서' },
+  { saas_name:'Slack', suspend:'SCIM', delete_method:'none', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'유태민', app_admin_email:'taemin.yoo@haeden.example', mgr_days:null, admin_days:null, data_loss:'' },
+  { saas_name:'SW 라이선스 관리', suspend:'SSO만', delete_method:'manual', seat:'즉시', retention_days:30, grace_days:0, exception_type:'asset', app_admin_name:'표지원', app_admin_email:'jiwon.pyo@haeden.example', mgr_days:null, admin_days:null, data_loss:'' },
+  { saas_name:'Tableau', suspend:'SSO만', delete_method:'api', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'', app_admin_email:'', mgr_days:null, admin_days:null, data_loss:'개인 워크북' },
+  { saas_name:'Teams', suspend:'SCIM', delete_method:'api', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'고나연', app_admin_email:'nayeon.ko@haeden.example', mgr_days:null, admin_days:null, data_loss:'' },
+];
+const SEED_SETTINGS = { default_timeout_manager_days:30, default_timeout_admin_days:14, reminder_mid:true, reminder_before_days:7, retention_notice_before_days:14, defer_max:2, timeout_action:'escalate' };
+
+/* ============ 상태 ============ */
+const KEY = 'haeden.offboarding.v2';
+let S;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const t = localStorage.getItem(KEY); if(t) return JSON.parse(t); }catch(e){} return null; }
+function freshState(){
+  const s = { today:'2026-10-15', lastRun:null, settings:{...SEED_SETTINGS}, employees:{}, rules:SEED_RULES.map(r=>({...r, updated_at:null})), ruleChanges:[], accounts:[], requests:[], responses:[], history:[], escalations:[], uploads:[], seq:1, loggedIn:true };
+  return s;
+}
+function nowISO(){ // 시연 시계: 날짜는 S.today, 시각은 현재
+  const t = new Date(); return `${S.today}T${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}`;
+}
+
+/* ============ CSV ============ */
+function parseCSV(text){
+  const lines = text.replace(/\r/g,'').split('\n').filter(l => l.trim() !== '');
+  if(!lines.length) return { header:[], rows:[] };
+  const split = l => { const out=[]; let cur='', q=false; for(let i=0;i<l.length;i++){ const c=l[i]; if(q){ if(c==='"'&&l[i+1]==='"'){cur+='"';i++;} else if(c==='"') q=false; else cur+=c; } else if(c==='"') q=true; else if(c===','){out.push(cur);cur='';} else cur+=c; } out.push(cur); return out.map(s=>s.trim()); };
+  const header = split(lines[0].replace(/^﻿/,''));
+  const rows = lines.slice(1).map((l,i) => { const cells = split(l); const o = {_line:i+2}; header.forEach((h,j) => o[h] = cells[j] ?? ''); return o; });
+  return { header, rows };
+}
+const HR_COLS = ['사번','이름','이메일','부서','부서장 이름','부서장 이메일','퇴사일','재직상태'];
+const BATCH_COLS = ['사번','이메일','SaaS','정지일'];
+function validate(parsed, cols, dateCols){
+  const errors = [];
+  const missing = cols.filter(c => !parsed.header.includes(c));
+  if(missing.length) return [`필수 열 없음: ${missing.join(', ')}`];
+  for(const r of parsed.rows){
+    for(const c of cols){
+      if(c==='퇴사일' && r['재직상태']==='재직') continue;
+      if(!r[c]) errors.push(`${r._line}행 ${c}: 값 없음`);
+    }
+    for(const c of dateCols) if(r[c] && !isDate(r[c])) errors.push(`${r._line}행 ${c}: YYYY-MM-DD 형식이 아님`);
+  }
+  return errors;
+}
+
+/* ============ 이력 / 전이 ============ */
+const ACTOR = { itLead:{actor_role:'it_lead', actor_name:IT_LEAD}, batch:{actor_role:'system', actor_name:'배치'}, hr:{actor_role:'system', actor_name:'HR'}, classifier:{actor_role:'system', actor_name:'분류 엔진'}, system:{actor_role:'system', actor_name:'시스템'} };
+function appendHistory(e){ S.history.push({ id:S.seq++, at:nowISO(), ...e }); } // 추가만. 수정·삭제 함수는 없다
+function transition(acc, to, data, h){
+  const from = acc.status;
+  Object.assign(acc, data || {}, { status:to, version:(acc.version||0)+1 });
+  appendHistory({ account_id:acc.id, employee_no:acc.employee_no, from_status:from, to_status:to, ...h });
+}
+const ruleOf = name => S.rules.find(r => r.saas_name === name) || null;
+const empOf = no => S.employees[no] || null;
+
+/* ============ 분류 엔진 (순수 함수) ============ */
+function classify(account, rule, employee){
+  const askIt = { ask_role:'it_lead', ask_name:IT_LEAD, ask_email:null };
+  const noAsk = { ask_role:null, ask_name:null, ask_email:null };
+  if(!employee) return { status:'needs_review', classification_reason:'unknown_employee', ...askIt, retention_until:null };
+  if(!rule) return { status:'needs_review', classification_reason:'no_rule', ...askIt, retention_until:null };
+  if(!rule.app_admin_name || !rule.app_admin_email) return { status:'needs_review', classification_reason:'no_admin', ...noAsk, retention_until:null };
+  if(rule.retention_days > 0) return { status:'retained', classification_reason:'retention', ...noAsk, retention_until:addDays(account.suspended_at, rule.retention_days) };
+  if(rule.exception_type === 'work_record') return { status:'needs_review', classification_reason:'work_record', ask_role:'manager', ask_name:employee.manager_name, ask_email:employee.manager_email, retention_until:null };
+  if(rule.exception_type === 'asset') return { status:'needs_review', classification_reason:'asset', ask_role:'app_admin', ask_name:rule.app_admin_name, ask_email:rule.app_admin_email, retention_until:null };
+  return { status:'pending_delete', classification_reason:'rule', ...noAsk, retention_until:null };
+}
+function applyClassification(acc, note){
+  const c = classify(acc, ruleOf(acc.saas_name), empOf(acc.employee_no));
+  const changed = c.status !== acc.status || c.classification_reason !== acc.classification_reason || c.ask_name !== acc.ask_name || c.retention_until !== acc.retention_until;
+  if(!changed) return false;
+  transition(acc, c.status, { classification_reason:c.classification_reason, ask_role:c.ask_role, ask_name:c.ask_name, ask_email:c.ask_email, retention_until:c.retention_until }, { event:'classified', ...ACTOR.classifier, note: note || `분류: ${REASON[c.classification_reason]}${c.retention_until?` · 보관 만료 ${c.retention_until}`:''}` });
+  return true;
+}
+function reclassify(pred, note){ let n=0; for(const a of S.accounts) if(RECLASSIFIABLE.includes(a.status) && !a.hold_reason && pred(a)) if(applyClassification(a, note)) n++; return n; }
+
+/* ============ 업로드 ============ */
+function uploadHr(text, fileName){
+  const p = parseCSV(text); const errors = validate(p, HR_COLS, ['퇴사일']);
+  if(errors.length) return { ok:false, errors };
+  let changed = 0;
+  for(const r of p.rows){
+    const prev = S.employees[r['사번']];
+    const emp = { employee_no:r['사번'], name:r['이름'], email:r['이메일'], department:r['부서'], manager_name:r['부서장 이름'], manager_email:r['부서장 이메일'], left_on:r['퇴사일']||null, employment_status: r['재직상태']==='재직'?'active':'left' };
+    if(!prev || JSON.stringify(prev) !== JSON.stringify(emp)) changed++;
+    S.employees[emp.employee_no] = emp;
+  }
+  S.uploads.push({ id:S.seq++, kind:'hr', file:fileName, at:nowISO(), rows:p.rows.length });
+  // HR가 바뀌면 아직 사람에게 묻지 않은 계정만 다시 분류 (응답 대기 이후는 그대로)
+  const re = reclassify(() => true, 'HR 갱신 후 재분류');
+  return { ok:true, msg:`받아들임 ${p.rows.length} · 바뀐 사람 ${changed} · 재분류 ${re}` };
+}
+function uploadBatch(text, fileName){
+  const p = parseCSV(text); const errors = validate(p, BATCH_COLS, ['정지일']);
+  if(errors.length) return { ok:false, errors };
+  const up = { id:S.seq++, kind:'batch', file:fileName, at:nowISO(), rows:p.rows.length };
+  S.uploads.push(up);
+  let accepted=0, dup=0, active=0;
+  for(const r of p.rows){
+    const emp = empOf(r['사번']);
+    if(emp && emp.employment_status === 'active'){ active++; continue; }
+    if(S.accounts.some(a => a.employee_no===r['사번'] && a.saas_name===r['SaaS'] && a.suspended_at===r['정지일'])){ dup++; continue; }
+    const acc = { id:S.seq++, employee_no:r['사번'], email:r['이메일'], saas_name:r['SaaS'], suspended_at:r['정지일'], status:'suspended', version:0, created_on:S.today, upload_id:up.id, deferral_count:0, round:0, hold_reason:null, response_due:null, basis_label:null };
+    S.accounts.push(acc);
+    appendHistory({ account_id:acc.id, employee_no:acc.employee_no, from_status:null, to_status:'suspended', event:'suspended', ...ACTOR.batch, note:`${acc.saas_name} 정지 ${acc.suspended_at} — 배치 이메일 ${acc.email}` });
+    applyClassification(acc);
+    accepted++;
+  }
+  return { ok:true, msg:`받아들임 ${accepted} / 거부 0 / 중복 ${dup} / 재직자 제외 ${active}` };
+}
+
+/* ============ 요청 · 메일 ============ */
+function timeoutDays(role, rule){ return role==='manager' ? (rule?.mgr_days || S.settings.default_timeout_manager_days) : (rule?.admin_days || S.settings.default_timeout_admin_days); }
+function mailBody(kind, acc, extra={}){
+  const e = empOf(acc.employee_no) || { name:acc.employee_no, department:'—', left_on:'—' };
+  const r = ruleOf(acc.saas_name);
+  const who = `${e.name}님${e.left_on?`(퇴사 ${e.left_on})`:''}`;
+  switch(kind){
+    case 'manager_notice': return { subject:`${who}의 ${acc.saas_name} 데이터, ${extra.due}에 삭제됩니다`, body:`${e.name}님(${e.department})의 ${acc.saas_name} 계정이 퇴사로 정지되어 있습니다.\n\nIT 담당자가 남긴 이유: ${acc.hold_reason}\n\n이 데이터를 가져가실 분이 있으면 받을 사람을 지정해 주세요. 필요 없으면 삭제에 동의해 주세요.\n${r?.data_loss?`\n삭제되면 사라지는 것: ${r.data_loss}\n`:''}\n${extra.due}까지 응답이 없으면 IT 담당자에게 넘어갑니다.`, buttons:[['transfer','받을 사람 지정'],['consent','삭제 동의'],['defer','보류']] };
+    case 'admin_check': return { subject:`${e.name}님 ${acc.saas_name} — ${acc.hold_reason} 해결됐나요?`, body:`${acc.saas_name} 앱 관리자님께,\n\n${e.name}님(${e.department}) 계정을 아래 이유로 남겨 두었습니다.\n\n남긴 이유: ${acc.hold_reason}\n\n해결됐으면 [완료]를, 아직이면 [아직]을 눌러 주세요. ${extra.due}까지 응답이 없으면 IT 담당자에게 넘어갑니다.`, buttons:[['done','완료'],['not_yet','아직']] };
+    case 'admin_delete': return { subject:`${e.name}님 ${acc.saas_name} 계정을 삭제해주세요`, body:`${acc.saas_name} 앱 관리자님께,\n\n${e.name}님(${e.department}) 계정은 삭제 조건을 모두 충족했습니다.\n근거: ${BASIS[acc.basis_label]||'—'}\n\n이 앱은 자동 삭제가 되지 않아 직접 삭제를 부탁드립니다. 삭제 후 [삭제 완료]를 눌러 주세요. (${extra.due}까지)`, buttons:[['delete_done','삭제 완료']] };
+    case 'retention_notice': return { subject:`${e.name}님의 ${acc.saas_name} 데이터 보관 기간이 ${acc.retention_until} 끝납니다`, body:`${e.name}님(${e.department})의 ${acc.saas_name} 데이터는 보관 기간이 ${acc.retention_until}에 끝나고, 그 뒤 삭제됩니다.\n\n가져가실 분이 있으면 받을 사람을 지정해 주세요. 필요 없으면 삭제에 동의해 주세요.`, buttons:[['transfer','받을 사람 지정'],['consent','삭제 동의']] };
+    case 'transfer_notice': return { subject:`${e.name}님의 ${acc.saas_name} 데이터가 귀하에게 이관되었습니다`, body:`${extra.to_name}님께,\n\n${e.name}님(${e.department})의 ${acc.saas_name} 데이터를 ${extra.by}님이 귀하에게 넘기도록 지정했습니다. 이관이 끝나면 원래 계정은 삭제됩니다.\n\n(이 메일에는 버튼이 없습니다)`, buttons:[] };
+  }
+}
+function queueRequest(acc, kind, opts={}){
+  const rule = ruleOf(acc.saas_name);
+  const role = opts.role || (kind==='admin_check'||kind==='admin_delete' ? 'app_admin' : 'manager');
+  const to_name = opts.to_name || (role==='app_admin' ? rule?.app_admin_name : acc.ask_name);
+  const to_email = opts.to_email || (role==='app_admin' ? rule?.app_admin_email : acc.ask_email);
+  const due = opts.due || addDays(S.today, timeoutDays(role, rule));
+  const baseKind = opts.orig_kind || kind;
+  const m = mailBody(baseKind, acc, { due, ...opts });
+  const req = { id:S.seq++, account_id:acc.id, kind, orig_kind: opts.orig_kind || null, role, round: opts.round ?? acc.round, reminder_stage: opts.stage || null, to_name, to_email,
+    subject: (kind==='reminder' ? '[다시 알림] ' : '') + m.subject, body:m.body, buttons:m.buttons,
+    token: m.buttons.length ? token() : null, token_expires: m.buttons.length ? due : null, token_used_at:null, invalidated:false,
+    send_status:'queued', sent_at:null, due, created_at:nowISO() };
+  S.requests.push(req);
+  return req;
+}
+function sendQueued(){ // mailer 어댑터 (시연: 보내지 않고 발송함에만 둔다)
+  let n=0;
+  for(const r of S.requests.filter(r => r.send_status==='queued')){
+    r.send_status='sent'; r.sent_at=nowISO(); n++;
+    const acc = S.accounts.find(a => a.id===r.account_id);
+    appendHistory({ account_id:acc.id, employee_no:acc.employee_no, from_status:acc.status, to_status:acc.status, event:'request_sent', ...ACTOR.system, note:`${KIND[r.kind]}${r.reminder_stage?`(${r.reminder_stage==='mid'?'중간':'7일 전'})`:''} → ${r.to_name} <${r.to_email}> · 기한 ${r.due}` });
+  }
+  return n;
+}
+
+/* ============ 담당자 입력 ============ */
+function saveHoldReason(acc, reason, role){
+  reason = (reason||'').trim();
+  if(!reason) return '남기는 이유를 한 줄 적어 주세요.';
+  const rule = ruleOf(acc.saas_name), emp = empOf(acc.employee_no);
+  let ask;
+  if(role==='manager'){ if(!emp) return '퇴직자가 HR에 없어 부서장을 알 수 없어요.'; ask={ ask_role:'manager', ask_name:emp.manager_name, ask_email:emp.manager_email }; }
+  else if(role==='app_admin'){ if(!rule || !rule.app_admin_name) return '이 SaaS는 앱 관리자가 비어 있어요. 프로그램 처리 규칙에서 먼저 지정해 주세요.'; ask={ ask_role:'app_admin', ask_name:rule.app_admin_name, ask_email:rule.app_admin_email }; }
+  else if(role==='it_lead'){ ask={ ask_role:'it_lead', ask_name:IT_LEAD, ask_email:null }; }
+  else return acc.classification_reason==='no_admin' ? '이 SaaS는 앱 관리자가 비어 있어 물어볼 사람을 정할 수 없어요. 프로그램 처리 규칙에서 앱 관리자를 지정하거나, IT 총괄이 직접 판단을 고르세요.' : '물어볼 사람을 골라 주세요.';
+  if(ask.ask_role==='it_lead'){
+    transition(acc, 'escalated', { hold_reason:reason, ...ask }, { event:'hold_reason_saved', ...ACTOR.itLead, note:`남긴 이유: ${reason} · IT 총괄이 직접 판단` });
+    S.escalations.push({ id:S.seq++, account_id:acc.id, reason:'it_review', opened_at:nowISO(), decision:null });
+    return null;
+  }
+  acc.round = (acc.round||0) + 1;
+  const kind = ask.ask_role==='manager' ? 'manager_notice' : 'admin_check';
+  const due = addDays(S.today, timeoutDays(ask.ask_role, rule));
+  transition(acc, 'awaiting_response', { hold_reason:reason, ...ask, response_due:due }, { event:'hold_reason_saved', ...ACTOR.itLead, note:`남긴 이유: ${reason} · 물어볼 사람: ${ask.ask_name}(${ROLE[ask.ask_role]})` });
+  queueRequest(acc, kind, { role:ask.ask_role, due });
+  sendQueued();
+  return null;
+}
+function draftReasons(acc){ // AI 도우미 대신 정해진 문장 (키 없음 경로)
+  const r = ruleOf(acc.saas_name), e = empOf(acc.employee_no);
+  const dept = e?.department || '소속 부서';
+  if(acc.classification_reason==='unknown_employee') return ['HR 명단에 없는 사번 — HR 재업로드 대기', '외부 협력사·임시 계정 여부 확인 필요', `${acc.saas_name} 계정 소유자 확인 후 판단`];
+  if(acc.classification_reason==='no_rule') return [`'${acc.saas_name}'가 처리 규칙에 없음 — 규칙표에 추가 후 재분류 예정`, 'SaaS 이름 오타 여부 확인 필요', '사용 중인 서비스인지 IT 인프라팀 확인'];
+  if(acc.classification_reason==='asset') return [`${acc.saas_name}에 귀속된 장비 반납 여부 확인 필요`, '노트북 1대 미반납 — 반납 후 삭제', '자산 이관 대상자 지정 필요'];
+  return [ r?.data_loss ? `${acc.saas_name} 데이터(${r.data_loss}) 인수인계 여부 팀장 확인 필요` : `${acc.saas_name} 계정 정리 전 담당 업무 확인 필요`, `${dept} 진행 중 업무 기록 보관 필요 여부 확인`, `${acc.saas_name} 공유 자료 소유권 이전 확인 필요` ];
+}
+function decideEscalation(acc, choice, reason){
+  reason = (reason||'').trim();
+  if(!choice) return '판단을 골라 주세요.';
+  if(!reason) return '판단 이유를 한 줄 적어 주세요.';
+  const esc = [...S.escalations].reverse().find(x => x.account_id===acc.id && !x.decision);
+  if(esc){ esc.decision=choice; esc.decided_at=nowISO(); esc.reason_text=reason; }
+  if(choice==='delete'){ transition(acc, 'deletable', { basis_label:'it_decision' }, { event:'it_decided', ...ACTOR.itLead, basis_label:'it_decision', note:`삭제 진행 — ${reason}` }); }
+  else if(choice==='retain'){ const r = ruleOf(acc.saas_name); const until = addDays(S.today, (r?.retention_days||0) || 30); transition(acc, 'retained', { retention_until:until }, { event:'it_decided', ...ACTOR.itLead, note:`보관 전환(만료 ${until}) — ${reason}` }); }
+  else if(choice==='rerequest'){
+    if(!acc.ask_role || acc.ask_role==='it_lead') return '물어볼 사람이 없는 계정은 재요청할 수 없어요.';
+    for(const q of S.requests.filter(q => q.account_id===acc.id && q.token && !q.token_used_at)) q.invalidated = true;
+    acc.round = (acc.round||0)+1; const rule = ruleOf(acc.saas_name); const due = addDays(S.today, timeoutDays(acc.ask_role, rule));
+    transition(acc, 'awaiting_response', { response_due:due, deferral_count:0 }, { event:'it_decided', ...ACTOR.itLead, note:`재요청(round ${acc.round}) — ${reason}` });
+    queueRequest(acc, acc.ask_role==='manager'?'manager_notice':'admin_check', { role:acc.ask_role, due, round:acc.round }); sendQueued();
+  }
+  return null;
+}
+function runDeletion(acc){
+  const r = ruleOf(acc.saas_name); const m = r?.delete_method || '';
+  if(m==='api'){ transition(acc, 'deleted', {}, { event:'delete_executed', ...ACTOR.itLead, basis_label:acc.basis_label, note:`API로 삭제 (모의) · 근거: ${BASIS[acc.basis_label]||'—'}` }); return '삭제했습니다 (모의 삭제기 — 실제로는 아무것도 지우지 않음).'; }
+  if(m==='manual'){ const due = addDays(S.today, timeoutDays('app_admin', r)); transition(acc, 'delete_requested', { response_due:due }, { event:'delete_requested', ...ACTOR.itLead, note:`앱 관리자 ${r.app_admin_name}에게 삭제 요청 · 기한 ${due}` }); queueRequest(acc, 'admin_delete', { role:'app_admin', due }); sendQueued(); return `앱 관리자(${r.app_admin_name})에게 삭제 요청 메일을 보냈습니다.`; }
+  if(m==='none'){ transition(acc, 'suspended_final', {}, { event:'suspended_final', ...ACTOR.itLead, basis_label:acc.basis_label, note:'삭제 불가 앱 — 정지 유지로 확정' }); return '정지 유지로 확정했습니다.'; }
+  return '이 SaaS는 삭제 방법이 미지정이에요. 프로그램 처리 규칙에서 먼저 정해 주세요.';
+}
+
+/* ============ 확인 페이지 (GET / POST) ============ */
+function findByToken(t){ const q = S.requests.find(r => r.token===t); if(!q) return null; return { req:q, acc:S.accounts.find(a => a.id===q.account_id) }; }
+function tokenState(f){
+  if(!f) return 'not_found';
+  if(f.req.invalidated) return 'replaced';
+  if(f.req.token_used_at) return 'used';
+  if(f.req.token_expires && S.today > f.req.token_expires) return 'expired';
+  const k = f.req.orig_kind || f.req.kind;
+  const ok = k==='retention_notice' ? ['retained'] : k==='admin_delete' ? ['delete_requested'] : ['awaiting_response','escalated'];
+  if(!ok.includes(f.acc.status)) return 'closed';
+  return 'ok';
+}
+function loadTokenView(t){ const f = findByToken(t); return { f, state:tokenState(f) }; } // GET: 읽기만
+function respond(t, choice, form){ // POST: 여기서만 기록
+  const f = findByToken(t); const st = tokenState(f);
+  if(st==='used') return { ok:false, msg:'이미 처리되었습니다.' };
+  if(st!=='ok') return { ok:false, msg:'이 링크로는 더 이상 응답할 수 없습니다.' };
+  const { req, acc } = f; const actor = { actor_role:req.role, actor_name:req.to_name };
+  const k = req.orig_kind || req.kind;
+  if(!req.buttons.some(b => b[0]===choice)) return { ok:false, msg:'선택이 올바르지 않습니다.' };
+  if(choice==='transfer' && (!form.name?.trim() || !/^[^@\s]+@[^@\s]+$/.test(form.email||''))) return { ok:false, msg:'받을 사람의 이름과 이메일을 적어 주세요.' };
+  if(choice==='defer'){ if(!form.reason?.trim()) return { ok:false, msg:'보류 사유를 적어 주세요.' }; if(!isDate(form.until||'') || form.until <= S.today) return { ok:false, msg:'다시 물어볼 날짜를 오늘 이후로 골라 주세요.' }; }
+  req.token_used_at = nowISO();
+  S.responses.push({ id:S.seq++, request_id:req.id, account_id:acc.id, choice, at:nowISO(), ...form });
+  const resolveEsc = () => { const e = [...S.escalations].reverse().find(x => x.account_id===acc.id && !x.decision); if(e){ e.decision='answered'; e.decided_at=nowISO(); } };
+  if(choice==='transfer'){
+    resolveEsc();
+    transition(acc, 'deletable', { basis_label:'transferred', transfer_to:form.name.trim()+' <'+form.email.trim()+'>' }, { event:'response_received', ...actor, basis_label:'transferred', note:`받을 사람 지정: ${form.name} <${form.email}>` });
+    queueRequest(acc, 'transfer_notice', { role:'manager', to_name:form.name.trim(), to_email:form.email.trim(), by:req.to_name }); sendQueued();
+  } else if(choice==='consent'){
+    if(k==='retention_notice'){ appendHistory({ account_id:acc.id, employee_no:acc.employee_no, from_status:acc.status, to_status:acc.status, event:'response_received', ...actor, note:'보관 만료 예고에 삭제 동의 — 만료일에 삭제 가능으로' }); acc.retention_consent = true; }
+    else { resolveEsc(); transition(acc, 'deletable', { basis_label:'manager_consent' }, { event:'response_received', ...actor, basis_label:'manager_consent', note:'삭제 동의' }); }
+  } else if(choice==='done'){
+    resolveEsc(); transition(acc, 'deletable', { basis_label:'admin_confirmed' }, { event:'response_received', ...actor, basis_label:'admin_confirmed', note:`해제 조건 확인: ${acc.hold_reason}` });
+  } else if(choice==='not_yet'){
+    appendHistory({ account_id:acc.id, employee_no:acc.employee_no, from_status:acc.status, to_status:acc.status, event:'response_received', ...actor, note:`아직 — 기한 ${acc.response_due} 유지` });
+  } else if(choice==='delete_done'){
+    transition(acc, 'deleted', {}, { event:'delete_confirmed', ...actor, basis_label:acc.basis_label, note:'앱 관리자가 직접 삭제 후 완료 표시' });
+  } else if(choice==='defer'){
+    acc.deferral_count = (acc.deferral_count||0)+1;
+    for(const q of S.requests.filter(q => q.account_id===acc.id && q.token && !q.token_used_at)) q.invalidated = true;
+    if(acc.deferral_count <= S.settings.defer_max){
+      acc.round += 1;
+      transition(acc, 'awaiting_response', { response_due:form.until }, { event:'response_received', ...actor, note:`보류 ${acc.deferral_count}회 — ${form.reason} · ${form.until}에 다시 물음` });
+      queueRequest(acc, 'manager_notice', { role:'manager', due:form.until, round:acc.round }); // 보류 날짜에 맞춰 새 round 요청
+      sendQueued();
+    } else {
+      transition(acc, 'escalated', {}, { event:'escalated', ...actor, note:`보류 ${acc.deferral_count}회 — 한도(${S.settings.defer_max}) 초과로 IT 총괄에게` });
+      S.escalations.push({ id:S.seq++, account_id:acc.id, reason:'defer_limit', opened_at:nowISO(), decision:null });
+    }
+  }
+  save();
+  return { ok:true, msg:'접수했습니다. 기록에 남았습니다.' };
+}
+
+/* ============ 오늘 처리 실행 ============ */
+function waitingAction(p){
+  if(p.today > p.due) return 'timeout';
+  if(p.today <= p.sentDate) return null;
+  if(p.today >= addDays(p.due, -p.beforeDays)) return p.hasBefore ? null : 'before_7d';
+  const mid = addDays(p.sentDate, Math.floor(daysBetween(p.sentDate, p.due)/2));
+  if(p.reminderMid && p.today >= mid && !p.hasMid && !p.hasBefore) return 'mid';
+  return null;
+}
+function runDaily(){
+  const today = S.today; const c = { reminders:0, escalated:0, deletable:0, notices:0, expired:0 };
+  for(const acc of S.accounts.filter(a => a.status==='awaiting_response')){
+    const reqs = S.requests.filter(r => r.account_id===acc.id && r.round===acc.round);
+    const original = reqs.find(r => r.kind!=='reminder' && r.kind!=='transfer_notice'); if(!original) continue;
+    const act = waitingAction({ sentDate:original.sent_at.slice(0,10), due:acc.response_due, today, hasMid:reqs.some(r=>r.reminder_stage==='mid'), hasBefore:reqs.some(r=>r.reminder_stage==='before_7d'), reminderMid:S.settings.reminder_mid, beforeDays:S.settings.reminder_before_days });
+    if(act==='mid' || act==='before_7d'){ queueRequest(acc, 'reminder', { orig_kind:original.kind, role:original.role, due:acc.response_due, stage:act, round:acc.round, to_name:original.to_name, to_email:original.to_email }); c.reminders++; }
+    else if(act==='timeout'){
+      if(S.settings.timeout_action==='delete'){ transition(acc, 'deletable', { basis_label:'timeout' }, { event:'deletable', ...ACTOR.system, basis_label:'timeout', note:`응답 기한 ${acc.response_due} 경과 — 무응답 처리(삭제)` }); c.deletable++; }
+      else { transition(acc, 'escalated', {}, { event:'escalated', ...ACTOR.system, note:`응답 기한 ${acc.response_due} 경과 — IT 총괄에게` }); S.escalations.push({ id:S.seq++, account_id:acc.id, reason:'timeout', opened_at:nowISO(), decision:null }); c.escalated++; }
+    }
+  }
+  for(const acc of S.accounts.filter(a => a.status==='delete_requested')){
+    if(today > acc.response_due){ transition(acc, 'escalated', {}, { event:'escalated', ...ACTOR.system, note:`삭제 요청 기한 ${acc.response_due} 경과 — IT 총괄에게` }); S.escalations.push({ id:S.seq++, account_id:acc.id, reason:'admin_delete_timeout', opened_at:nowISO(), decision:null }); c.escalated++; }
+  }
+  for(const acc of S.accounts.filter(a => a.status==='retained')){
+    if(today >= acc.retention_until){ transition(acc, 'pending_delete', {}, { event:'retention_expired', ...ACTOR.system, note:`보관 만료 ${acc.retention_until}` }); c.expired++; continue; }
+    const has = S.requests.some(r => r.account_id===acc.id && r.kind==='retention_notice');
+    if(!has && today >= addDays(acc.retention_until, -S.settings.retention_notice_before_days)){
+      const rule = ruleOf(acc.saas_name), emp = empOf(acc.employee_no);
+      const toAdmin = rule?.exception_type==='asset';
+      if(toAdmin ? rule?.app_admin_name : emp){ queueRequest(acc, 'retention_notice', { role: toAdmin?'app_admin':'manager', to_name: toAdmin?rule.app_admin_name:emp.manager_name, to_email: toAdmin?rule.app_admin_email:emp.manager_email, due:acc.retention_until }); c.notices++; }
+    }
+  }
+  for(const acc of S.accounts.filter(a => a.status==='pending_delete')){
+    const rule = ruleOf(acc.saas_name);
+    if(today >= addDays(acc.retention_until || acc.suspended_at, rule?.grace_days ?? 0)){
+      const basis = acc.retention_consent ? 'manager_consent' : 'rule';
+      transition(acc, 'deletable', { basis_label:basis }, { event:'deletable', ...ACTOR.system, basis_label:basis, note: acc.retention_consent ? '보관 만료 — 보관 예고에 부서장 동의' : acc.retention_until ? '보관 만료 — 규칙 적용' : '규칙 적용 — 유예 경과' });
+      c.deletable++;
+    }
+  }
+  S.lastRun = nowISO();
+  const sent = sendQueued();
+  save();
+  const total = c.reminders + c.escalated + c.deletable + c.notices + c.expired;
+  return total ? `${today} 처리: 리마인더 ${c.reminders} · 보관 예고 ${c.notices} · 보관 만료 ${c.expired} · 삭제 가능 ${c.deletable} · 에스컬레이션 ${c.escalated} (메일 ${sent}통)` : `${today} 처리: 바뀐 것 없음 (같은 날 다시 눌러도 결과가 같습니다)`;
+}
+
+/* ============ 규칙 ============ */
+const RULE_FIELDS = { suspend:'정지 방식', delete_method:'삭제 방법', seat:'좌석 반환', retention_days:'보관 기간', grace_days:'유예', exception_type:'예외 유형', app_admin_name:'앱 관리자 이름', app_admin_email:'앱 관리자 이메일', mgr_days:'부서장 기한', admin_days:'관리자 기한', data_loss:'데이터 소실' };
+function saveRule(name, data, isNew){
+  if(isNew){
+    if(!data.saas_name) return { err:'SaaS 이름을 적어 주세요.' };
+    if(ruleOf(data.saas_name)) return { err:'이미 있는 SaaS예요.' };
+    S.rules.push({ ...data, updated_at:nowISO() });
+    S.ruleChanges.push({ id:S.seq++, at:nowISO(), by:IT_LEAD, saas:data.saas_name, field:'(새 SaaS)', before:'', after:'추가' });
+    const n = reclassify(a => a.saas_name===data.saas_name, `규칙 추가(${data.saas_name}) 후 재분류`);
+    return { msg:`${data.saas_name} 추가 · 재분류 ${n}건` };
+  }
+  const r = ruleOf(name); const changes = [];
+  for(const k of Object.keys(RULE_FIELDS)) if(String(r[k] ?? '') !== String(data[k] ?? '')) changes.push([k, r[k], data[k]]);
+  if(!changes.length) return { msg:'바뀐 값이 없어 기록하지 않았습니다.' };
+  for(const [k,b,a] of changes){ S.ruleChanges.push({ id:S.seq++, at:nowISO(), by:IT_LEAD, saas:name, field:RULE_FIELDS[k], before:b??'', after:a??'' }); r[k]=a; }
+  r.updated_at = nowISO();
+  const n = reclassify(a => a.saas_name===name, `규칙 변경(${name}: ${changes.map(c=>RULE_FIELDS[c[0]]).join(', ')}) 후 재분류`);
+  return { msg:`${changes.length}개 항목 저장 · 아직 사람에게 묻지 않은 계정 ${n}건 재분류` };
+}
+
+/* ============ 화면 ============ */
+let UI = { tab:'review', q:'', filter:'', sort:'new', open:null, menu:null, mailSel:null, hist:{ q:'', status:'', basis:'', saas:'', dept:'', sel:null, sort:'new' }, toast:null, modal:null, aiSummary:{} };
+function toast(msg){ UI.toast = msg; renderToast(); clearTimeout(toast._t); toast._t = setTimeout(() => { UI.toast=null; renderToast(); }, 3600); }
+function renderToast(){ let el = $('#toast'); if(!UI.toast){ el && el.remove(); return; } if(!el){ el = document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); } el.textContent = UI.toast; }
+let CUR = (location.hash||'').replace(/^#/,'') || '/inbox';
+function route(){ return CUR; }
+// 미리보기 창(iframe)처럼 주소의 #이 막힌 환경에서도 이동되도록, 화면 이동은 내부 변수로 하고 주소는 가능할 때만 맞춘다
+function go(h){ h = h.replace(/^#/,''); if(h===CUR) { render(); return; } CUR = h; UI.menu=null; UI.tokenResult=null; try{ history.replaceState(null,'','#'+h); }catch(e){} render(); window.scrollTo(0,0); }
+
+function sidebar(cur){
+  const L = (h, ic, t) => `<a href="#${h}" class="${cur.startsWith(h)?'on':''}"><span>${ic}</span>${t}</a>`;
+  return `<aside class="side">
+    <h1 class="serif">퇴직 계정 정리</h1>
+    <nav class="nav">${L('/inbox','🗂','계정 정리')}${L('/rules','📄','프로그램 처리 규칙')}${L('/history','🕘','이력')}</nav>
+    <div class="who"><span>IT 총괄 · <b>유진</b></span><a href="#/login" data-act="logout">로그아웃</a></div>
+    <div class="demo">
+      <div class="t">📅 시연 도구</div>
+      <div class="sub">오늘 날짜</div>
+      <input type="date" id="demoDate" value="${S.today}">
+      <button class="btn full" data-act="setDate">날짜 바꾸기</button>
+      <div class="row" style="gap:4px;margin:6px 0"><button class="btn sm" data-act="plusDays" data-n="7">+7일</button><button class="btn sm" data-act="plusDays" data-n="15">+15일</button><button class="btn sm" data-act="plusDays" data-n="31">+31일</button></div>
+      <button class="btn pri full" data-act="runDaily" style="margin-top:4px">오늘 처리 실행</button>
+      <div class="sub" style="margin:8px 0 4px">마지막 실행: ${S.lastRun ? fmtDT(S.lastRun) : '없음'}</div>
+      <a href="#/mail">✉ 메일함 열기 (/mail)</a>
+      <hr style="border:0;border-top:1px solid var(--line);margin:10px 0">
+      <button class="btn sm" data-act="reset">시연 초기화</button>
+    </div>
+  </aside>`;
+}
+
+function counts(){
+  const by = s => S.accounts.filter(a => a.status===s).length;
+  return { all:S.accounts.length, review:by('needs_review')+by('escalated'), needs:by('needs_review'), esc:by('escalated'), waiting:by('awaiting_response')+by('delete_requested'), aw:by('awaiting_response'), dr:by('delete_requested'), deletable:by('deletable'), pending:by('pending_delete'), retained:by('retained'), final:by('suspended_final'), deleted:by('deleted') };
+}
+function personCell(acc){ const e = empOf(acc.employee_no); return e ? `<b>${esc(e.name)}</b><div class="sub">${esc(acc.employee_no)}</div>` : `<b>${esc(acc.employee_no)}</b><div><span class="tag gr">HR에 없음</span></div>`; }
+function askCell(acc){ return acc.ask_name ? `${esc(acc.ask_name)} <span class="sub">(${ROLE[acc.ask_role]||''})</span>` : '<span class="muted">—</span>'; }
+function reasonCell(acc){
+  const cls = `<div class="sub">분류: ${REASON[acc.classification_reason]||'—'}${acc.status==='escalated'?' · IT 총괄 확인 중':''}</div>`;
+  if(acc.hold_reason) return `${esc(acc.hold_reason)}${cls}`;
+  if(acc.status==='needs_review') return `<span class="tag r">✦ 사유 입력 필요 · AI 추천</span>${cls}`;
+  if(['pending_delete','retained','deletable','deleted','suspended_final'].includes(acc.status) && !acc.hold_reason) return `규칙대로 자동 처리${cls}`;
+  return cls;
+}
+
+function viewInbox(){
+  const c = counts();
+  const tab = UI.tab;
+  const CARD = (k, ic, bg, title, v, s) => `<div class="card ${tab===k?'on':''}" data-act="tab" data-tab="${k}"><div style="flex:1"><div class="k">${title}</div><div class="v">${v}<small>개</small></div><div class="s">${s}</div></div><div style="align-self:center">›</div></div>`;
+  let list = S.accounts.filter(a => tab==='all' ? true : tab==='review' ? ['needs_review','escalated'].includes(a.status) : tab==='waiting' ? ['awaiting_response','delete_requested'].includes(a.status) : tab==='deletable' ? a.status==='deletable' : tab==='other' ? ['pending_delete','retained','suspended_final','deleted'].includes(a.status) : true);
+  if(UI.filter) list = list.filter(a => a.status===UI.filter);
+  if(UI.q){ const q = UI.q.toLowerCase(); list = list.filter(a => { const e = empOf(a.employee_no); return [a.employee_no, a.email, a.saas_name, e?.name, e?.department].join(' ').toLowerCase().includes(q); }); }
+  const sorters = { new:(a,b)=>b.id-a.id, name:(a,b)=>(empOf(a.employee_no)?.name||a.employee_no).localeCompare(empOf(b.employee_no)?.name||b.employee_no,'ko'), saas:(a,b)=>a.saas_name.localeCompare(b.saas_name,'ko') };
+  list = [...list].sort(sorters[UI.sort]);
+  const TITLE = { all:'자동 처리 계정', review:'삭제 예외계정', waiting:'응답 대기 중', deletable:'삭제 가능', other:'그 밖의 상태' }[tab];
+  const statusOpts = tab==='review' ? ['needs_review','escalated'] : tab==='waiting' ? ['awaiting_response','delete_requested'] : tab==='all' ? Object.keys(STATUS) : tab==='other' ? ['pending_delete','retained','suspended_final','deleted'] : ['deletable'];
+  let head, rows;
+  if(tab==='waiting'){
+    head = `<th>이름</th><th>SaaS</th><th>물어본 사람</th><th>발송일</th><th>기한</th><th>남은 일수</th><th>리마인더</th><th>round</th><th>보류</th><th>상태</th><th></th>`;
+    rows = list.map(a => {
+      const reqs = S.requests.filter(r => r.account_id===a.id && r.round===a.round && r.kind!=='transfer_notice');
+      const orig = reqs.find(r => r.kind!=='reminder'); const left = daysBetween(S.today, a.response_due);
+      const rem = ['mid','before_7d'].map(s => reqs.some(r => r.reminder_stage===s) ? (s==='mid'?'중간 ✓':'7일 전 ✓') : (s==='mid'?'중간 —':'7일 전 —')).join(' · ');
+      return `<tr><td>${personCell(a)}</td><td>${esc(a.saas_name)}</td><td>${esc(orig?.to_name||'')}<div class="sub">${ROLE[orig?.role]||''}</div></td><td>${orig?.sent_at?.slice(0,10)||'—'}</td><td>${a.response_due}</td><td>${left<0?`<span class="tag r">${-left}일 지남</span>`:`D-${left}`}</td><td class="sub">${rem}</td><td>${a.round}</td><td>${a.deferral_count||0}</td><td><span class="tag ${STATUS_TAG[a.status]}">${STATUS[a.status]}</span></td><td><button class="btn sm" data-act="openMail" data-id="${orig?.id}">메일 보기</button></td></tr>`;
+    }).join('');
+  } else if(tab==='deletable'){
+    head = `<th>이름</th><th>SaaS</th><th>근거</th><th>삭제 방법</th><th>데이터 소실</th><th></th>`;
+    rows = list.map(a => { const r = ruleOf(a.saas_name); const m = r?.delete_method||''; const lbl = m==='api'?'삭제 실행':m==='manual'?'앱 관리자에게 삭제 요청':m==='none'?'정지 유지 확정':'방법 미지정';
+      return `<tr><td>${personCell(a)}</td><td>${esc(a.saas_name)}</td><td><span class="tag g">${BASIS[a.basis_label]||'—'}</span></td><td>${DEL[m]}</td><td>${r?.data_loss?`<span class="tag o">⚠ ${esc(r.data_loss)}</span>`:'<span class="muted">—</span>'}</td><td><button class="btn sm ${m==='api'?'pri':''}" data-act="delete" data-id="${a.id}" ${m?'':'disabled'}>${lbl}</button></td></tr>`; }).join('');
+  } else {
+    head = `<th>이름</th><th>이메일</th><th>부서</th><th>SaaS</th><th>예외 사유</th><th>확인할 사람</th><th>상태</th><th>추가일</th><th></th>`;
+    rows = list.map(a => {
+      const e = empOf(a.employee_no); const open = UI.open===a.id;
+      const menu = UI.menu===a.id ? `<div class="menu">${['needs_review','escalated'].includes(a.status)?`<button data-act="openRow" data-id="${a.id}">${a.status==='escalated'?'판단하기':'사유 입력'}</button>`:''}<button data-act="toHistory" data-id="${a.id}">이력 보기</button></div>` : '';
+      let main = `<tr class="${open?'sel':''}"><td>${personCell(a)}</td><td class="sub">${esc(e?.email||'—')}</td><td>${esc(e?.department||'—')}</td><td>${esc(a.saas_name)}</td><td style="max-width:280px">${reasonCell(a)}</td><td>${askCell(a)}</td><td><span class="tag ${STATUS_TAG[a.status]}">${STATUS[a.status]}</span>${a.status==='escalated'?`<div class="sub">${ESC_REASON[[...S.escalations].reverse().find(x=>x.account_id===a.id&&!x.decision)?.reason]||''}</div>`:''}</td><td class="sub">${a.created_on}</td><td style="position:relative"><button class="btn sm" data-act="menu" data-id="${a.id}">⋮</button>${menu}</td></tr>`;
+      if(open) main += `<tr class="sel"><td colspan="9">${a.status==='escalated' ? escForm(a) : reasonForm(a)}</td></tr>`;
+      return main;
+    }).join('');
+  }
+  return `<div class="page">
+    <div class="ph"><div><h2>계정 정리</h2><p>배치 결과를 바탕으로 지금 처리할 계정 목록과 예외를 확인하고, 삭제를 진행합니다.</p></div>
+      <div class="meta">오늘(시연) ${S.today} · 최근 배치 실행 ${S.uploads.filter(u=>u.kind==='batch').length ? fmtDT(S.uploads.filter(u=>u.kind==='batch').at(-1).at) : '없음'}
+        <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn" data-act="upload" data-kind="hr">HR 올리기</button><button class="btn" data-act="upload" data-kind="batch">배치 결과 올리기</button></div></div></div>
+    <div class="cards">
+      ${CARD('all','🗂','#e8f1ea','자동 처리 계정', c.all, '누르면 전체 계정 목록')}
+      ${CARD('review','👥','#fdecea','삭제 예외계정', c.review, `확인 필요 ${c.needs} · 에스컬레이션 ${c.esc}`)}
+      ${CARD('waiting','⏳','#fff4e2','응답 대기 중', c.waiting, `응답 대기 ${c.aw} · 삭제 요청됨 ${c.dr}`)}
+      ${CARD('deletable','🗑','#e8f0f8','삭제 가능', c.deletable, '근거가 남은 계정만')}
+    </div>
+    <div class="other"><a href="#" data-act="tab" data-tab="other" style="color:inherit">그 밖의 상태</a> &nbsp; <b>삭제 예정 ${c.pending}</b><b>보관 ${c.retained}</b><b>정지 유지 ${c.final}</b><b>삭제 완료 ${c.deleted}</b> <span class="muted">· 합계 ${c.review+c.waiting+c.deletable+c.pending+c.retained+c.final+c.deleted} = 배치 처리 대상 ${c.all}</span></div>
+    ${tab==='review' ? `<div class="box g"><div class="row"><div style="flex:1"><h3>삭제 예외계정 입력</h3><div class="sub">규칙으로 자동 분류되지 않은 계정은 이유와 확인이 필요한 사람을 지정하세요. 예외 계정을 손으로 추가하는 기능은 없습니다 — 예외는 CSV와 규칙표로만 생깁니다.</div></div></div></div>`:''}
+    ${tab==='deletable' ? `<div class="box g"><h3>삭제 가능</h3><div class="sub">삭제 방법에 따라 갈라집니다: API → 바로 삭제(모의) / 수동 → 앱 관리자에게 삭제 요청 / 불가 → 정지 유지 확정. 데이터 소실 경고가 있으면 한 번 더 묻습니다.</div></div>`:''}
+    <div class="toolbar"><h3>${TITLE} <span class="muted" style="font-weight:400">(${list.length})</span></h3>
+      <input placeholder="계정명, 이메일, 부서 검색" value="${esc(UI.q)}" id="q">
+      <select id="filter"><option value="">필터: 전체 상태</option>${statusOpts.map(s=>`<option value="${s}" ${UI.filter===s?'selected':''}>${STATUS[s]}</option>`).join('')}</select>
+      <select id="sort"><option value="new" ${UI.sort==='new'?'selected':''}>정렬: 추가일 최신순</option><option value="name" ${UI.sort==='name'?'selected':''}>정렬: 이름순</option><option value="saas" ${UI.sort==='saas'?'selected':''}>정렬: SaaS순</option></select>
+    </div>
+    <div style="overflow:auto"><table><thead><tr>${head}</tr></thead><tbody>${rows || `<tr><td colspan="11" class="empty">${S.accounts.length?'해당하는 계정이 없어요.':'아직 배치 결과가 없어요. [HR 올리기] → [배치 결과 올리기] 순서로 올려 주세요.'}</td></tr>`}</tbody></table></div>
+  </div>`;
+}
+function reasonForm(a){
+  const rule = ruleOf(a.saas_name), emp = empOf(a.employee_no);
+  const opts = [];
+  if(emp) opts.push(['manager', `부서장 · ${emp.manager_name}`]);
+  if(rule?.app_admin_name) opts.push(['app_admin', `앱 관리자 · ${rule.app_admin_name}`]);
+  opts.push(['it_lead', 'IT 총괄 · 직접 판단']);
+  const def = a.ask_role || (a.classification_reason==='no_admin' ? '' : 'it_lead');
+  const ph = { work_record:'예: 진행 중 캠페인 자료 확인 필요', asset:'예: 노트북 1대 미반납', no_rule:'예: 규칙표에 추가 후 재분류 예정', unknown_employee:'예: HR 재업로드 대기', no_admin:'예: 앱 관리자 지정 후 확인' }[a.classification_reason] || '';
+  const drafts = UI.drafts?.[a.id];
+  return `<div class="grid2" style="padding:6px 4px">
+    <div><div class="field"><label>예외 사유 (한 줄)</label><input id="reason_${a.id}" placeholder="${esc(ph)}" value="${esc(UI.reasonDraft?.[a.id]||'')}"></div>
+      <button class="btn sm" data-act="ai" data-id="${a.id}">✦ AI 추천 사유 받기</button>
+      ${drafts?`<div style="margin-top:6px">${drafts.map((d,i)=>`<div class="row" style="margin:3px 0"><button class="btn sm" data-act="useDraft" data-id="${a.id}" data-i="${i}">쓰기</button><span>${esc(d)}</span></div>`).join('')}<div class="sub">초안일 뿐 — 고르거나 고쳐 쓰는 건 사람입니다. (API 키가 없어 정해진 문장)</div></div>`:''}
+    </div>
+    <div><div class="field"><label>확인할 사람 (기본값 자동 · 변경만)</label><select id="ask_${a.id}"><option value="">확인할 사람 지정</option>${opts.map(([v,t])=>`<option value="${v}" ${def===v?'selected':''}>${esc(t)}</option>`).join('')}</select>
+      ${a.classification_reason==='no_admin'?`<div class="err">이 SaaS는 앱 관리자가 비어 있어요. <a href="#/rules">프로그램 처리 규칙</a>에서 지정하면 자동으로 다시 분류됩니다.</div>`:''}
+      <div class="hint">부서장 → 예고 메일(받을 사람 지정/삭제 동의/보류) · 앱 관리자 → 해제 조건 확인 메일 · IT 총괄 → 에스컬레이션으로 직접 판단</div></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeRow">닫기</button><button class="btn pri" data-act="saveReason" data-id="${a.id}">추가</button></div>
+      <div class="err" id="err_${a.id}"></div></div>
+  </div>`;
+}
+function escForm(a){
+  const e = [...S.escalations].reverse().find(x => x.account_id===a.id && !x.decision);
+  const sent = S.requests.filter(r => r.account_id===a.id && r.kind!=='transfer_notice');
+  const defers = S.responses.filter(r => r.account_id===a.id && r.choice==='defer');
+  return `<div class="grid2" style="padding:6px 4px">
+    <div><div class="sub">넘어온 이유</div><b>${ESC_REASON[e?.reason]||'—'}</b>
+      <div class="kv"><div>남긴 이유</div><div>${esc(a.hold_reason||'—')}</div><div>보낸 메일</div><div>${sent.length}통 (리마인더 ${sent.filter(r=>r.kind==='reminder').length})</div><div>보류</div><div>${defers.length}회${defers.length?': '+defers.map(d=>esc(d.reason)).join(' / '):''}</div><div>기한</div><div>${a.response_due||'—'}</div></div>
+      <div class="sub">경과 요약은 횟수·날짜만 자동으로 셉니다. 추천은 하지 않습니다.</div></div>
+    <div><div class="field"><label>판단</label><div class="pill">
+      <label><input type="radio" name="dec_${a.id}" value="delete"><span>삭제 진행</span></label>
+      <label><input type="radio" name="dec_${a.id}" value="rerequest" ${(!a.ask_role||a.ask_role==='it_lead')?'disabled':''}><span>재요청</span></label>
+      <label><input type="radio" name="dec_${a.id}" value="retain"><span>보관 전환</span></label></div></div>
+      <div class="field"><label>판단 이유 (한 줄, 필수)</label><input id="decr_${a.id}" placeholder="예: 부서장 2회 리마인더 무응답, 팀 공유 드라이브로 이관 확인"></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeRow">닫기</button><button class="btn pri" data-act="decide" data-id="${a.id}">확정</button></div>
+      <div class="err" id="err_${a.id}"></div></div>
+  </div>`;
+}
+
+function viewRules(){
+  const n = S.rules.length, noAdmin = S.rules.filter(r=>!r.app_admin_name).length, exc = S.rules.filter(r=>r.exception_type!=='none').length, del = S.rules.filter(r=>r.delete_method).length;
+  const last = S.rules.map(r=>r.updated_at).filter(Boolean).sort().at(-1);
+  return `<div class="page">
+    <div class="ph"><div><h2>프로그램 처리 규칙</h2><p>SaaS별 처리 방식을 미리 정의해두면, 배치 결과가 자동으로 분류됩니다.</p></div><div class="meta">최근 수정 ${last?fmtDT(last):'—'}<div style="margin-top:8px"><button class="btn" data-act="ruleLog">변경 이력</button></div></div></div>
+    <div class="cards">
+      <div class="card"><div style="flex:1"><div class="k">등록된 서비스</div><div class="v">${n}<small>개</small></div></div></div>
+      <div class="card" data-act="filterNoAdmin"><div style="flex:1"><div class="k">서비스 처리 규칙 미지정</div><div class="v" style="color:${noAdmin?'var(--r)':'inherit'}">${noAdmin}<small>개</small></div><div class="s">앱 관리자가 비어 있는 서비스 · 누르면 필터</div></div></div>
+      <div class="card"><div style="flex:1"><div class="k">삭제예외 규칙 설정 완료</div><div class="v">${exc}<small>개</small></div><div class="s">${Math.round(exc/n*100)}% · 업무 기록형·자산 귀속형</div></div></div>
+      <div class="card"><div style="flex:1"><div class="k">삭제 방법 설정 완료</div><div class="v">${del}<small>개</small></div><div class="s">${Math.round(del/n*100)}%</div></div></div>
+    </div>
+    <div class="box g"><h3>프로그램 처리 규칙 안내</h3><div class="sub">SaaS마다 정지 방식, 좌석 반환 시점, 데이터 보관 기간 등을 정의해두면 대부분의 계정이 자동으로 분류됩니다. 저장하면 이 SaaS의 <b>아직 사람에게 묻지 않은 계정만</b> 다시 분류합니다 (응답 대기 이후는 사람과의 약속이 걸려 있어 건드리지 않음).</div></div>
+    <div class="toolbar"><h3>등록된 서비스 (${n})</h3>${UI.ruleFilter?'<button class="btn sm" data-act="clearRuleFilter">필터 해제: 앱 관리자 미지정</button>':''}<button class="btn pri" data-act="addRule">+ SaaS 추가</button></div>
+    <table><thead><tr><th>SaaS</th><th>정지 방식</th><th>삭제 방법</th><th>좌석 반환</th><th>보관</th><th>유예</th><th>예외 유형</th><th>앱 관리자</th><th>무응답 기한</th><th>상태</th><th></th></tr></thead><tbody>
+    ${S.rules.filter(r => !UI.ruleFilter || !r.app_admin_name).sort((a,b)=>a.saas_name.localeCompare(b.saas_name,'ko')).map(r => `<tr>
+      <td><b>${esc(r.saas_name)}</b></td><td>${r.suspend}</td><td>${DEL[r.delete_method||'']}</td><td>${r.seat}</td><td>${r.retention_days?r.retention_days+'일':'없음'}</td><td>${r.grace_days}일</td><td>${EXC[r.exception_type]}</td>
+      <td>${r.app_admin_name?`${esc(r.app_admin_name)}<div class="sub">${esc(r.app_admin_email)}</div>`:`<span class="tag r">미지정</span><div class="err">이 SaaS 계정은 전부 확인 필요로 처리됩니다</div>`}</td>
+      <td class="sub">부서장 ${r.mgr_days||`<span class="muted">${S.settings.default_timeout_manager_days}</span>`}일<br>관리자 ${r.admin_days||`<span class="muted">${S.settings.default_timeout_admin_days}</span>`}일</td>
+      <td>${r.app_admin_name&&r.delete_method?'<span class="tag g">완료</span>':'<span class="tag r">미지정</span>'}</td><td><button class="btn sm" data-act="editRule" data-name="${esc(r.saas_name)}">수정</button></td></tr>`).join('')}
+    </tbody></table>
+    <div class="sub" style="margin-top:8px">무응답 기한의 흐린 숫자는 설정 기본값입니다 (부서장 ${S.settings.default_timeout_manager_days}일 · 관리자 ${S.settings.default_timeout_admin_days}일). 설정: 보류 한도 ${S.settings.defer_max}회 · 무응답 시 ${S.settings.timeout_action==='escalate'?'IT 총괄 에스컬레이션':'삭제'} <button class="btn sm" data-act="settings">설정 바꾸기</button></div>
+  </div>`;
+}
+function ruleModal(r, isNew){
+  r = r || { saas_name:'', suspend:'SCIM', delete_method:'', seat:'즉시', retention_days:0, grace_days:7, exception_type:'none', app_admin_name:'', app_admin_email:'', mgr_days:null, admin_days:null, data_loss:'' };
+  const P = (name, opts, val) => `<div class="pill">${opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" ${String(val)===String(v)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+  return `<div class="modal"><h3>${isNew?'SaaS 추가':esc(r.saas_name)+' 규칙 수정'}</h3>
+    <div class="field"><label>SaaS</label><input id="r_name" value="${esc(r.saas_name)}" ${isNew?'':'disabled'}><div class="hint">배치 결과의 SaaS 이름과 정확히 같아야 해서 ${isNew?'정확히 적어 주세요':'바꿀 수 없습니다'}</div></div>
+    <div class="field"><label>정지 방식</label>${P('r_suspend',[['SCIM','SCIM'],['수동','수동'],['SSO만','SSO만']],r.suspend)}</div>
+    <div class="field"><label>삭제 방법</label>${P('r_del',[['','미지정'],['api','API'],['manual','수동'],['none','불가 (정지만)']],r.delete_method||'')}<div class="hint">삭제 실행 때 갈래를 정합니다</div></div>
+    <div class="field"><label>좌석 반환</label>${P('r_seat',[['즉시','즉시'],['30일 후','N일 후'],['수동','수동']],r.seat)}</div>
+    <div class="grid2"><div class="field"><label>보관 기간 (일)</label><input id="r_ret" type="number" min="0" value="${r.retention_days}"><div class="hint">0이면 보관 없음. 0보다 크면 예외 유형과 관계없이 보관</div></div>
+      <div class="field"><label>유예 (일)</label><input id="r_grace" type="number" min="0" value="${r.grace_days}"><div class="hint">삭제 예정 → 삭제 가능까지</div></div></div>
+    <div class="field"><label>예외 유형</label>${P('r_exc',[['work_record','업무 기록형 (→ 부서장)'],['asset','자산 귀속형 (→ 앱 관리자)'],['none','없음']],r.exception_type)}</div>
+    <div class="grid2"><div class="field"><label>앱 관리자 이름</label><input id="r_an" value="${esc(r.app_admin_name)}"></div><div class="field"><label>앱 관리자 이메일</label><input id="r_ae" value="${esc(r.app_admin_email)}"></div></div>
+    <div class="grid2"><div class="field"><label>부서장 기한 (일)</label><input id="r_md" type="number" value="${r.mgr_days??''}"><div class="hint">비우면 기본 ${S.settings.default_timeout_manager_days}일</div></div><div class="field"><label>관리자 기한 (일)</label><input id="r_ad" type="number" value="${r.admin_days??''}"><div class="hint">비우면 기본 ${S.settings.default_timeout_admin_days}일</div></div></div>
+    <div class="field"><label>삭제하면 데이터가 사라짐 (삭제 전 경고에 씀)</label><input id="r_loss" value="${esc(r.data_loss)}" placeholder="예: 개인 드라이브 파일 전체"></div>
+    <div class="err" id="r_err"></div>
+    <div class="foot"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="saveRule" data-name="${esc(r.saas_name)}" data-new="${isNew?1:''}">저장</button></div></div>`;
+}
+
+function viewHistory(){
+  const H = UI.hist; const c = counts();
+  let list = S.accounts.slice();
+  if(H.status) list = list.filter(a => a.status===H.status);
+  if(H.basis) list = list.filter(a => a.basis_label===H.basis && ['deleted','suspended_final'].includes(a.status));
+  if(H.saas) list = list.filter(a => a.saas_name===H.saas);
+  if(H.dept) list = list.filter(a => empOf(a.employee_no)?.department===H.dept);
+  if(H.q){ const q = H.q.toLowerCase(); list = list.filter(a => [a.employee_no, a.email, empOf(a.employee_no)?.name].join(' ').toLowerCase().includes(q)); }
+  const lastAt = a => (S.history.filter(h => h.account_id===a.id).at(-1)?.at)||'';
+  list.sort(H.sort==='old' ? (a,b)=>lastAt(a).localeCompare(lastAt(b)) : H.sort==='name' ? (a,b)=>(empOf(a.employee_no)?.name||a.employee_no).localeCompare(empOf(b.employee_no)?.name||b.employee_no,'ko') : (a,b)=>lastAt(b).localeCompare(lastAt(a)) || b.id-a.id);
+  const sel = S.accounts.find(a => a.id===H.sel);
+  const depts = [...new Set(Object.values(S.employees).map(e=>e.department))].sort();
+  const progress = c.needs+c.aw+c.esc+c.deletable+c.dr;
+  return `<div class="page">
+    <div class="ph"><div><h2>이력</h2><p>6개월 뒤 "왜 지웠지?"에 답하는 곳. 모든 상태 변화가 같은 순간에 기록되고, 기록은 고치거나 지울 수 없습니다.</p></div></div>
+    <div class="cards">
+      <div class="card"><div><div class="k">전체</div><div class="v">${c.all}</div></div></div>
+      <div class="card"><div><div class="k">삭제 완료</div><div class="v">${c.deleted}</div></div></div>
+      <div class="card"><div><div class="k">보관 중</div><div class="v">${c.retained}</div></div></div>
+      <div class="card"><div><div class="k">진행 중</div><div class="v">${progress}</div><div class="s">확인 필요·응답 대기·에스컬레이션·삭제 가능·삭제 요청됨</div></div></div>
+    </div>
+    <div class="toolbar">
+      <input id="hq" placeholder="사번·이름·이메일 검색" value="${esc(H.q)}">
+      <select id="hstatus"><option value="">전체 상태</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${H.status===k?'selected':''}>${v}</option>`).join('')}</select>
+      <select id="hbasis"><option value="">전체 근거 라벨</option>${Object.entries(BASIS).map(([k,v])=>`<option value="${k}" ${H.basis===k?'selected':''}>${v}</option>`).join('')}</select>
+      <select id="hsaas"><option value="">전체 SaaS</option>${[...new Set(S.accounts.map(a=>a.saas_name))].sort().map(s=>`<option ${H.saas===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
+      <select id="hdept"><option value="">전체 부서</option>${depts.map(d=>`<option ${H.dept===d?'selected':''}>${esc(d)}</option>`).join('')}</select>
+      <select id="hsort"><option value="new" ${H.sort==='new'?'selected':''}>정렬: 최신순</option><option value="old" ${H.sort==='old'?'selected':''}>정렬: 오래된순</option><option value="name" ${H.sort==='name'?'selected':''}>정렬: 이름순</option></select>
+    </div>
+    <div class="split"><div style="overflow:auto"><table><thead><tr><th>퇴직자</th><th>SaaS</th><th>처리 결과</th><th>근거 라벨</th><th>처리일</th><th>처리자</th></tr></thead><tbody>
+      ${list.map(a => { const last = S.history.filter(h => h.account_id===a.id).at(-1); const e = empOf(a.employee_no);
+        return `<tr class="${H.sel===a.id?'sel':''}" data-act="hsel" data-id="${a.id}" style="cursor:pointer"><td><b>${esc(e?.name||a.employee_no)}</b><div class="sub">${esc(e?.email||'HR에 없음')}</div></td><td>${esc(a.saas_name)}</td><td><span class="tag ${STATUS_TAG[a.status]}">${STATUS[a.status]}</span></td><td>${['deleted','suspended_final'].includes(a.status)&&a.basis_label?`<span class="tag g">${BASIS[a.basis_label]}</span>`:'—'}</td><td class="sub">${last?.at?.slice(0,10)||'—'}</td><td class="sub">${esc(last?.actor_name||'')}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">없음</td></tr>'}
+    </tbody></table></div>
+    <div class="panel">${sel ? histDetail(sel) : '<div class="empty">왼쪽에서 계정을 누르면<br>처리 타임라인이 보입니다.</div>'}</div></div>
+  </div>`;
+}
+function histDetail(a){
+  const e = empOf(a.employee_no), r = ruleOf(a.saas_name); const up = S.uploads.find(u => u.id===a.upload_id);
+  const tl = S.history.filter(h => h.account_id===a.id);
+  const EV = { suspended:'배치로 계정 정지', classified:'분류', hold_reason_saved:'남기는 이유 입력', request_sent:'메일 발송', response_received:'응답 받음', escalated:'에스컬레이션', it_decided:'IT 총괄 판단', deletable:'삭제 가능', delete_requested:'앱 관리자에게 삭제 요청', delete_executed:'삭제 실행', delete_confirmed:'삭제 완료 확인', suspended_final:'정지 유지 확정', retention_expired:'보관 만료' };
+  const sum = UI.aiSummary[a.id];
+  return `<div class="row" style="justify-content:space-between"><b style="font-size:16px">${esc(a.saas_name)}</b><span class="tag ${STATUS_TAG[a.status]}">${STATUS[a.status]}</span></div>
+    <div class="kv"><div>이름</div><div>${esc(e?.name||'HR에 없음')}</div><div>이메일</div><div>${esc(e?.email||a.email)}</div><div>사번</div><div>${esc(a.employee_no)}</div><div>부서</div><div>${esc(e?.department||'—')}</div><div>퇴사일</div><div>${e?.left_on||'—'}</div><div>부서장</div><div>${esc(e?.manager_name||'—')}</div><div>앱 관리자</div><div>${r?.app_admin_name?`${esc(r.app_admin_name)} &lt;${esc(r.app_admin_email)}&gt;`:'—'}</div><div>남긴 이유</div><div>${esc(a.hold_reason||'—')}</div><div>출처</div><div>${esc(up?.file||'batch.csv')} · ${fmtDT(up?.at)} 업로드</div><div>정지일</div><div>${a.suspended_at}</div>${a.basis_label?`<div>근거</div><div><span class="tag g">${BASIS[a.basis_label]}</span><div class="sub">${BASIS_DESC[a.basis_label]}</div></div>`:''}</div>
+    <div class="box g" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b>✦ AI 요약 — 왜 이렇게 처리했나</b><button class="btn sm" data-act="aiSum" data-id="${a.id}">AI로 요약</button></div>
+      <div class="sub">타임라인을 읽고 결과·결정한 사람·남은 일을 3줄로 정리합니다. 아무것도 바꾸지 않습니다.</div>${sum?`<pre style="white-space:pre-wrap;font-family:inherit;margin:8px 0 0">${esc(sum)}</pre><div class="sub">API 키 없음 → 정해진 문장으로 만든 요약</div>`:''}</div>
+    <b>처리 타임라인</b>
+    <div class="tl">${tl.map(h => `<div class="it"><div class="w">${EV[h.event]||h.event}</div><div class="m">${fmtDT(h.at)} · ${esc(h.actor_name)} · ${h.from_status?STATUS[h.from_status]:'—'} → ${STATUS[h.to_status]||'—'}${h.basis_label?` · <b>${BASIS[h.basis_label]}</b>`:''}</div>${h.note?`<div style="font-size:12.5px">${esc(h.note)}</div>`:''}</div>`).join('')}</div>`;
+}
+function summarize(a){ // templateAssistant.summarizeAudit
+  const e = empOf(a.employee_no); const tl = S.history.filter(h => h.account_id===a.id); const last = tl.at(-1);
+  const people = [...new Set(tl.map(t => t.actor_name))].join(', ');
+  return [`${e?.name||a.employee_no}님${e?.department?`(${e.department})`:''}의 ${a.saas_name} 계정은 지금 '${STATUS[a.status]}' 상태입니다.`, `기록 ${tl.length}건 · 관여: ${people||'-'}${a.basis_label?` · 근거: ${BASIS[a.basis_label]}`:''}.`, last?`마지막 기록: ${last.at.slice(0,10)} ${last.note||''}`:''].filter(Boolean).join('\n');
+}
+
+function viewMail(){
+  const list = [...S.requests].filter(r => r.send_status==='sent').reverse();
+  const sel = S.requests.find(r => r.id===UI.mailSel) || list[0];
+  return `<div class="page"><div class="ph"><div><h2>발송함 미리보기 (/mail)</h2><p>실제 발송 없음. 부서장·앱 관리자가 받는 메일과 버튼을 그대로 보여줍니다.</p></div>
+    <div class="meta"><button class="btn" data-act="scanner">스캐너 흉내 (모든 링크 GET)</button><div class="sub" style="margin-top:6px">메일 보안 스캐너가 링크를 먼저 눌러도<br>상태가 바뀌지 않는지 확인합니다.</div></div></div>
+    ${UI.scanResult?`<div class="notice">🛡 ${esc(UI.scanResult)}</div>`:''}
+    ${list.length ? `<div class="mail"><div class="mlist">${list.map(r => `<div class="mi ${sel?.id===r.id?'on':''}" data-act="mailSel" data-id="${r.id}"><div class="row" style="justify-content:space-between"><span class="tag ${r.kind==='reminder'?'o':r.kind==='transfer_notice'?'b':'g'}">${KIND[r.kind]}</span><span class="sub">${r.sent_at.slice(0,10)} · round ${r.round}</span></div><div style="margin-top:4px;font-size:13px">${esc(r.subject)}</div><div class="sub">받는 사람: ${esc(r.to_name)} · ${r.token?(r.invalidated?'링크 교체됨':r.token_used_at?'응답함':'응답 전'):'버튼 없음'}</div></div>`).join('')}</div>
+      <div class="mview">${sel?mailView(sel):''}</div></div>` : '<div class="empty">아직 보낸 메일이 없어요. 계정 정리에서 삭제 예외계정에 이유를 입력하면 메일이 쌓입니다.</div>'}
+  </div>`;
+}
+function mailView(r){
+  return `<div class="sub">받는 사람: ${esc(r.to_name)} &lt;${esc(r.to_email)}&gt; · ${fmtDT(r.sent_at)}</div><h3 style="margin:6px 0">${esc(r.subject)}</h3><pre>${esc(r.body)}</pre>
+    ${r.buttons.map((b,i)=>`<a class="mbtn ${i?'sec':''}" href="#/r/${r.token}?c=${b[0]}">${b[1]}</a>`).join('')}
+    ${r.token?`<div class="sub" style="margin-top:12px">링크는 ${r.token_expires}까지 · 버튼은 확인 페이지를 열 뿐이고, 확인 페이지의 [확인]을 눌러야 기록됩니다.</div>`:''}
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="sub">이 메일은 퇴직 계정 정리 도구가 자동으로 보냈습니다.</div>`;
+}
+function scanner(){
+  const before = JSON.stringify([S.accounts, S.history.length, S.requests.map(r=>r.token_used_at)]);
+  const links = S.requests.filter(r => r.send_status==='sent' && r.token).flatMap(r => r.buttons.map(b => r.token));
+  links.forEach(t => loadTokenView(t)); // GET 흉내: 읽기만
+  const after = JSON.stringify([S.accounts, S.history.length, S.requests.map(r=>r.token_used_at)]);
+  return `${links.length}개 링크 호출, 상태 변경 ${before===after?0:'있음(!)'}건, 이력 0건 — GET은 아무것도 바꾸지 않습니다.`;
+}
+
+function viewToken(tk, pre){
+  const { f, state } = loadTokenView(tk);
+  const MSG = { not_found:'링크를 찾을 수 없습니다.', used:'이미 처리되었습니다. 기록에 남아 있습니다.', expired:'링크 기한이 지났습니다. IT 담당자에게 문의해 주세요.', replaced:'새 메일이 나가 이 링크는 더 이상 쓰지 않습니다. 가장 최근 메일의 버튼을 눌러 주세요.', closed:'이 계정은 이미 다음 단계로 넘어가 응답이 필요 없습니다.' };
+  const res = UI.tokenResult;
+  if(res && res.token===tk) return `<div class="public"><div class="sub">퇴직 계정 정리</div><h2>${res.ok?'✓ ':''}${esc(res.msg)}</h2><p class="sub">${res.ok?'이 창은 닫으셔도 됩니다.':''}</p><p><a href="#/mail">← 발송함으로 (시연)</a></p></div>`;
+  if(state!=='ok') return `<div class="public"><div class="sub">퇴직 계정 정리</div><h2>${MSG[state]}</h2><p><a href="#/mail">← 발송함으로 (시연)</a></p></div>`;
+  const { req, acc } = f; const e = empOf(acc.employee_no);
+  const desc = { transfer:'데이터를 받을 사람을 지정합니다. 이관이 끝나면 계정은 삭제됩니다.', consent:'더 필요한 데이터가 없습니다. 삭제에 동의합니다.', defer:'지금은 정할 수 없습니다. 사유와 다시 물어볼 날짜를 남깁니다.', done:'해제 조건이 해결됐습니다 (예: 자산 반납 완료).', not_yet:'아직 해결되지 않았습니다. 기한은 그대로입니다.', delete_done:'앱에서 직접 계정을 삭제했습니다.' };
+  return `<div class="public"><div class="sub">퇴직 계정 정리</div>
+    <p style="margin:6px 0">${esc(req.to_name)}님께 · 퇴직자 ${esc(e?.name||acc.employee_no)} (${esc(e?.department||'')}) · <b>${esc(acc.saas_name)}</b></p>
+    <h2>어떻게 할까요?</h2>
+    ${acc.hold_reason?`<div class="notice">IT 담당자가 남긴 이유: ${esc(acc.hold_reason)}</div>`:''}
+    <form id="respForm">${req.buttons.map(([k,t]) => `<label class="choice"><input type="radio" name="c" value="${k}" ${pre===k?'checked':''}><b>${t}</b><div class="sub" style="margin-left:24px">${desc[k]}</div></label>`).join('')}
+      <div id="extra"></div>
+      <div class="err" id="respErr"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><a class="btn" href="#/mail">취소</a><button type="button" class="btn pri" data-act="respond" data-token="${tk}">확인</button></div></form>
+    <p class="sub" style="margin-top:16px">이 링크는 ${req.token_expires}까지 쓸 수 있습니다. 메일 링크를 연 것만으로는 아무것도 기록되지 않고, [확인]을 눌러야 기록됩니다.</p></div>`;
+}
+function extraFields(c){
+  if(c==='transfer') return `<div class="grid2"><div class="field"><label>받을 사람 이름</label><input id="tf_name"></div><div class="field"><label>받을 사람 이메일</label><input id="tf_email" placeholder="name@haeden.example"></div></div>`;
+  if(c==='defer') return `<div class="field"><label>보류 사유</label><input id="df_reason" placeholder="예: 11월 감사 끝나고 판단"></div><div class="field"><label>다시 물어볼 날짜</label><input id="df_until" type="date" min="${addDays(S.today,1)}"></div><div class="sub">보류는 ${S.settings.defer_max}회까지. 넘으면 IT 담당자에게 넘어갑니다.</div>`;
+  return '';
+}
+function viewLogin(){
+  return `<div class="login"><h2 class="serif" style="margin-top:0">퇴직 계정 정리</h2><p class="sub">IT 인프라 총괄 전용. 시연용이라 실제 인증은 없습니다.</p>
+    <div class="field"><label>사번</label><input id="l_no" value="HD00001"></div><div class="field"><label>이름</label><input id="l_name" value="유진"></div>
+    <button class="btn pri full" data-act="login">로그인</button><p class="sub">부서장·앱 관리자는 로그인하지 않습니다. 메일 버튼으로만 참여합니다.</p></div>`;
+}
+
+function render(){
+  const r = route();
+  const root = $('#root');
+  if(r.startsWith('/r/')){ const [tk, qs] = r.slice(3).split('?'); const pre = new URLSearchParams(qs||'').get('c'); root.innerHTML = viewToken(tk, pre); const chk = $('#respForm input[name=c]:checked'); if(chk) $('#extra').innerHTML = extraFields(chk.value); renderModal(); return; }
+  if(r==='/login' || !S.loggedIn){ root.innerHTML = viewLogin(); return; }
+  const body = r.startsWith('/rules') ? viewRules() : r.startsWith('/history') ? viewHistory() : r.startsWith('/mail') ? viewMail() : viewInbox();
+  root.innerHTML = `<div class="app">${sidebar(r)}<main class="main">${body}</main></div>`;
+  renderModal();
+}
+function renderModal(){
+  let el = $('#modal'); if(!UI.modal){ el && el.remove(); return; }
+  if(!el){ el = document.createElement('div'); el.id='modal'; el.className='modal-bg'; document.body.appendChild(el); }
+  el.innerHTML = UI.modal;
+}
+function openModal(html){ UI.modal = html; renderModal(); }
+function closeModal(){ UI.modal = null; renderModal(); }
+
+/* ============ 이벤트 ============ */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id==='filter'){ UI.filter = t.value; render(); }
+  if(t.id==='sort'){ UI.sort = t.value; render(); }
+  if(['hstatus','hbasis','hsaas','hdept','hsort'].includes(t.id)){ UI.hist[{hstatus:'status',hbasis:'basis',hsaas:'saas',hdept:'dept',hsort:'sort'}[t.id]] = t.value; render(); }
+  if(t.name==='c' && t.closest('#respForm')){ $('#extra').innerHTML = extraFields(t.value); }
+  if(t.id==='fileIn'){ const f = t.files[0]; if(!f) return; const rd = new FileReader(); rd.onload = () => doUpload(UI.uploadKind, rd.result, f.name); rd.readAsText(f, 'utf-8'); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id==='q'){ UI.q = t.value; clearTimeout(t._d); t._d = setTimeout(() => { render(); const q=$('#q'); q.focus(); q.setSelectionRange(q.value.length,q.value.length); }, 250); }
+  if(t.id==='hq'){ UI.hist.q = t.value; clearTimeout(t._d); t._d = setTimeout(() => { render(); const q=$('#hq'); q.focus(); q.setSelectionRange(q.value.length,q.value.length); }, 250); }
+  if(t.id && t.id.startsWith('reason_')){ UI.reasonDraft = UI.reasonDraft||{}; UI.reasonDraft[t.id.slice(7)] = t.value; }
+});
+function doUpload(kind, text, name){
+  const res = kind==='hr' ? uploadHr(text, name) : uploadBatch(text, name);
+  closeModal();
+  if(!res.ok){ openModal(`<div class="modal"><h3>파일 전체를 받지 않았습니다</h3><p class="sub">형식 오류가 하나라도 있으면 파일 전체를 거부합니다. 고친 뒤 다시 올려 주세요.</p><ul>${res.errors.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); return; }
+  save(); render(); toast(`${kind==='hr'?'HR':'배치 결과'} 업로드: ${res.msg}`);
+}
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#/"]');
+  if(link && !link.dataset.act){ e.preventDefault(); go(link.getAttribute('href')); return; }
+  const el = e.target.closest('[data-act]'); if(!el) { if(UI.menu){ UI.menu=null; render(); } return; }
+  const act = el.dataset.act; const id = +el.dataset.id; const acc = S.accounts.find(a => a.id===id);
+  const A = {
+    tab(){ e.preventDefault(); UI.tab = el.dataset.tab; UI.filter=''; UI.open=null; if(!route().startsWith('/inbox')) go('/inbox'); else render(); },
+    menu(){ e.stopPropagation(); UI.menu = UI.menu===id ? null : id; render(); },
+    openRow(){ UI.menu=null; UI.open=id; render(); },
+    closeRow(){ UI.open=null; render(); },
+    toHistory(){ UI.menu=null; UI.hist.sel=id; go('/history'); },
+    ai(){ UI.drafts = UI.drafts||{}; UI.drafts[id] = draftReasons(acc); render(); },
+    useDraft(){ UI.reasonDraft = UI.reasonDraft||{}; UI.reasonDraft[id] = UI.drafts[id][+el.dataset.i]; render(); },
+    saveReason(){ const err = saveHoldReason(acc, $('#reason_'+id).value, $('#ask_'+id).value); if(err){ $('#err_'+id).textContent = err; return; } UI.open=null; if(UI.reasonDraft) delete UI.reasonDraft[id]; save(); render(); toast(acc.status==='escalated' ? '저장했습니다. IT 총괄 판단으로 넘어갔습니다 (에스컬레이션).' : `저장했습니다. ${acc.ask_name}님께 메일을 보냈습니다 — 메일함에서 확인하세요.`); },
+    decide(){ const c = document.querySelector(`input[name=dec_${id}]:checked`)?.value; const err = decideEscalation(acc, c, $('#decr_'+id).value); if(err){ $('#err_'+id).textContent=err; return; } UI.open=null; save(); render(); toast('판단을 기록했습니다.'); },
+    delete(){ const r = ruleOf(acc.saas_name); if(r?.data_loss && r.delete_method==='api'){ openModal(`<div class="modal"><h3>삭제하면 사라지는 것이 있어요</h3><p>${esc(acc.saas_name)}: <b>${esc(r.data_loss)}</b></p><p class="sub">근거: ${BASIS[acc.basis_label]} — ${BASIS_DESC[acc.basis_label]}</p><div class="foot"><button class="btn" data-act="closeModal">취소</button><button class="btn red" data-act="confirmDelete" data-id="${id}">그래도 삭제</button></div></div>`); return; } const m = runDeletion(acc); save(); render(); toast(m); },
+    confirmDelete(){ closeModal(); const m = runDeletion(acc); save(); render(); toast(m); },
+    openMail(){ UI.mailSel = id; go('/mail'); },
+    mailSel(){ UI.mailSel = id; render(); },
+    scanner(){ UI.scanResult = scanner(); render(); },
+    respond(){ const tk = el.dataset.token; const c = $('#respForm input[name=c]:checked')?.value; if(!c){ $('#respErr').textContent='하나를 골라 주세요.'; return; } const form = c==='transfer'?{ name:$('#tf_name').value, email:$('#tf_email').value }:c==='defer'?{ reason:$('#df_reason').value, until:$('#df_until').value }:{}; const res = respond(tk, c, form); if(!res.ok && /이름|사유|날짜|골라/.test(res.msg)){ $('#respErr').textContent = res.msg; return; } UI.tokenResult = { token:tk, ...res }; render(); },
+    setDate(){ const v = $('#demoDate').value; if(!isDate(v)) return toast('날짜를 골라 주세요.'); if(v < S.today) return toast('시연 시계는 뒤로 돌릴 수 없어요 (타임라인이 거꾸로 가지 않도록). 초기화를 쓰세요.'); S.today = v; save(); render(); toast(`오늘을 ${v}로 바꿨습니다. [오늘 처리 실행]을 누르면 기한을 점검합니다.`); },
+    plusDays(){ S.today = addDays(S.today, +el.dataset.n); save(); render(); toast(`오늘 = ${S.today}`); },
+    runDaily(){ const m = runDaily(); render(); toast(m); },
+    reset(){ if(!confirm('시연 데이터를 처음 상태로 돌릴까요?')) return; localStorage.removeItem(KEY); init(true); UI.tab='review'; render(); toast('초기화했습니다.'); },
+    upload(){ UI.uploadKind = el.dataset.kind; const k = UI.uploadKind; openModal(`<div class="modal"><h3>${k==='hr'?'HR 퇴직자 목록 올리기':'배치 결과 올리기'}</h3><p class="sub">필수 열: ${(k==='hr'?HR_COLS:BATCH_COLS).join(', ')}. 형식 오류가 하나라도 있으면 파일 전체를 거부합니다.${k==='batch'?' 같은 (사번, SaaS, 정지일)은 중복으로 건너뛰고, 재직자는 제외합니다.':' 바뀐 사람만 덮어쓰고, 아직 사람에게 묻지 않은 계정만 다시 분류합니다.'}</p>
+      <div class="field"><label>CSV 파일 (UTF-8)</label><input type="file" id="fileIn" accept=".csv,text/csv"></div>
+      <div class="row"><button class="btn" data-act="useSample">샘플 ${k==='hr'?'hr.csv':'batch.csv'}로 올리기</button><button class="btn sm" data-act="dlSample">샘플 내려받기</button></div>
+      <div class="foot"><button class="btn" data-act="closeModal">닫기</button></div></div>`); },
+    useSample(){ doUpload(UI.uploadKind, UI.uploadKind==='hr'?SAMPLE_HR:SAMPLE_BATCH, UI.uploadKind==='hr'?'hr.csv':'batch.csv'); },
+    dlSample(){ const t = UI.uploadKind==='hr'?SAMPLE_HR:SAMPLE_BATCH; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'})); a.download = UI.uploadKind==='hr'?'hr.csv':'batch.csv'; a.click(); },
+    closeModal(){ closeModal(); },
+    editRule(){ openModal(ruleModal(ruleOf(el.dataset.name), false)); },
+    addRule(){ openModal(ruleModal(null, true)); },
+    saveRule(){ const isNew = !!el.dataset.new; const g = n => document.querySelector(`input[name=${n}]:checked`)?.value ?? '';
+      const num = (v, nul) => v===''||v==null ? (nul?null:0) : Math.max(0, parseInt(v,10)||0);
+      const data = { saas_name: isNew ? $('#r_name').value.trim() : el.dataset.name, suspend:g('r_suspend'), delete_method:g('r_del'), seat:g('r_seat'), retention_days:num($('#r_ret').value), grace_days:num($('#r_grace').value), exception_type:g('r_exc'), app_admin_name:$('#r_an').value.trim(), app_admin_email:$('#r_ae').value.trim(), mgr_days:num($('#r_md').value,true), admin_days:num($('#r_ad').value,true), data_loss:$('#r_loss').value.trim() };
+      if((data.app_admin_name && !data.app_admin_email) || (!data.app_admin_name && data.app_admin_email)){ $('#r_err').textContent='앱 관리자 이름과 이메일은 함께 적어 주세요.'; return; }
+      const res = saveRule(el.dataset.name, data, isNew); if(res.err){ $('#r_err').textContent = res.err; return; } closeModal(); save(); render(); toast(res.msg); },
+    ruleLog(){ openModal(`<div class="modal" style="width:min(820px,100%)"><h3>프로그램 처리 규칙 변경 이력</h3>${S.ruleChanges.length?`<table><thead><tr><th>언제</th><th>누가</th><th>SaaS</th><th>항목</th><th>전</th><th>후</th></tr></thead><tbody>${[...S.ruleChanges].reverse().map(c=>`<tr><td class="sub">${fmtDT(c.at)}</td><td>${esc(c.by)}</td><td>${esc(c.saas)}</td><td>${esc(c.field)}</td><td class="muted">${esc(String(c.before??''))||'—'}</td><td>${esc(String(c.after??''))||'—'}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">아직 바뀐 규칙이 없습니다.</p>'}<div class="foot"><button class="btn pri" data-act="closeModal">닫기</button></div></div>`); },
+    filterNoAdmin(){ UI.ruleFilter = true; render(); },
+    clearRuleFilter(){ UI.ruleFilter = false; render(); },
+    settings(){ const st = S.settings; openModal(`<div class="modal"><h3>설정</h3>
+      <div class="grid2"><div class="field"><label>부서장 응답 기한 (일)</label><input id="s1" type="number" value="${st.default_timeout_manager_days}"></div><div class="field"><label>앱 관리자 응답 기한 (일)</label><input id="s2" type="number" value="${st.default_timeout_admin_days}"></div>
+      <div class="field"><label>기한 N일 전 리마인더</label><input id="s3" type="number" value="${st.reminder_before_days}"></div><div class="field"><label>보관 만료 N일 전 예고</label><input id="s4" type="number" value="${st.retention_notice_before_days}"></div>
+      <div class="field"><label>보류 한도 (회)</label><input id="s5" type="number" value="${st.defer_max}"></div><div class="field"><label>무응답 시</label><select id="s6"><option value="escalate" ${st.timeout_action==='escalate'?'selected':''}>IT 총괄에게 에스컬레이션 (기본)</option><option value="delete" ${st.timeout_action==='delete'?'selected':''}>삭제 가능으로 (근거: 무응답)</option></select></div></div>
+      <label class="row"><input type="checkbox" id="s7" ${st.reminder_mid?'checked':''}> 중간 리마인더 보내기</label>
+      <div class="foot"><button class="btn" data-act="closeModal">취소</button><button class="btn pri" data-act="saveSettings">저장</button></div></div>`); },
+    saveSettings(){ const n = id => Math.max(1, parseInt($(id).value,10)||1); Object.assign(S.settings, { default_timeout_manager_days:n('#s1'), default_timeout_admin_days:n('#s2'), reminder_before_days:n('#s3'), retention_notice_before_days:n('#s4'), defer_max:Math.max(0,parseInt($('#s5').value,10)||0), timeout_action:$('#s6').value, reminder_mid:$('#s7').checked }); closeModal(); save(); render(); toast('설정을 저장했습니다.'); },
+    hsel(){ UI.hist.sel = id; render(); },
+    aiSum(){ UI.aiSummary[id] = summarize(acc); render(); },
+    logout(){ e.preventDefault(); S.loggedIn = false; save(); go('/login'); },
+    login(){ if(!$('#l_no').value.trim() || !$('#l_name').value.trim()) return toast('사번과 이름을 넣어 주세요.'); S.loggedIn = true; save(); go('/inbox'); render(); },
+  };
+  if(A[act]) A[act]();
+});
+window.addEventListener('hashchange', () => { const h=(location.hash||'').replace(/^#/,'')||'/inbox'; if(h!==CUR){ CUR=h; UI.menu=null; UI.tokenResult=null; render(); window.scrollTo(0,0); } });
+
+/* ============ 시작 ============ */
+function init(force){
+  S = force ? null : load();
+  if(!S){
+    S = freshState();
+    uploadHr(SAMPLE_HR, 'hr.csv');
+    uploadBatch(SAMPLE_BATCH, 'batch.csv');
+    // 시연 출발점: 이도현 H-Works는 이미 부서장에게 물어본 상태
+    const a = S.accounts.find(x => x.employee_no==='HD10457' && x.saas_name==='H-Works');
+    if(a) saveHoldReason(a, '전략기획팀 진행 중 과제 결재 문서 인수인계 확인 필요', 'manager');
+    save();
+  }
+}
+init(false);
+render();
+</script>
+</body>
+</html>
