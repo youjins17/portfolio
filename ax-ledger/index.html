@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AX 레퍼런스 장부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--bg2:light-dark(#f6f7f8,#1d2023);--bg3:light-dark(#eceef0,#2a2e33);--ink:light-dark(#1f2328,#e6e8eb);--ink2:light-dark(#59636e,#a9b1ba);--mut:light-dark(#818b98,#7d8590);--line:light-dark(#e3e6ea,#2d3238);--g:light-dark(#0B5D3B,#6FD3A1);--gbg:light-dark(#EAF3EE,#16362b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+button{font:inherit;letter-spacing:inherit}
+.mut{color:var(--mut)}
+.wrap{max-width:840px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{padding-top:24px}
+h1{font-size:20px}
+.tabs{display:flex;gap:24px;margin-top:16px}
+.tabs button{padding:0 0 12px;border:0;background:none;color:var(--ink2);font-size:15px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--g)}
+.tabs i{font-style:normal;color:var(--mut);margin-right:6px;font-size:13px}
+main .wrap{padding-top:24px;padding-bottom:56px}
+input[type=search]{width:100%;height:44px;font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]:focus{outline:2px solid var(--g);outline-offset:-1px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.chips button{font-size:13px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--bg)}
+.cl{font-size:13px;color:var(--mut);margin-right:2px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0 8px}.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{background:var(--bg2);border-radius:8px;padding:12px 14px;min-width:0}
+.tile .tl{display:block;font-size:12px;color:var(--mut)}
+.tile b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .ts{display:block;font-size:12px;color:var(--mut)}
+section{margin-top:28px}
+.sh{font-size:14px;display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cnt{display:inline-block;font-size:12px;font-weight:500;line-height:18px;padding:0 7px;border-radius:999px;background:var(--bg3);color:var(--ink2)}
+.rows{display:flex;flex-direction:column}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:var(--bg2)}.row:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.rc{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rt{min-width:0;display:flex;flex-direction:column}
+.rt b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn{font-size:15px;font-weight:600;color:var(--g);font-variant-numeric:tabular-nums;text-align:right}
+.rtag{grid-column:2/4;margin-top:4px}
+.tag{display:inline-block;font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;border:1px solid var(--line);color:var(--mut);margin-right:4px;letter-spacing:0}
+.empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:48px 16px;margin-top:20px;border:1px dashed var(--line);border-radius:8px}.empty span{font-size:13px;color:var(--mut)}
+.next{margin-top:28px;display:flex;justify-content:flex-end}
+.btn{height:36px;padding:0 16px;border-radius:8px;border:0;background:var(--g);color:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.link{border:0;background:none;color:var(--ink2);font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.condl{display:flex;align-items:center;gap:8px;font-size:15px}
+.concl{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:28px 0 4px;line-height:1.4}.concl span{color:var(--g)}.concl em{font-style:normal;color:var(--mut);margin:0 10px}
+.lines{margin-top:16px;border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line)}
+.ll{font-size:12px;color:var(--mut)}.lt{font-size:15px}.lc{text-align:right;white-space:nowrap}
+.foot2{font-size:12px;color:var(--mut);margin:8px 4px 0}
+.cite{font-size:11px;font-weight:500;line-height:18px;padding:0 5px;margin-left:3px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--g);cursor:pointer;font-variant-numeric:tabular-nums}
+.cite:hover{border-color:var(--g)}
+.otl{font-size:15px;font-weight:600;margin-bottom:10px}
+.meta2{font-size:13px;color:var(--mut);margin:20px 0 10px}
+.tool{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:8px}.tool.top{border-color:var(--g)}
+.th{display:flex;align-items:center;gap:6px}.th h3{font-size:16px}
+.ba2{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:14px}.ba2 dt{font-size:12px;color:var(--mut);padding-top:2px}.ba2 dd{margin:0}
+.tf{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+#ov{position:fixed;inset:0;background:#0007;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:48px 16px;z-index:9}#ov[hidden]{display:none}
+.panel{background:var(--bg);border-radius:12px;max-width:680px;width:100%;padding:24px 28px 28px;position:relative}
+.close{position:absolute;right:16px;top:16px;height:30px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:6px;font-size:13px;cursor:pointer}
+.dm{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin:0;padding-right:64px}
+.panel h2{font-size:20px;margin-top:6px}.dco{font-size:13px;color:var(--mut);margin:4px 0 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:16px}.nums div{background:var(--bg2);border-radius:8px;padding:10px 12px}.nums b{display:block;font-size:15px;color:var(--g)}.nums span{font-size:12px;color:var(--mut)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ba>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.ba .aft{border-color:var(--g)}.ba span{font-size:12px;color:var(--mut)}.ba p{margin:2px 0 0;font-size:14px}
+.kv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 12px;margin:16px 0 0;font-size:14px}.kv dt{font-size:12px;color:var(--mut);padding-top:2px}.kv dd{margin:0}.kv a{color:var(--g)}
+.panel h3{font-size:13px;color:var(--ink2);margin:20px 0 8px}
+.sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.simc{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45}.simc span{display:block;font-size:11px;color:var(--mut)}.simc:hover{border-color:var(--g)}
+footer{border-top:1px solid var(--line);padding:16px 0 32px;font-size:12px;color:var(--mut)}
+.demo{background:var(--gbg);color:var(--g);font-size:12px;text-align:center;padding:6px 12px}
+@media(max-width:720px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.t3{grid-template-columns:1fr}.ln{grid-template-columns:1fr;gap:2px}.lc{text-align:left}.ba,.sim{grid-template-columns:1fr}.panel{padding:20px 18px}.tabs{gap:16px}}
+</style></head><body>
+<div class="demo">공개 데모 · 공개 기사·사례 기반 41건 · AI 검토 기능은 꺼져 있음</div>
+<header><div class="wrap"><h1>AX 레퍼런스 장부</h1>
+<nav class="tabs" role="tablist"><button role="tab" data-tab="lookup" aria-selected="true"><i>1</i>사례</button><button role="tab" data-tab="analysis" aria-selected="false"><i>2</i>분석</button><button role="tab" data-tab="output" aria-selected="false"><i>3</i>도구 찾기</button></nav></div></header>
+<main><div class="wrap">
+<div id="p-lookup"><input type="search" id="q" placeholder="업무 검색 (예: 견적 비교, 송장)" aria-label="업무 검색"><div class="chips" id="chips"></div><div class="tiles" id="stats"></div><div id="cards"></div></div>
+<div id="p-analysis" hidden><div id="cond"></div><div id="ana"></div></div>
+<div id="p-output" hidden><p class="otl">받고 싶은 결과물</p><input type="search" id="oq" placeholder="결과물 검색 (예: 비교표, 문서 초안)" aria-label="결과물 검색"><div class="chips" id="ochips"></div><div id="tools"></div></div>
+</div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="ov" hidden><div class="panel" role="dialog" aria-modal="true" aria-label="사례 상세"><button class="close" id="x">닫기</button><div id="det"></div></div></div>
+<script>const C=[
+["C01","전력·통신 인프라 A사",0,"전력·통신 인프라","안 밝힘",["ERP"],"2만+","수만 건","소액 수선비 구매 RFQ~품의","금액별 3단계: 소액 전 과정 자동, 중간 담당자 승인 후 자동, 고액 의사결정 지원","운영 중","안 밝힘","엠로 AI 에이전트","o","https://byline.network/2026/11/17-615/",
+ [["RFQ 작성","견적 접수·비교","업체 선정","발주 품의·승인"],"ERP에 요청이 오면 담당자가 RFQ 발송, 견적 접수·검토·선정을 이메일·전화로, 금액·납기·지급 조건을 일일이 비교","소액은 전 과정 자동, 중간은 AI 처리 후 담당자 승인, 고액은 사람이 결정하고 AI는 지원","AI 초안 + 사람 확인","금액 구간별 승인, 처리 이력 통합 모니터링 화면","자동 실행","시스템 화면","원문"],50,"이상"],
+["C02","GS칼텍스",1,"정유","대기업",["구매시스템"],"1천~5천","연 약 2,700건","소액 자재 구매 견적 요청·평가~발주","견적 요청·평가, 협력사 선정, 발주 자동화 계획","안 밝힘","안 밝힘","엠로 AI 에이전트","o","https://www.finance-scope.com/article/view/scp202610290005",
+ [["견적 접수·비교","업체 선정","발주"],"미확인","자동화 계획, 기준정보·운영 모니터링 체계 구축","미확인","운영 모니터링 체계 (사람 단계 미확인)","미확인","시스템 화면","원문"],null,""],
+["C03","미국 중견 EPC (익명)",0,"EPC","중견",["안 밝힘"],"안 밝힘","","RFQ 준비","미확인","안 밝힘","안 밝힘","PurchaserAI","x","",null,80,"원문없음"],
+["C04","Novartis",1,"제약","대기업",["안 밝힘"],"2만+","월 수천 건","구매요청 검토","정확성 점검, 위험 식별, 중복 표시, 승인자 라우팅","운영 중","안 밝힘","제품명 안 밝힘","o","",
+ [["구매요청 접수·검토"],"검토 5일(원문). 사람이 정확성·위험·중복 확인 후 승인자에게 넘김(추정)","16분, AI가 점검·표시·라우팅","AI 초안 + 사람 확인","승인자 (추정)","추천·판정","미확인","원문+추정"],99,"이상"],
+["C05","DB 소프트웨어 회사 (익명)",0,"소프트웨어","안 밝힘",["안 밝힘"],"안 밝힘","","구매 티켓 입력","AI 에이전트가 접수, 승인은 사람","운영 중","안 밝힘","Coupa Intake","s","",
+ [["구매요청 접수·검토"],"티켓 입력 30분","5분, AI 에이전트가 접수·라우팅","AI 초안 + 사람 확인","필수 승인","자동 실행","미확인","원문"],83,""],
+["C06","SEMrush",1,"소프트웨어","안 밝힘",["안 밝힘"],"안 밝힘","","구매 접수 처리","AI 에이전트가 접수, 승인은 사람","운영 중","안 밝힘","Coupa Intake","s","",
+ [["구매요청 접수·검토"],"접수 처리 19일","10일, AI 에이전트가 접수·라우팅","AI 초안 + 사람 확인","필수 승인","자동 실행","미확인","원문"],47,""],
+["C07","GSK",1,"제약","대기업",["구매시스템"],"안 밝힘","사용자 25,000명+","기준 금액 이하 구매 결정","기회 에이전트(경쟁 입찰 시작), 협상 에이전트(결제 조건·납기)","운영 중","안 밝힘","자체 플랫폼","o","",
+ [["견적 접수·비교","협상"],"바이어가 절감 기회를 찾고 입찰 시작(추정)","기회 에이전트가 경쟁 입찰 시작, 협상 에이전트가 결제 조건·납기 개선","AI 자동","미확인","자동 실행","미확인","원문+추정"],null,""],
+["C08","Pfizer",1,"제약","대기업",["안 밝힘"],"안 밝힘","","구매 접수 통합, 컴플라이언스·결제 검증","26개 항목 체크리스트 자동화, 접수 창구 통합","운영 중","~1개월","제품명 안 밝힘","o","",
+ [["구매요청 접수·검토"],"창구가 여럿, 항목별로 확인(추정)","창구 하나, 체크리스트 자동화, 가동까지 3주","미확인","미확인","자동 실행","미확인","원문+추정"],null,""],
+["C09","EKFC",1,"식품·서비스","대기업",["안 밝힘"],"안 밝힘","","롱테일 지출 소싱","미확인 (숫자 2개만)","운영 중","안 밝힘","Fairmarkit","o","https://www.fairmarkit.com/case-studies/ekfc",null,85,""],
+["C10","글로벌 제조사 (익명)",0,"제조","대기업",["ERP"],"2만+","자동 이벤트 수만 건 (원문 안에서 숫자 다름)","MRO 롱테일 소싱","RFx 전 주기 자동, 승인·선정·계약 조건은 가드레일, 자동 낙찰은 향후 과제","운영 중","6~12","Fairmarkit","o","https://www.fairmarkit.com/case-studies/global-manufacturing-leader",
+ [["RFQ 작성","견적 접수·비교","업체 선정"],"레거시 소싱 워크플로, 공장별 분산 구매","RFx 전 주기 AI 실행, 자동 발송 단계 도입, 자동 낙찰은 향후 과제","AI 자동","가드레일(승인·선정·계약 조건), 수동 이벤트 유지","자동 실행","미확인","원문"],55,""],
+["C11","Snowflake",1,"소프트웨어","안 밝힘",["안 밝힘"],"안 밝힘","","소싱 사이클","이벤트의 약 3분의 1 자율 실행","운영 중","안 밝힘","Fairmarkit","s","",null,74,""],
+["C12","Walmart",1,"유통","대기업",["안 밝힘"],"안 밝힘","","장비류 공급업체 협상","AI가 협상, 예산·조건은 Walmart가 지정","운영 중","안 밝힘","Pactum","o","https://inkl.com/news/walmart-is-using-ai-to-negotiate-the-best-price-with-some-vendors",
+ [["협상"],"구매팀이 직접 협상, 거래 하나에 몇 주~몇 달","AI 챗봇이 가격·할인·결제 조건 협상, 며칠로 단축","AI 자동","예산·요구사항을 사람이 입력, 최고 수용 가격은 담당자가 수정 가능","자동 실행","미확인","원문"],null,""],
+["C13","에너지 기업 D사 (익명)",0,"에너지","대기업",["ERP"],"안 밝힘","","구매 시스템 통합 (AI 에이전트 아님)","해당 없음","운영 중","12+","엠로 구매 솔루션","s","",null,null,""],
+["C14","건설업체 (익명)",0,"건설","중소",["안 밝힘"],"안 밝힘","","RFQ 평가, 공급업체 선정","미확인","안 밝힘","안 밝힘","컨설팅사 구축 AI","s","",null,40,""],
+["C15","국내 플랜트 기업 (익명)",0,"플랜트","대기업",["안 밝힘"],"안 밝힘","","유사 발주 실적 검색, 견적 비교","미확인","PoC","안 밝힘","엠로 AI 에이전트","s","",
+ [["견적 접수·비교"],"미확인","AI 에이전트가 유사 발주 실적 검색, 견적 비교 분석 (PoC)","미확인","미확인","비교표","미확인","원문"],null,""],
+["C16","조달청 (예정가격 작성)",1,"공공기관","대기업",["구매시스템"],"5천~2만","연 8,000건+ 물품 계약","예정가격 작성, 유사 사례 찾기, 견적 요청","AI가 첨부 요약, 3년 유사 사업 목록, 업체 추천, 견적 요청 메일. 판별은 담당자","운영 중","안 밝힘","자체 개발","o","https://www.heraldk.com/article/2026042919395456728",
+ [["구매요청 접수·검토","RFQ 작성","업체 선정"],"담당자가 과거 규격서를 일일이 열람하며 유사 사례 찾음","AI가 첨부 요약, 유사 사업 목록, 투찰 이력으로 업체 추천, 견적 요청 메일 발송","AI 초안 + 사람 확인","담당자가 유사 사업 목록으로 구매 실례 판별","추천·판정","시스템 화면","원문"],null,""],
+["C17","휴니드테크놀러지스",1,"방산·통신","중견",["안 밝힘"],"안 밝힘","","전사 AX (견적가 적정성, 단가 예측, BOM 비교)","1단계 디지털 전환, 2단계 에이전틱 AI 계획","시범","6~12","엠로 구매 솔루션","o","https://byline.network/2026/04/13-641/",
+ [["견적 접수·비교"],"미확인","1단계 데이터 체계, 2단계 에이전틱 AI 계획, KPI 대시보드","미확인","미확인","비교표","시스템 화면","원문"],null,""],
+["C18","코오롱인더스트리",1,"화학·소재","대기업",["구매시스템"],"안 밝힘","","차세대 구매포털 (대체 원료, 예상 재료비)","미확인 (예정 기능만)","안 밝힘","안 밝힘","엠로 구매 솔루션","o","https://www.itdaily.kr/news/articleView.html?idxno=242984",
+ [["구매요청 접수·검토"],"미확인","대체 원료 탐색·예상 재료비 산출 AI 예정, 협력사 뉴스 수집","미확인","미확인","미확인","시스템 화면","원문"],null,""],
+["C19","Votorantim",1,"소재·에너지","대기업",["구매시스템"],"안 밝힘","","공급사 협상 준비","맞춤형 협상 에이전트","운영 중","안 밝힘","Coupa Navi","o","https://www.coupa.com/newsroom/coupa-sees-accelerated-agentic-ai-adoption-driving-real-business-outcomes/",
+ [["협상"],"바이어가 협상 자료 직접 준비(추정)","맞춤형 협상 에이전트가 협상 준비","AI 초안 + 사람 확인","협상 자체는 사람(추정)","문서 초안","미확인","원문+추정"],75,""],
+["C20","Rolls-Royce",1,"항공·엔진","대기업",["구매시스템"],"안 밝힘","","요청 가격 점검, 공급사 마스터 정리","가격 편차 표시, 중복 공급사 탐지 (프로토타입)","PoC","~1개월","Coupa Navi","o","https://www.coupa.com/newsroom/coupa-sees-accelerated-agentic-ai-adoption-driving-real-business-outcomes/",
+ [["구매요청 접수·검토"],"바이어가 수작업으로 정리","가격 편차 표시, 중복·비활성 공급사 탐지 (프로토타입)","AI 초안 + 사람 확인","표시된 편차를 바이어가 확인(추정)","알림","시스템 화면","원문+추정"],null,""],
+["C21","Glencore",1,"원자재·광업","대기업",["구매시스템"],"안 밝힘","","요청 라우팅, 재고 확인, RFQ 생성, 계약 매칭","자율 에이전트 묶음 (결과 없음)","안 밝힘","안 밝힘","Coupa Navi","o","https://www.coupa.com/newsroom/coupa-sees-accelerated-agentic-ai-adoption-driving-real-business-outcomes/",
+ [["구매요청 접수·검토","RFQ 작성"],"미확인","자율 에이전트가 라우팅, 재고 확인, RFQ 생성, 계약 매칭","AI 자동","미확인","자동 실행","미확인","원문"],null,""],
+["C22","Trustpilot",1,"소프트웨어","중견",["구매시스템"],"안 밝힘","","source-to-pay: 접수, 계약, 발주","에이전트 7개(검증, 협상 지원, 중복 방지, 법률 검토). 팀은 감독","운영 중","3~6","Zip","o","https://procurementmag.com/news/procurement-live-ai-strategies-reshaping-spend-management",
+ [["구매요청 접수·검토","협상","발주"],"요청이 35개 채널에 흩어져 누락, 계약 검토 대부분 수작업","접수에서 재무 코딩까지 받아 PO로 이어짐, 에이전트가 검증·협상 지원·중복 방지, 채널 12개","AI 초안 + 사람 확인","팀은 감독·컴플라이언스 판단, 리스크 기반으로 에이전트에 위임","자동 실행","시스템 화면","원문"],62,"클릭"],
+["C23","Bristol Myers Squibb",1,"제약","대기업",["없음"],"안 밝힘","","source-to-contract, RFP 작성","AI가 루틴, 사람은 높은 수준 분석","운영 중","~1개월","Globality","o","https://www.supplychainbrain.com/technology/artificial-intelligence/blog/15881436/case-study-a-tale-of-two-ai-driven-procurement-transformations",
+ [["RFQ 작성","업체 선정"],"외부 위탁, RFP 작성에 몇 달의 이메일","에이전틱 소싱 플랫폼으로 RFP 30분 이내 작성","AI 초안 + 사람 확인","사람은 더 높은 수준의 분석, 절반 인원 운영","문서 초안","미확인","원문"],70,""],
+["C24","Invesco",1,"금융","대기업",["안 밝힘"],"5천~2만","연 12,000건 수작업 이메일 (건수 아님)","전사 소싱 단일 창구","AI 소싱 독립형 가동","운영 중","~1개월","Globality","o","https://www.supplychainbrain.com/technology/artificial-intelligence/blog/15881436/case-study-a-tale-of-two-ai-driven-procurement-transformations",
+ [["구매요청 접수·검토","RFQ 작성"],"소싱 활동이 연 12,000건의 수작업 이메일 발생","모든 소싱의 단일 진입점 + AI 소싱","AI 초안 + 사람 확인","팀이 전략 역할로 전환 (승인 지점 미확인)","미확인","미확인","원문"],null,""],
+["C25","소비재 기업 (TEI 인터뷰)",0,"소비재","대기업",["안 밝힘"],"안 밝힘","","소싱 전 요청·승인 워크플로","표준 요청 워크플로. 소싱 전·후 승인은 사람","운영 중","1~3","Zip","o","https://tei.forrester.com/go/zip/aiprocurementorchestration/",
+ [["구매요청 접수·검토","발주 품의·승인"],"독자 소싱 후 승인 양식 사후 작성, 사전·사후 승인 각 약 90분","소싱 전 이벤트 파악 워크플로, 승인 전체 약 11분","AI 초안 + 사람 확인","소싱 전 승인과 소싱 후 승인 유지","자동 실행","시스템 화면","원문"],94,""],
+["C26","금융 서비스 기업 (TEI 인터뷰)",0,"금융","대기업",["안 밝힘"],"안 밝힘","","구매 요청 접수·벤더 관리","워크플로 17노드 → 7단계","운영 중","1~3","Zip","o","https://tei.forrester.com/go/zip/aiprocurementorchestration/",
+ [["구매요청 접수·검토"],"17노드, 질문 100개 이상, 요청 1건에 2~8시간","7단계, 질문 통합, 요청마다 감사 추적","AI 초안 + 사람 확인","미확인","자동 실행","시스템 화면","원문"],68,""],
+["C27","소매 기업 (TEI 인터뷰)",0,"소매","대기업",["안 밝힘"],"안 밝힘","","간접비 구매 요청 단일 창구","단일 접수 창구","운영 중","1~3","Zip","o","https://tei.forrester.com/go/zip/aiprocurementorchestration/",
+ [["구매요청 접수·검토"],"표준 접수 절차 없음, 관리 지출 13%","단일 접수 창구","미확인","미확인","자동 실행","시스템 화면","원문"],70,""],
+["C28","Udemy",1,"온라인 교육","중견",["안 밝힘"],"~1천","관리 거래 400 → 2,000건","구매 요청 접수·승인","조건부 라우팅, 병렬 승인 (AI 역할 원문 없음)","운영 중","1~3","Zip","o","https://zip.com/customers/udemy",
+ [["구매요청 접수·검토","발주 품의·승인"],"타 부서 양식으로 접수, 승인자를 Slack·이메일로 수동 추가","단일 창구, 조건부 자동 라우팅, 직렬 → 병렬 승인","AI 초안 + 사람 확인","법무·보안·IT·회계 검토와 승인, 계약 서명 승인","자동 실행","시스템 화면","원문"],73,""],
+["C29","StackAdapt",1,"광고 플랫폼","중견",["ERP"],"1천~5천","요청 1,300건+ (누적)","구매 요청~발주~인보이스 검증","단일 창구, 인보이스-PO 자동 매칭 (AI 역할 원문 없음)","운영 중","안 밝힘","Zip","o","https://zip.com/customers/stackadapt",
+ [["구매요청 접수·검토","발주","검수·정산"],"요청이 여러 경로로 와 구글 시트에 수동 갱신, AP가 사후 처리","단일 창구, 컴플라이언스 확인을 앞으로, 인보이스-PO 자동 매칭","AI 초안 + 사람 확인","구매팀이 컴플라이언스·계약·PO 확인, 법무·보안·재무 승인","자동 실행","시스템 화면","원문"],50,""],
+["C30","Cambium",1,"교육·연구","안 밝힘",["안 밝힘"],"1천~5천","연 약 2,400건","IT 소프트웨어 구매 요청·계약 갱신","검토 통합, 갱신 90일 전 알림 (AI 역할 원문 없음)","운영 중","3~6","Zip","o","https://zip.com/customers/cambium",
+ [["구매요청 접수·검토","발주 품의·승인","협상"],"모든 구매가 같은 단계, 재무 승인 없음, 검토가 이메일·채팅에 흩어짐","검토를 한 워크플로로, 재무 승인 신설, 갱신 90일 전 알림","사람","재무 승인, 보안·법무 검토, 조달팀 협상 전략","알림","시스템 화면","원문"],67,""],
+["C31","MBTA (보스턴 대중교통)",1,"공공 교통","대기업",["안 밝힘"],"안 밝힘","누적 RFQ 14,000건+","롱테일 RFQ","이력 자동 불러오기, RFQ 자동 발송. 비교·선정은 사람","운영 중","안 밝힘","Fairmarkit","o","https://www.fairmarkit.com/case-studies/mbta",
+ [["RFQ 작성","견적 접수·비교","업체 선정"],"종이와 연필 기반 소싱, RFQ 발송에 수 시간~수 일","이력 자동 불러오기, RFQ 수 초 만에 발송, 입찰 결과 나란히 비교","AI 초안 + 사람 확인","담당자가 입찰을 비교하고 공급사를 직접 선택, 입찰 2건 규정","비교표","시스템 화면","원문"],null,""],
+["C32","영국 가스 배급망 운영사 (익명)",0,"에너지","안 밝힘",["안 밝힘"],"~1천","12개월 소싱 133건","롱테일 RFQ → 전략 RFP","중앙 플랫폼 (AI 역할 원문 없음)","운영 중","안 밝힘","Fairmarkit","o","https://www.fairmarkit.com/case-studies/ukenergyprovider",
+ [["RFQ 작성","견적 접수·비교"],"레거시 수작업, 소싱 이벤트 수 제한","중앙 디지털 플랫폼, 소액 RFQ → RFP 확대","미확인","미확인","자동 실행","시스템 화면","원문"],null,""],
+["C33","포스코",1,"철강","대기업",["안 밝힘"],"안 밝힘","","원료 시황 보고, 공급업체 찾기, 계약 위험 점검","AI가 일일 시황 보고서 작성, 계약 위험 점검","운영 중","안 밝힘","자체 개발","o","https://www.segye.com/newsView/20261130517701",
+ [["구매요청 접수·검토"],"직원들이 매일 원료 가격과 동향을 모아 이메일로 공유","AI가 가격 지수·변동 요인을 분석하고 뉴스·경제지표를 종합해 보고서 작성","AI 자동","미확인","문서 초안","미확인","원문"],null,""],
+["C34","자산운용사 (실무자 포트폴리오) · 리드 수집",0,"자산운용","중소",["없음"],"2만+","73영업일 38,246건 판정","IR 콜드메일 대상 기업 찾기","크롤러와 AI가 수집·필터링, 직원은 판정만","운영 중","안 밝힘","범용 LLM + 자체 웹앱","o","https://wjdtjddns98.github.io/",
+ [["리드 수집"],"7명이 엑셀에서 대상 기업을 수작업으로 찾음","크롤러·검색 API·LLM 분류로 수집·필터링, 직원은 판정만 하는 3인 체제, 노션 자동 보고","AI 초안 + 사람 확인","검수 큐에서 직원이 확정·거부, 모든 판정은 감사 로그","추천·판정","시스템 화면","원문"],null,"","영업"],
+["C35","자산운용사 (실무자 포트폴리오) · 사내 어시스턴트",0,"자산운용","중소",["없음"],"안 밝힘","직원 15명 전원","종이 결재 → 사내 앱 + 문서 근거 AI 답변","전자결재·근태 앱 + 회사 문서 근거 답변","운영 중","안 밝힘","범용 LLM + 자체 웹앱","o","https://wjdtjddns98.github.io/",
+ [["문서 초안"],"종이 결재와 대면 승인","사내 앱으로 통합, 회사 문서를 근거로 답하는 AI 어시스턴트","AI 초안 + 사람 확인","질문자 권한으로만 열람, 열람은 감사 로그, 제보 당일 반영","대화형 답변","시스템 화면","원문"],null,"","사내 업무"],
+["C36","글로벌 소비재 기업 (Deloitte 고객)",0,"소비재","대기업",["ERP"],"안 밝힘","","매입채무 송장 처리","송장 읽기·코딩 추천·신뢰도 점수, 무접촉 92%","운영 중","안 밝힘","Deloitte Zora AI","o","https://www.deloitte.com/us/en/what-we-do/case-studies/hands-off-the-task-eyes-on-the-outcome.html",
+ [["송장 처리"],"처리 전 긴 조사, 송장 한 건에 최대 30분과 여러 번의 이메일","비정형 송장에서 필드·GL 코딩을 읽어 추천, 값마다 신뢰도 점수, 미처리 송장 알림","AI 초안 + 사람 확인","담당자가 신뢰도 점수를 보고 추가 검토·수정 판단 (추출값 검증)","추천·판정","시스템 화면","원문"],50,"이상","재무·AP"],
+["C37","글로벌 음료 기업 (Genpact 고객)",0,"소비재·음료","대기업",["ERP"],"안 밝힘","","공급업체 송장 처리, SAP 전기","접수 단계 추출·분류, 예외 중심 모델","운영 중","안 밝힘","Genpact AP Capture","o","https://www.genpact.com/case-studies/from-manual-to-80-percent-touchless-accounts-payable-at-enterprise-scale",
+ [["송장 처리"],"OCR 정확도가 낮아 검증·분류·라우팅에 시간, 예외 추적 도구 없음","접수 단계에서 추출·보강·분류, SAP 워크플로에 AI 내장","AI 초안 + 사람 확인","예외 건 처리 (구체 단계는 원문에 없음)","자동 실행","시스템 화면","원문"],67,"이상","재무·AP"],
+["C38","포스코DX",1,"IT 서비스","대기업",["안 밝힘"],"안 밝힘","","채권관리 (미수금 확인·회수 일정)","AI 에이전트가 처리 (파일럿)","시범","안 밝힘","자체 개발","o","https://www.hankyung.com/article/2026020943301",
+ [["채권 관리"],"거래처별 미수금 확인·회수 일정 정리를 사람이 반복","AI 에이전트가 처리 (파일럿)","AI 자동","에이전트를 교육·평가·재학습, 성과 낮으면 재배치·중단","자동 실행","미확인","원문"],83,"","재무·AP"],
+["C39","팔로알토네트웍스 (판다 AI)",1,"보안 소프트웨어","대기업",["안 밝힘"],"~1천","RFP 연 900건+","사내 요청 처리, RFP 초안","요청 82% 자동 처리, RFP는 초안까지","운영 중","12+","자체 개발","o","https://www.samsungsds.com/kr/insights/rethinking-it-for-agentic-ai-era.html",
+ [["IT 지원 요청","문서 초안"],"RFP 작업 1건에 6~8주","사내 요청의 82% 자동 처리, RFP 초안은 몇 시간 안에","AI 초안 + 사람 확인","컨설턴트가 RFP를 검토·보완하고 사업 판단 확인","문서 초안","미확인","원문"],null,"","IT 지원"],
+["C40","CCS (의료) · 경영진 발표 자료",1,"의료","중견",["안 밝힘"],"안 밝힘","","경영진 발표 자료 초안","AI가 초안, 사람이 약 20% 수정","운영 중","안 밝힘","제품명 안 밝힘","o","https://www.samsungsds.com/kr/insights/rethinking-it-for-agentic-ai-era.html",
+ [["문서 초안"],"발표 자료 제작에 약 4시간","AI 에이전트가 기본 초안을 15분 만에 작성, 워터마크 표시","AI 초안 + 사람 확인","결과물의 약 20%를 사람이 직접 수정","문서 초안","PPT","원문+추정"],94,"","사내 업무"],
+["C41","CCS (의료) · 고객센터 씨씨",1,"의료","중견",["안 밝힘"],"안 밝힘","고객 수십만 명","고객 상담","상담 30% 이상 자율 처리, 임상 판단은 맡기지 않음","운영 중","안 밝힘","제품명 안 밝힘","o","https://www.samsungsds.com/kr/insights/rethinking-it-for-agentic-ai-era.html",
+ [["고객 상담"],"미확인","상담의 30% 이상을 에이전트가 자율 처리, 사람에게 오는 상담은 더 복잡해짐","AI 자동","예외·복합 판단은 사람, 고객이 원하면 상담원 연결","대화형 답변","메신저","원문"],null,"","고객 상담"]
+].map(r=>({code:r[0],co:r[1],named:r[2],ind:r[3],size:r[4],sys:r[5],vol:r[6],voln:r[7],task:r[8],scope:r[9],stage:r[10],lead:r[11],tool:r[12],chk:r[13],url:r[14],st:r[15]&&{steps:r[15][0],bef:r[15][1],aft:r[15][2],actor:r[15][3],hc:r[15][4],ot:r[15][5],of:r[15][6],basis:r[15][7]},t:r[16],tq:r[17],dom:r[18]||"구매"}));
+const K=[
+["C01","평균 처리 시간 50% 이상 단축","처리 시간",-50,"이상","벤더","설문·자기보고","내부 담당자 설문, 응답자 수 없음"],
+["C03","RFQ 준비 40분 → 8분","처리 시간",-80,"정확","벤더","안 밝힘","원문 못 찾음"],
+["C03","주당 160시간 이상 절감","인력",null,"이상","벤더","안 밝힘","원문 못 찾음"],
+["C04","요청 검토 5일 → 16분","처리 시간",-99,"이상","벤더","안 밝힘","필자가 ORO Labs 소속"],
+["C04","정확도 325% 향상","정확도",325,"정확","벤더","안 밝힘","기준값 불명"],
+["C04","처리량 10배","기타",null,"정확","벤더","안 밝힘",""],
+["C05","티켓 입력 30분 → 5분","처리 시간",-83,"정확","벤더","안 밝힘","보도자료 '최대 83%'는 이 한 고객 값"],
+["C06","접수 19일 → 10일","처리 시간",-47,"약","벤더","안 밝힘",""],
+["C09","사이클 타임 85% 단축","처리 시간",-85,"정확","벤더","안 밝힘",""],
+["C09","롱테일 전체 15% 절감","비용",-15,"정확","벤더","안 밝힘",""],
+["C10","낙찰까지 시간 55% 단축","처리 시간",-55,"정확","벤더","안 밝힘","기준 기간 없음"],
+["C10","자동 이벤트 절감 약 1,500만 달러","비용",-5,"약","벤더","안 밝힘","기준 지출 약 2.85억 달러로 계산"],
+["C10","이벤트 생성~오픈 50% 이상 단축","처리 시간",-50,"이상","벤더","안 밝힘",""],
+["C10","수동 이벤트 낙찰 시간 46% 단축","처리 시간",-46,"정확","벤더","안 밝힘","자동·수동 나눠 제시"],
+["C11","소싱 사이클 25일 → 6.4일","처리 시간",-74,"약","언론","안 밝힘","2차 기사가 벤더 수치 인용"],
+["C12","협상 성사율 68%","기타",68,"정확","도입 기업","안 밝힘","임원 발언"],
+["C12","계약당 평균 절감 3%","비용",-3,"약","도입 기업","안 밝힘","캐나다 파일럿은 1.5%"],
+["C12","협상 기간 몇 주~몇 달 → 며칠","처리 시간",null,"약","도입 기업","안 밝힘",""],
+["C13","연간 8,500 맨아워 절감","인력",null,"정확","벤더","안 밝힘",""],
+["C14","RFQ 평가 시간 40% 단축","처리 시간",-40,"정확","컨설팅사","안 밝힘",""],
+["C14","조달 지연 25% 감소","기타",-25,"정확","컨설팅사","안 밝힘",""],
+["C14","12개월 절감액 120만 달러","비용",null,"정확","컨설팅사","안 밝힘",""],
+["C19","협상 준비 시간 75% 감소","처리 시간",-75,"정확","벤더","안 밝힘",""],
+["C19","공급사 절감 효과 최대 8% 개선","비용",8,"최대","벤더","안 밝힘",""],
+["C22","요청당 클릭 178 → 67","처리 시간",-62,"정확","도입 기업","시스템 기록 실측","도입 전·가동 13주 후 프로세스 마이닝"],
+["C22","요청 채널 35 → 12","기타",-66,"정확","도입 기업","시스템 기록 실측",""],
+["C22","건당 처리 시간 38% 감소","처리 시간",-38,"정확","도입 기업","시스템 기록 실측","원문 안에서 7.8분/7.8초 불일치"],
+["C23","RFP 작성 몇 달 → 30분 이내","처리 시간",null,"약","벤더","안 밝힘","기고자가 Globality 부사장"],
+["C23","이전 외주 대비 70% 빠름","처리 시간",-70,"정확","벤더","안 밝힘","RFP 처리량 10배"],
+["C24","절감 효과 목표 대비 2.5배","비용",null,"정확","벤더","안 밝힘","기사 서술"],
+["C25","승인 90분×2 → 약 11분","처리 시간",-94,"약","도입 기업","설문·자기보고","Zip 의뢰 TEI 인터뷰"],
+["C26","요청자 작업 4시간 → 30분","처리 시간",-88,"약","도입 기업","설문·자기보고","TEI 인터뷰"],
+["C26","종단 간 사이클 73일 → 23일","처리 시간",-68,"정확","도입 기업","설문·자기보고","TEI 인터뷰"],
+["C27","사이클 타임 70% 감소","처리 시간",-70,"정확","도입 기업","설문·자기보고","TEI 인터뷰"],
+["C27","관리 지출 중 3.3% 절감","비용",-3.3,"약","도입 기업","설문·자기보고","TEI 인터뷰"],
+["C28","처리 주기 45일 → 12일","처리 시간",-73,"정확","벤더","안 밝힘","실명 발언자 있음"],
+["C28","관리 거래 400 → 2,000건","기타",null,"정확","벤더","안 밝힘",""],
+["C29","처리 주기 60일 → 30일","처리 시간",-50,"정확","벤더","안 밝힘","실명 발언자 있음"],
+["C29","PO 지출 15% 절감","비용",-15,"정확","벤더","안 밝힘","기준선 없음"],
+["C30","처리 기간 45 → 15~16영업일","처리 시간",-67,"약","벤더","전후 비교","평균 영업일, 도입 후 6개월"],
+["C30","누적 절감 120만 달러","비용",null,"정확","벤더","안 밝힘",""],
+["C31","월 평균 10만 달러 이상 절감","비용",null,"이상","벤더","안 밝힘","RFQ당 약 1,000달러"],
+["C31","RFQ 발송 수 시간~수 일 → 수 초","처리 시간",null,"약","벤더","안 밝힘",""],
+["C32","낙찰 이벤트 3배, 식별 절감 13% 증가","기타",null,"정확","벤더","안 밝힘","12개월 집계"],
+["C33","계약 위험 점검 평균 5초","처리 시간",null,"약","언론","안 밝힘","도입 전 시간 없음"],
+["C34","담당 인원 7명 → 3명","인력",-57,"정확","실무자 본인","안 밝힘",""],
+["C34","월 인건비 약 1,000만 → 400만 원","비용",-60,"약","실무자 본인","추정","기안 기준"],
+["C34","73영업일 동안 38,246건 판정","기타",null,"정확","실무자 본인","시스템 기록 실측","감사 로그 기준"],
+["C34","검증 일평균 처리량 +57%","기타",57,"정확","실무자 본인","전후 비교","팀 현황 보고서 기준"],
+["C35","메시지 6만 건 통합검색 56ms, 3주간 제보 62건 처리","기타",null,"정확","실무자 본인","시스템 기록 실측","답변 정확도 지표 없음"],
+["C36","무접촉 처리율 92%","기타",92,"정확","벤더","안 밝힘","사람 개입 없이 끝난 송장 비율로 정의"],
+["C36","송장 처리 시간 50~75% 단축","처리 시간",-50,"이상","벤더","안 밝힘","최대 30분 → 몇 분·몇 초"],
+["C36","송장 처리 FTE 50% 감소","인력",-50,"정확","벤더","안 밝힘",""],
+["C37","송장 처리 주기 3일+ → 1일 미만","처리 시간",-67,"이상","벤더","안 밝힘",""],
+["C37","무접촉 송장 처리 최대 80%","기타",80,"최대","벤더","안 밝힘",""],
+["C38","채권관리 처리 시간 83.3% 감소","처리 시간",-83.3,"정확","도입 기업","안 밝힘","파일럿"],
+["C39","사내 요청 82% 자동 처리","기타",82,"정확","도입 기업","안 밝힘","12%→16%에 약 1년"],
+["C39","IT 운영 비용 약 70% 절감","비용",-70,"약","도입 기업","안 밝힘",""],
+["C39","RFP 1건 6~8주 → 몇 시간","처리 시간",null,"약","도입 기업","안 밝힘","초안 기준"],
+["C40","발표 자료 약 4시간 → 초안 15분","처리 시간",-94,"약","도입 기업","설문·자기보고","이후 약 20% 직접 수정"],
+["C41","상담 30% 이상 자율 처리","기타",30,"이상","도입 기업","안 밝힘","사람에게 오는 상담은 더 복잡해짐"]
+].map(r=>({code:r[0],lab:r[1],met:r[2],pct:r[3],q:r[4],by:r[5],how:r[6],note:r[7]}));
+const MEAS=["시스템 기록 실측","전후 비교"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const unk=v=>!v||v==="미확인"||v==="안 밝힘";
+const DOMS=["구매","재무·AP","영업","고객 상담","IT 지원","사내 업무"];
+const SYN=[["구매","조달","구매요청","견적","발주","RFQ","RFP","소싱","공급업체","협력사","협상","procurement"],["재무","회계","송장","인보이스","AP","매입","채권","결산","미수금"],["영업","세일즈","리드","콜드메일","고객 발굴"],["고객 상담","상담","CS","고객센터","문의","챗봇"],["IT 지원","헬프데스크","IT 요청","서비스데스크"],["사내 업무","결재","전자결재","보고서","발표 자료","문서","사내"]];
+const terms=q=>{const t=q.toLowerCase().split(/[\s,·]+/).filter(Boolean);const out=new Set(t);t.forEach(w=>SYN.forEach(g=>{if(g.some(x=>x.toLowerCase().includes(w)||w.includes(x.toLowerCase())))g.forEach(x=>out.add(x.toLowerCase()))}));return [...out]};
+const hay=c=>[c.dom,c.co,c.task,c.ind,c.scope,c.tool,c.st?.steps.join(" "),c.st?.bef,c.st?.aft,c.st?.hc,c.st?.ot,c.st?.of].join(" ").toLowerCase();
+const match=(c,T)=>!T.length||T.some(t=>/^[a-z]{1,3}$/.test(t)?new RegExp("(^|[^a-z])"+t+"([^a-z]|$)").test(hay(c)):hay(c).includes(t));
+const kOf=code=>K.filter(k=>k.code===code);
+const best=code=>{const a=kOf(code);return a.find(k=>MEAS.includes(k.how))||a[0]};
+const toolsOf=c=>unk(c.tool)||c.tool==="제품명 안 밝힘"?[]:c.tool.split(/\s*[,+]\s*/).filter(Boolean);
+const U=t=>`<span class="mut">${esc(t||"미확인")}</span>`;
+const V=v=>unk(v)?U(v):esc(v);
+
+/* ---- 12/10 보강 반영 ---- */
+(()=>{const by=Object.fromEntries(C.map(c=>[c.code,c]));
+ const setOT=(codes,v)=>codes.forEach(k=>by[k]?.st&&(by[k].st.ot=v));
+ setOT(["C01","C02","C10","C21"],"RFQ·발주 자동 처리");
+ setOT(["C05","C06","C08","C22","C25","C26","C27","C28","C29"],"요청서·승인 라우팅");
+ setOT(["C07","C12"],"협상 진행");setOT(["C36","C37"],"데이터 추출·전기");setOT(["C38"],"대시보드·현황");setOT(["C32"],"미확인");
+ by.C12.st.of="챗봇 대화";
+ by.C01.st.hc="금액 구간별 승인(중간 금액은 담당자 승인, 고액은 담당자 결정), 예외·오류·지연 건은 담당자가 대응, 처리 이력 통합 모니터링 화면";
+ by.C05.st.hc="필수 승인은 사람. 필수 승인을 건너뛰지 않게 라우팅하고 모든 처리를 기록";
+ by.C26.st.hc="위험 평가와 실사 검토는 사람이 함";
+ [["C06"],["C28"],["C30"]].forEach(([k])=>by[k].sys=["ERP"]);by.C24.sys=["없음"];
+ Object.assign(by.C28,{vol:"1천~5천",voln:"관리 거래 400 → 2,000건(첫해)"});
+ Object.assign(by.C31,{vol:"1천~5천",voln:"누적 RFQ 14,000건+ → 연 약 1,500건(계산)"});
+ Object.assign(by.C25,{vol:"1천~5천",voln:"첫 5주 약 300건 → 연 약 3,000건(환산 추정)"});
+ by.C04.url="https://magazine.inboundlogistics.com/view/955153756/152/";
+ by.C05.url=by.C06.url="https://www.coupa.com/newsroom/coupa-intake-orchestration-customers-take-agentic-ai-beyond-procurement/";
+ if(!by.C01.url)by.C01.url="https://byline.network/2026/11/17-615/";
+ ["C25","C26","C27","C28","C29","C30","C32"].forEach(k=>by[k].noai=true);
+})();
+const BY=Object.fromEntries(C.map(c=>[c.code,c]));
+const STAGE=s=>unk(s)?"":s;
+const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+const count=(arr,key)=>{const o={};arr.forEach(x=>{(Array.isArray(key(x))?key(x):[key(x)]).forEach(v=>{if(v&&!unk(v))(o[v]=o[v]||[]).push(x)})});return Object.entries(o).sort((a,b)=>b[1].length-a[1].length)};
+const codesOf=a=>[...new Set(a.map(c=>c.code))];
+const cite=codes=>codes.slice(0,6).map(k=>`<button class="cite" data-code="${k}">${k}</button>`).join("")+(codes.length>6?`<span class="mut sm"> 외 ${codes.length-6}</span>`:"");
+const HUMAN=[["승인",/승인|결재|서명/],["최종 선정",/선정|선택|낙찰|결정/],["검토·검수",/검토|검수|확인|검증|수정/],["예외 처리",/예외|오류|지연/],["예산·규칙 설정",/가드레일|예산|설정|입력|기준/],["감독·모니터링",/감독|모니터링|평가|재학습/]];
+const S={tab:"lookup",q:"",erp:false,vol:"",out:""};
+let F=C;
+const filt=()=>{const T=S.q?terms(S.q):[];F=C.filter(c=>match(c,T));return T};
+const VOLS=["~1천","1천~5천","5천~2만","2만+"];
+
+/* ---- 공통 ---- */
+const CHK2={o:"",s:"요약만",x:"원문 없음"};
+const tagsOf=c=>[c.noai&&`<span class="tag">AI 없음</span>`,CHK2[c.chk]&&`<span class="tag">${CHK2[c.chk]}</span>`].filter(Boolean).join("");
+const SELF=/^(자체|컨설팅사 구축)/;const toolName=c=>{const t=toolsOf(c)[0];return !t||SELF.test(t)?"자체 구축":t};
+const short=(s,n)=>!s||unk(s)?"":(s.length>n?s.slice(0,n).trim()+"…":s);
+function row(c){const k=best(c.code),t=toolName(c);
+ return `<button class="row" data-code="${c.code}"><span class="rc">${c.code}</span><span class="rt"><b>${esc(c.task)}</b><span class="rs">${esc(c.co)} · ${esc(t)}</span></span><span class="rn">${k&&k.pct!=null?`${k.pct>0?"+":"−"}${Math.abs(Math.round(k.pct))}%`:""}</span>${tagsOf(c)?`<span class="rtag">${tagsOf(c)}</span>`:""}</button>`}
+function timeStats(cs){const rep=[],meas=[];cs.forEach(c=>{const ks=kOf(c.code).filter(k=>k.met==="처리 시간"&&k.pct!=null);if(!ks.length)return;const m=ks.reduce((a,b)=>Math.abs(b.pct)>Math.abs(a.pct)?b:a);rep.push(Math.abs(m.pct));const mm=ks.filter(k=>MEAS.includes(k.how));if(mm.length)meas.push(Math.abs(mm[0].pct))});return{rep,meas}}
+const tile=(label,val,sub)=>`<div class="tile"><span class="tl">${label}</span><b>${val}</b>${sub?`<span class="ts">${sub}</span>`:""}</div>`;
+
+/* ---- 탭 1 사례 ---- */
+function renderLookup(){
+ document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===S.q)));
+ if(!F.length){$("#stats").innerHTML="";$("#cards").innerHTML=`<div class="empty"><b>${esc(S.q)} 사례 없음</b><span>위 도메인에서 가까운 것을 고르세요</span></div>`;return}
+ const SF=F.filter(c=>c.st&&!c.noai);const ai=SF.filter(c=>/AI/.test(c.st.actor||"")).length;
+ const tool=count(F,c=>toolsOf(c))[0];const {rep,meas}=timeStats(F);const med=median(rep);
+ const hum=HUMAN.map(([n,re])=>[n,SF.filter(c=>!unk(c.st.hc)&&re.test(c.st.hc)).length]).sort((a,b)=>b[1]-a[1])[0];
+ $("#stats").innerHTML=tile("사례",F.length)+tile("많이 쓴 도구",tool?esc(tool[0]):"–",tool?`${tool[1].length}곳`:"")+tile("AI가 맡은 단계",SF.length?`${Math.round(ai/SF.length*100)}%`:"–",`${ai}/${SF.length}곳`)+tile("사람 몫",hum&&hum[1]?hum[0]:"–",hum&&hum[1]?`${hum[1]}곳`:"")+tile("처리 시간",med!=null?`−${Math.round(med)}%`:"–",med!=null?`가운데값 · 실측 ${meas.length}곳`:"");
+ const D=DOMS.filter(d=>F.some(c=>c.dom===d));
+ $("#cards").innerHTML=D.map(d=>{const cs=F.filter(c=>c.dom===d);return `<section><h2 class="sh">${d}<span class="cnt">${cs.length}</span></h2><div class="rows">${cs.map(row).join("")}</div></section>`}).join("")+`<div class="next"><button class="btn" data-go="analysis">분석 보기</button></div>`;
+}
+
+/* ---- 탭 2 분석 ---- */
+function near(cs){if(!S.erp&&!S.vol)return[];return cs.map(c=>{let s=0;if(S.erp&&c.sys.includes("ERP"))s+=2;if(S.vol&&c.vol===S.vol)s+=2;if(c.noai)s-=1;return{c,s}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3)}
+function line(label,text,codes,muted){return `<div class="ln${muted?" mutd":""}"><span class="ll">${label}</span><span class="lt">${text}</span><span class="lc">${cite(codes)}</span></div>`}
+function renderAnalysis(){
+ const FA=F.filter(c=>c.st&&!c.noai);
+ $("#cond").innerHTML=`<div class="condl"><b>${S.q?esc(S.q):"전체"}</b><span class="cnt">${FA.length}</span><button class="link" data-go="lookup">조건 변경</button></div>
+  <div class="chips"><span class="cl">내 조건</span><button data-erp aria-pressed="${S.erp}">ERP 있음</button>${VOLS.map(v=>`<button data-vol="${v}" aria-pressed="${S.vol===v}">연 ${v}건</button>`).join("")}</div>`;
+ if(!FA.length){$("#ana").innerHTML=`<div class="empty"><b>분석할 사례 없음</b><span>사례 탭에서 조건을 바꾸세요</span></div>`;return}
+ const stepC=count(FA,c=>c.st.steps);const hum=HUMAN.map(([n,re])=>[n,FA.filter(c=>!unk(c.st.hc)&&re.test(c.st.hc))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+ const outs=count(FA,c=>c.st.ot);const nr=near(F);const nrA=nr.filter(x=>!x.c.noai);
+ const ks=K.filter(k=>FA.some(c=>c.code===k.code));const vend=ks.filter(k=>k.by==="벤더").length,meas=ks.filter(k=>MEAS.includes(k.how));
+ const L=[];
+ hum.slice(0,2).forEach(([n,cs])=>L.push(["사람 몫",`${n} · ${cs.length}곳`,codesOf(cs)]));
+ if(outs[0])L.push(["주요 결과물",`${outs[0][0]} · ${outs[0][1].length}곳`,codesOf(outs[0][1])]);
+ L.push(["숫자",`${ks.length}개 중 벤더 발표 ${vend}, 실측 ${meas.length}`,codesOf(meas.map(k=>BY[k.code]))]);
+ if(nrA.length)L.push(["내 조건 안",esc(short(unk(nrA[0].c.scope)?nrA[0].c.st?.aft:nrA[0].c.scope,46)),nrA.map(x=>x.c.code)]);
+ else if(nr.length)L.push(["내 조건 안","맞는 사례가 모두 AI 없는 워크플로",nr.map(x=>x.c.code)]);
+ if(outs[1])L.push(["다른 안",`${outs[1][0]} · ${outs[1][1].length}곳`,codesOf(outs[1][1])]);
+ const unknownHc=FA.filter(c=>unk(c.st.hc)).length,noai=F.filter(c=>c.noai).length;
+ $("#ana").innerHTML=`<p class="concl">${stepC[0]?`AI <span>${esc(stepC[0][0])}</span>`:""}${hum[0]?`<em>·</em>사람 <span>${hum[0][0]}</span>`:""}</p>
+ <div class="tiles t3">${tile("AI가 들어간 단계",stepC[0]?esc(stepC[0][0]):"–",stepC[0]?`${stepC[0][1].length}곳`:"")}${tile("사람이 남은 일",hum[0]?hum[0][0]:"–",hum[0]?`${hum[0][1].length}곳`:"")}${tile("가까운 사례",nr.length?nr.map(x=>x.c.code).join(" "):"–",nr.length?"":"내 조건 선택")}</div>
+ <div class="lines">${L.map(([k,t,c])=>line(k,t,c)).join("")}</div>
+ <p class="foot2">미확인 ${unknownHc} · AI 없음 ${noai} 제외</p>
+ <div class="next"><button class="btn" data-go="output" data-out="${esc(outs[0]?.[0]||"")}">도구 찾기</button></div>`;
+}
+
+/* ---- 탭 3 도구 찾기 ---- */
+const OUTS=count(C.filter(c=>c.st),c=>c.st.ot).map(x=>x[0]);
+function renderOutput(){
+ $("#ochips").innerHTML=OUTS.map(o=>`<button data-o="${esc(o)}" aria-pressed="${S.out===o}">${esc(o)}</button>`).join("");
+ if(!S.out){$("#tools").innerHTML="";return}
+ const exact=OUTS.includes(S.out);const T=exact?[]:S.out.toLowerCase().split(/[\s,·]+/).filter(t=>t.length>1);
+ const M=C.filter(c=>c.st&&(c.st.ot===S.out||(!exact&&T.some(t=>[c.st.ot,c.st.of,c.st.aft,c.task].join(" ").toLowerCase().includes(t)))));
+ if(!M.length){$("#tools").innerHTML=`<div class="empty"><b>${esc(S.out)} 사례 없음</b><span>위 결과물에서 가까운 것을 고르세요</span></div>`;return}
+ const G=count(M,toolName).sort((a,b)=>(b[1].filter(c=>!c.noai).length-a[1].filter(c=>!c.noai).length)||(b[1].length-a[1].length));
+ const ots=new Set(M.map(c=>c.st.ot));const alt=name=>count(C.filter(c=>c.st&&ots.has(c.st.ot)&&toolName(c)!==name),toolName).slice(0,3);
+ const rep=cs=>[...cs].sort((a,b)=>[b.st.bef,b.st.aft,b.st.hc].filter(v=>!unk(v)).length-[a.st.bef,a.st.aft,a.st.hc].filter(v=>!unk(v)).length)[0];
+ $("#tools").innerHTML=`<p class="meta2">사례 ${M.length} · 도구 ${G.length}</p>`+G.map(([t,cs],i)=>{const r=rep(cs),al=alt(t),na=cs.filter(c=>c.noai).length;
+  return `<article class="tool${i===0?" top":""}"><div class="th"><h3>${esc(t)}</h3><span class="cnt">${cs.length}</span>${na?`<span class="tag">AI 없음 ${na}</span>`:""}</div>
+  <dl class="ba2"><dt>전</dt><dd>${esc(short(r.st.bef,60))||'<span class="mut">미확인</span>'}</dd><dt>후</dt><dd>${esc(short(r.st.aft,60))||'<span class="mut">미확인</span>'}</dd><dt>확인</dt><dd>${esc(short(r.st.hc,60))||'<span class="mut">미확인</span>'}</dd></dl>
+  <div class="tf"><span>${cite(codesOf(cs))}</span>${al.length?`<span class="alt">대안 ${al.map(([n,a])=>`${esc(n)} ${a.length}`).join(" · ")}</span>`:""}</div></article>`}).join("");
+}
+
+/* ---- 상세 ---- */
+function domainOf(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return""}}
+function similar(c){const st=new Set(c.st?.steps||[]),tl=toolName(c);return C.filter(x=>x!==c).map(x=>({x,s:(x.st?x.st.steps.filter(s=>st.has(s)).length*2:0)+(toolName(x)===tl&&tl!=="자체 구축"?2:0)+(x.dom===c.dom?1:0)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x)}
+function detail(c){const ks=kOf(c.code).slice(0,3),s=c.st;const r=(l,v)=>`<dt>${l}</dt><dd>${v}</dd>`;
+ const meta=[c.ind,c.size,c.voln||c.vol,c.sys.join(", ")].filter(v=>v&&!unk(v)).map(esc).join(" · ");
+ return `<p class="dm"><span>${c.code}</span><span>${esc(c.dom)}</span>${STAGE(c.stage)?`<span>${esc(c.stage)}</span>`:""}${tagsOf(c)}</p>
+ <h2>${esc(c.task)}</h2><p class="dco">${esc(c.co)}${meta?` · ${meta}`:""}</p>
+ ${ks.length?`<div class="nums">${ks.map(k=>`<div><b>${esc(k.lab)}</b><span>${esc(k.by)} · ${unk(k.how)?"측정 방식 없음":esc(k.how)}</span></div>`).join("")}</div>`:""}
+ ${s?`<div class="ba"><div><span>전</span><p>${V(s.bef)}</p></div><div class="aft"><span>후</span><p>${V(s.aft)}</p></div></div>`:""}
+ <dl class="kv">${s?r("누가",c.noai?"사람 + 워크플로":esc(s.actor))+r("사람 확인",V(s.hc))+r("결과물",[s.ot,s.of].filter(v=>!unk(v)).map(esc).join(" · ")||U("미확인")):""}${r("도구",esc(toolsOf(c).join(", "))||U("안 밝힘"))}${r("출처",c.url&&/^https:\/\//.test(c.url)?`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(domainOf(c.url))} ↗</a>${s?` <span class="mut">${esc(s.basis)}</span>`:""}`:U("주소 없음"))}</dl>
+ <h3>비슷한 사례</h3><div class="sim">${similar(c).map(x=>`<button class="simc" data-code="${x.code}"><span>${x.code}</span>${esc(x.task)}</button>`).join("")||"<span class='mut'>없음</span>"}</div>`}
+let lastFocus=null;
+function openCase(code){const c=BY[code];if(!c)return;if($("#ov").hidden)lastFocus=document.activeElement;$("#det").innerHTML=detail(c);$("#ov").hidden=false;$("#ov .panel").scrollTop=0;$("#x").focus()}
+const closeCase=()=>{if($("#ov").hidden)return;$("#ov").hidden=true;lastFocus&&lastFocus.focus()};
+
+/* ---- 탭·이벤트 ---- */
+function go(tab){S.tab=tab;["lookup","analysis","output"].forEach(t=>{$("#p-"+t).hidden=t!==tab;document.querySelector(`[data-tab="${t}"]`).setAttribute("aria-selected",String(t===tab))});if(location.hash!=="#"+tab)history.replaceState(null,"","#"+tab);render();try{window.scrollTo(0,0)}catch(e){}}
+function render(){filt();if(S.tab==="lookup")renderLookup();else if(S.tab==="analysis")renderAnalysis();else renderOutput()}
+$("#chips").innerHTML=DOMS.map(d=>`<button data-v="${d}" aria-pressed="false">${d}</button>`).join("");
+$("#q").oninput=e=>{S.q=e.target.value.trim();render()};
+$("#oq").oninput=e=>{S.out=e.target.value.trim();renderOutput()};
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+ if(t.dataset.code){openCase(t.dataset.code);return}
+ if(t.dataset.tab){go(t.dataset.tab);return}
+ if(t.dataset.go){if(t.dataset.out){S.out=t.dataset.out;$("#oq").value=S.out}go(t.dataset.go);return}
+ if(t.closest("#chips")&&t.dataset.v){S.q=S.q===t.dataset.v?"":t.dataset.v;$("#q").value=S.q;render();return}
+ if(t.closest("#ochips")&&t.dataset.o){S.out=S.out===t.dataset.o?"":t.dataset.o;$("#oq").value=S.out;renderOutput();return}
+ if(t.hasAttribute("data-erp")){S.erp=!S.erp;renderAnalysis();return}
+ if(t.dataset.vol){S.vol=S.vol===t.dataset.vol?"":t.dataset.vol;renderAnalysis();return}
+ if(t.id==="x")closeCase()});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeCase()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCase()});
+$("#foot").textContent=`2026-12-10 기준 · 사례 ${C.length} · 숫자 ${K.length} · 벤더 발표 비중이 커서 숫자가 높게 나올 수 있음 · 도구 빈도는 수집 경로에 따라 치우침`;
+go(["lookup","analysis","output"].includes(location.hash.slice(1))?location.hash.slice(1):"lookup");
+</script></body></html>
